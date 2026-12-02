@@ -4,11 +4,11 @@
       "path": "",
       "source": "home",
       "section": "home",
-      "title": "csslib — Free, Open-Source CSS Projects: Atelier Studios & Vektor.css",
-      "description": "csslib is a collection of free, MIT-licensed CSS projects: Atelier, four visual studios for CSS animation, gradients, properties and layout, and Vektor.css, a charting library in pure CSS.",
+      "title": "csslib — Free, Open-Source CSS Projects: CSS Studio & PureCharts.css",
+      "description": "csslib is a collection of free, MIT-licensed CSS projects: CSS Studio, four visual studios for CSS animation, gradients, properties and layout, and PureCharts.css, a charting library in pure CSS.",
       "og_type": "website",
       "stylesheets": [
-        "/vektor-1.0.0.css",
+        "/pure-charts-1.0.0.css",
         "/site/styles/home.css"
       ],
       "structured_data": {
@@ -18,7 +18,7 @@
             "@type": "WebSite",
             "name": "csslib",
             "url": "https://csslib.github.io/",
-            "description": "A collection of free, open-source CSS projects: the Atelier visual CSS studios and the Vektor.css charting library."
+            "description": "A collection of free, open-source CSS projects: the CSS Studio visual tools and the PureCharts.css charting library."
           },
           {
             "@type": "ItemList",
@@ -29,8 +29,8 @@
                 "position": 1,
                 "item": {
                   "@type": "SoftwareApplication",
-                  "name": "Atelier",
-                  "url": "https://csslib.github.io/site/atelier/",
+                  "name": "CSS Studio",
+                  "url": "https://csslib.github.io/site/studio/",
                   "applicationCategory": "DesignApplication",
                   "operatingSystem": "Web browser",
                   "description": "Four visual CSS studios for animation, gradients, properties and layout."
@@ -41,8 +41,8 @@
                 "position": 2,
                 "item": {
                   "@type": "SoftwareSourceCode",
-                  "name": "Vektor.css",
-                  "url": "https://csslib.github.io/site/vektor/",
+                  "name": "PureCharts.css",
+                  "url": "https://csslib.github.io/site/pure-charts/",
                   "version": "1.0.0",
                   "programmingLanguage": "CSS",
                   "description": "A charting library written in pure, native CSS."
@@ -58,7 +58,7 @@
                 "name": "What is csslib?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "csslib is a home for free, open-source CSS projects. Each project is independent: use the visual studios in Atelier, drop Vektor.css into a page, or take just the parts you need."
+                  "text": "csslib is a home for free, open-source CSS projects. Each project is independent: use the visual tools in CSS Studio, drop PureCharts.css into a page, or take just the parts you need."
                 }
               },
               {
@@ -95,7 +95,7 @@
       "source": "about",
       "section": "about",
       "title": "About csslib and Abhishek Sengar | Open-Source CSS Projects",
-      "description": "About csslib, a collection of free, open-source CSS projects including the Atelier visual CSS studios and the Vektor.css charting library, and its maker Abhishek Sengar.",
+      "description": "About csslib, a collection of free, open-source CSS projects including the CSS Studio visual tools and the PureCharts.css charting library, and its maker Abhishek Sengar.",
       "og_type": "profile",
       "main_class": "wrap about",
       "stylesheets": [
@@ -136,11 +136,11 @@
       }
     },
     {
-      "path": "site/atelier/",
-      "source": "atelier",
-      "section": "atelier",
-      "title": "Atelier — Free Visual CSS Studios for Animation, Gradients, Properties & Layout | csslib",
-      "description": "Atelier is a free suite of four visual CSS studios: animate with Kinetix, paint OKLCH gradients with ChromaFlow, explore properties in Specimen Lab and build layouts in IntrinsicFlow. A csslib project.",
+      "path": "site/studio/",
+      "source": "studio",
+      "section": "studio",
+      "title": "CSS Studio — Free Visual CSS Studios for Animation, Gradients, Properties & Layout | csslib",
+      "description": "CSS Studio is a free suite of four visual CSS studios: animate with Keyframe Studio, paint gradients with OKLCH Gradient Lab, explore properties in CSS Property Playground and build layouts in FlexGrid Builder. A csslib project.",
       "og_type": "website",
       "stylesheets": [
         "/site/styles/home.css"
@@ -150,15 +150,15 @@
         "@graph": [
           {
             "@type": "ItemList",
-            "name": "Atelier visual CSS studios",
+            "name": "CSS Studio visual tools",
             "itemListElement": [
               {
                 "@type": "ListItem",
                 "position": 1,
                 "item": {
                   "@type": "SoftwareApplication",
-                  "name": "Kinetix Studio",
-                  "url": "https://csslib.github.io/site/atelier/studios/css-animation-generator/",
+                  "name": "Keyframe Studio",
+                  "url": "https://csslib.github.io/site/studio/css-keyframes/",
                   "applicationCategory": "DesignApplication",
                   "operatingSystem": "Web browser",
                   "description": "Choreograph responsive CSS animations on a visual node graph.",
@@ -174,8 +174,8 @@
                 "position": 2,
                 "item": {
                   "@type": "SoftwareApplication",
-                  "name": "ChromaFlow",
-                  "url": "https://csslib.github.io/site/atelier/studios/css-gradient-generator/",
+                  "name": "OKLCH Gradient Lab",
+                  "url": "https://csslib.github.io/site/studio/oklch-gradient-generator/",
                   "applicationCategory": "DesignApplication",
                   "operatingSystem": "Web browser",
                   "description": "Paint rich mesh-style gradients with perceptual OKLCH colour.",
@@ -191,8 +191,8 @@
                 "position": 3,
                 "item": {
                   "@type": "SoftwareApplication",
-                  "name": "Specimen Lab",
-                  "url": "https://csslib.github.io/site/atelier/studios/css-property-playground/",
+                  "name": "CSS Property Playground",
+                  "url": "https://csslib.github.io/site/studio/css-property-playground/",
                   "applicationCategory": "DesignApplication",
                   "operatingSystem": "Web browser",
                   "description": "Put any visual CSS property under the microscope.",
@@ -208,8 +208,8 @@
                 "position": 4,
                 "item": {
                   "@type": "SoftwareApplication",
-                  "name": "IntrinsicFlow",
-                  "url": "https://csslib.github.io/site/atelier/studios/css-layout-builder/",
+                  "name": "FlexGrid Builder",
+                  "url": "https://csslib.github.io/site/studio/css-layout-builder/",
                   "applicationCategory": "DesignApplication",
                   "operatingSystem": "Web browser",
                   "description": "Build responsive page layouts that adapt without media queries.",
@@ -227,7 +227,7 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Is Atelier free?",
+                "name": "Is CSS Studio free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Yes. Every studio is free and open source under the MIT License. There is no sign-up and no paid tier."
@@ -267,10 +267,10 @@
               },
               {
                 "@type": "Question",
-                "name": "How does Atelier relate to csslib?",
+                "name": "How does CSS Studio relate to csslib?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Atelier is one of the projects in csslib, a collection of open-source CSS projects that also includes the Vektor.css charting library."
+                  "text": "CSS Studio is one of the projects in csslib, a collection of open-source CSS projects that also includes the PureCharts.css charting library."
                 }
               }
             ]
@@ -279,24 +279,24 @@
       }
     },
     {
-      "path": "site/atelier/studios/css-animation-generator/",
-      "source": "atelier-css-animation-generator",
-      "section": "atelier",
-      "title": "Kinetix Studio — Free CSS animation generator | Atelier by csslib",
-      "description": "Choreograph responsive CSS animations on a visual node graph. Kinetix Studio turns CSS keyframe animation into a flowchart you can see. Chain steps, run them in parallel, route different motion to different screen widths, and export production-ready @keyframes with the media queries already written.",
+      "path": "site/studio/css-keyframes/",
+      "source": "studio-css-keyframes",
+      "section": "studio",
+      "title": "Keyframe Studio — Free CSS animation generator | CSS Studio by csslib",
+      "description": "Choreograph responsive CSS animations on a visual node graph. Keyframe Studio turns CSS keyframe animation into a flowchart you can see. Chain steps, run them in parallel, route different motion to different screen widths, and export production-ready @keyframes with the media queries already written.",
       "og_type": "website",
-      "main_class": "is-kinetix",
+      "main_class": "is-keyframe",
       "stylesheets": [
         "/site/styles/tool-page.css"
       ],
       "structured_data": {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Kinetix Studio",
-        "url": "https://csslib.github.io/site/atelier/css-animation-generator/",
+        "name": "Keyframe Studio",
+        "url": "https://csslib.github.io/site/studio/css-keyframes/app/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
-        "description": "Kinetix Studio turns CSS keyframe animation into a flowchart you can see. Chain steps, run them in parallel, route different motion to different screen widths, and export production-ready @keyframes with the media queries already written.",
+        "description": "Keyframe Studio turns CSS keyframe animation into a flowchart you can see. Chain steps, run them in parallel, route different motion to different screen widths, and export production-ready @keyframes with the media queries already written.",
         "featureList": [
           "Visual node graph",
           "Parallel branches & sync",
@@ -307,7 +307,7 @@
         ],
         "isPartOf": {
           "@type": "CreativeWorkSeries",
-          "name": "Atelier"
+          "name": "CSS Studio"
         },
         "license": "https://opensource.org/licenses/MIT",
         "author": {
@@ -322,24 +322,24 @@
       }
     },
     {
-      "path": "site/atelier/studios/css-gradient-generator/",
-      "source": "atelier-css-gradient-generator",
-      "section": "atelier",
-      "title": "ChromaFlow — Free CSS gradient generator | Atelier by csslib",
-      "description": "Paint rich mesh-style gradients with perceptual OKLCH colour. ChromaFlow lets you paint a background instead of describing it. Drop colour emitters on a canvas, shape how far each one reaches, and export gradients that blend in OKLCH, so colours stay vivid instead of turning muddy grey.",
+      "path": "site/studio/oklch-gradient-generator/",
+      "source": "studio-oklch-gradient-generator",
+      "section": "studio",
+      "title": "OKLCH Gradient Lab — Free CSS gradient generator | CSS Studio by csslib",
+      "description": "Paint rich mesh-style gradients with perceptual OKLCH colour. OKLCH Gradient Lab lets you paint a background instead of describing it. Drop colour emitters on a canvas, shape how far each one reaches, and export gradients that blend in OKLCH, so colours stay vivid instead of turning muddy grey.",
       "og_type": "website",
-      "main_class": "is-chroma",
+      "main_class": "is-oklch-gradient",
       "stylesheets": [
         "/site/styles/tool-page.css"
       ],
       "structured_data": {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "ChromaFlow",
-        "url": "https://csslib.github.io/site/atelier/css-gradient-generator/",
+        "name": "OKLCH Gradient Lab",
+        "url": "https://csslib.github.io/site/studio/oklch-gradient-generator/app/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
-        "description": "ChromaFlow lets you paint a background instead of describing it. Drop colour emitters on a canvas, shape how far each one reaches, and export gradients that blend in OKLCH, so colours stay vivid instead of turning muddy grey.",
+        "description": "OKLCH Gradient Lab lets you paint a background instead of describing it. Drop colour emitters on a canvas, shape how far each one reaches, and export gradients that blend in OKLCH, so colours stay vivid instead of turning muddy grey.",
         "featureList": [
           "Spatial colour emitters",
           "Shape every field",
@@ -350,7 +350,7 @@
         ],
         "isPartOf": {
           "@type": "CreativeWorkSeries",
-          "name": "Atelier"
+          "name": "CSS Studio"
         },
         "license": "https://opensource.org/licenses/MIT",
         "author": {
@@ -365,24 +365,24 @@
       }
     },
     {
-      "path": "site/atelier/studios/css-property-playground/",
-      "source": "atelier-css-property-playground",
-      "section": "atelier",
-      "title": "Specimen Lab — Free CSS property playground | Atelier by csslib",
-      "description": "Put any visual CSS property under the microscope. Specimen Lab is a hands-on playground for 32 visual CSS properties. Drag handles right on the stage, read how the browser really computes each value, and copy the exact declaration when it looks right.",
+      "path": "site/studio/css-property-playground/",
+      "source": "studio-css-property-playground",
+      "section": "studio",
+      "title": "CSS Property Playground — Free Interactive CSS Property Explorer | CSS Studio by csslib",
+      "description": "Put any visual CSS property under the microscope. CSS Property Playground is a hands-on playground for 32 visual CSS properties. Drag handles right on the stage, read how the browser really computes each value, and copy the exact declaration when it looks right.",
       "og_type": "website",
-      "main_class": "is-specimen",
+      "main_class": "is-property-playground",
       "stylesheets": [
         "/site/styles/tool-page.css"
       ],
       "structured_data": {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Specimen Lab",
-        "url": "https://csslib.github.io/site/atelier/css-property-playground/",
+        "name": "CSS Property Playground",
+        "url": "https://csslib.github.io/site/studio/css-property-playground/app/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
-        "description": "Specimen Lab is a hands-on playground for 32 visual CSS properties. Drag handles right on the stage, read how the browser really computes each value, and copy the exact declaration when it looks right.",
+        "description": "CSS Property Playground is a hands-on playground for 32 visual CSS properties. Drag handles right on the stage, read how the browser really computes each value, and copy the exact declaration when it looks right.",
         "featureList": [
           "32 visual properties",
           "Hands-on gizmos",
@@ -393,7 +393,7 @@
         ],
         "isPartOf": {
           "@type": "CreativeWorkSeries",
-          "name": "Atelier"
+          "name": "CSS Studio"
         },
         "license": "https://opensource.org/licenses/MIT",
         "author": {
@@ -408,24 +408,24 @@
       }
     },
     {
-      "path": "site/atelier/studios/css-layout-builder/",
-      "source": "atelier-css-layout-builder",
-      "section": "atelier",
-      "title": "IntrinsicFlow — Free CSS Grid & Flexbox layout builder | Atelier by csslib",
-      "description": "Build responsive page layouts that adapt without media queries. IntrinsicFlow builds page structure visually. Arrange semantic regions, give each one an intrinsic behaviour such as an auto-fit grid or a sidebar switcher, pin headers and sidebars, and export clean HTML and CSS.",
+      "path": "site/studio/css-layout-builder/",
+      "source": "studio-css-layout-builder",
+      "section": "studio",
+      "title": "FlexGrid Builder — Free CSS Grid & Flexbox layout builder | CSS Studio by csslib",
+      "description": "Build responsive page layouts that adapt without media queries. FlexGrid Builder builds page structure visually. Arrange semantic regions, give each one an intrinsic behaviour such as an auto-fit grid or a sidebar switcher, pin headers and sidebars, and export clean HTML and CSS.",
       "og_type": "website",
-      "main_class": "is-intrinsic",
+      "main_class": "is-flexgrid",
       "stylesheets": [
         "/site/styles/tool-page.css"
       ],
       "structured_data": {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "IntrinsicFlow",
-        "url": "https://csslib.github.io/site/atelier/css-layout-builder/",
+        "name": "FlexGrid Builder",
+        "url": "https://csslib.github.io/site/studio/css-layout-builder/app/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
-        "description": "IntrinsicFlow builds page structure visually. Arrange semantic regions, give each one an intrinsic behaviour such as an auto-fit grid or a sidebar switcher, pin headers and sidebars, and export clean HTML and CSS.",
+        "description": "FlexGrid Builder builds page structure visually. Arrange semantic regions, give each one an intrinsic behaviour such as an auto-fit grid or a sidebar switcher, pin headers and sidebars, and export clean HTML and CSS.",
         "featureList": [
           "Visual structure tree",
           "Intrinsic layout patterns",
@@ -436,7 +436,7 @@
         ],
         "isPartOf": {
           "@type": "CreativeWorkSeries",
-          "name": "Atelier"
+          "name": "CSS Studio"
         },
         "license": "https://opensource.org/licenses/MIT",
         "author": {
@@ -451,25 +451,25 @@
       }
     },
     {
-      "path": "site/vektor/",
-      "source": "vektor",
-      "section": "vektor",
-      "title": "Vektor.css — Native CSS Charting Library (Zero JavaScript) | csslib",
-      "description": "Vektor.css is a free, MIT-licensed CSS charting library. Draw bar, radar, heatmap, donut, gauge, funnel and box-plot charts from plain HTML using @property, sin()/cos(), color-mix() and container queries, with zero JavaScript.",
+      "path": "site/pure-charts/",
+      "source": "pure-charts",
+      "section": "pure-charts",
+      "title": "PureCharts.css — Native CSS Charting Library (Zero JavaScript) | csslib",
+      "description": "PureCharts.css is a free, MIT-licensed CSS charting library. Draw bar, radar, heatmap, donut, gauge, funnel and box-plot charts from plain HTML using @property, sin()/cos(), color-mix() and container queries, with zero JavaScript.",
       "og_type": "website",
-      "main_class": "is-vektor",
+      "main_class": "is-pure-charts",
       "stylesheets": [
-        "/vektor-1.0.0.css",
-        "/site/styles/vektor-docs.css"
+        "/pure-charts-1.0.0.css",
+        "/site/styles/pure-charts-docs.css"
       ],
       "body_scripts": [
-        "/site/scripts/vektor-docs.js"
+        "/site/scripts/pure-charts-docs.js"
       ],
       "structured_data": {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
-        "name": "Vektor.css",
-        "url": "https://csslib.github.io/site/vektor/",
+        "name": "PureCharts.css",
+        "url": "https://csslib.github.io/site/pure-charts/",
         "version": "1.0.0",
         "description": "A native CSS data-visualisation library: bar, radar, heatmap, donut, gauge, funnel and box-plot charts with zero JavaScript.",
         "programmingLanguage": "CSS",
@@ -542,20 +542,721 @@
           "name": "Abhishek Sengar"
         }
       }
+    },
+    {
+      "path": "site/docs/",
+      "source": "docs",
+      "section": "docs",
+      "title": "CSS Docs — Illustrated Guides to Modern CSS Layout, Color & Motion | csslib",
+      "description": "Free, in-depth CSS documentation with diagrams: the cascade and @layer, :has() and modern selectors, Flexbox, CSS Grid and subgrid, container queries, OKLCH color and CSS animation.",
+      "og_type": "website",
+      "main_class": "is-docs",
+      "stylesheets": [
+        "/site/styles/docs.css"
+      ],
+      "body_scripts": [
+        "/site/scripts/docs.js"
+      ],
+      "structured_data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "name": "CSS Docs",
+            "url": "https://csslib.github.io/site/docs/",
+            "description": "Free, in-depth CSS documentation with diagrams: the cascade and @layer, :has() and modern selectors, Flexbox, CSS Grid and subgrid, container queries, OKLCH color and CSS animation.",
+            "inLanguage": "en",
+            "dateModified": "2026-12-02",
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "csslib",
+              "url": "https://csslib.github.io/"
+            },
+            "mainEntity": {
+              "@type": "ItemList",
+              "name": "csslib CSS guides",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "url": "https://csslib.github.io/site/docs/cascade/",
+                  "name": "Cascade & layers",
+                  "description": "How the CSS cascade resolves conflicts: origins, specificity, @layer, @scope and inheritance."
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "url": "https://csslib.github.io/site/docs/selectors/",
+                  "name": "Modern selectors",
+                  "description": ":has(), :is(), :where(), native nesting, form-state pseudo-classes and a selector reference."
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "url": "https://csslib.github.io/site/docs/layout/",
+                  "name": "Flexbox & alignment",
+                  "description": "The box model, logical properties, Flexbox sizing and Box Alignment."
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "url": "https://csslib.github.io/site/docs/grid/",
+                  "name": "Grid & subgrid",
+                  "description": "CSS Grid lines, tracks, areas, auto-fit vs auto-fill, subgrid and layout recipes."
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 5,
+                  "url": "https://csslib.github.io/site/docs/responsive/",
+                  "name": "Responsive design",
+                  "description": "Container queries, viewport and container units, fluid type with clamp() and user-preference media queries."
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 6,
+                  "url": "https://csslib.github.io/site/docs/color/",
+                  "name": "Color",
+                  "description": "OKLCH, wide-gamut color, color-mix(), relative colors, gradients and light-dark() theming."
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 7,
+                  "url": "https://csslib.github.io/site/docs/motion/",
+                  "name": "Motion & transitions",
+                  "description": "Easing, keyframes, @starting-style, view transitions, scroll-driven animations and reduced motion."
+                }
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How are the CSS Docs different from the Modern CSS page?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Modern CSS page is a catalogue with one card per new feature, a demo and browser support. The docs are guides that explain how whole areas of CSS work, such as the cascade or Grid, with diagrams, reference tables and patterns."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use these features in production?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, unless a guide marks a feature as limited availability. Support notes follow Baseline and were checked in December 2026."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need a framework or build step?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every example is plain CSS. Native nesting, layers and color functions replace most of what preprocessors were used for."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I copy the code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every snippet has a Copy button, and all csslib content is released under the MIT License."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "csslib",
+                "item": "https://csslib.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSS Docs",
+                "item": "https://csslib.github.io/site/docs/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "site/docs/cascade/",
+      "source": "docs-cascade",
+      "section": "docs",
+      "title": "CSS Cascade, Specificity & Cascade Layers Explained with Diagrams | csslib Docs",
+      "description": "How the CSS cascade picks a winner: origins and !important, specificity scoring with :is() and :where(), @layer ordering, @scope proximity, inheritance keywords like revert-layer, and custom properties. Diagrams, tables and copy-ready code.",
+      "og_type": "article",
+      "main_class": "is-docs",
+      "stylesheets": [
+        "/site/styles/docs.css"
+      ],
+      "body_scripts": [
+        "/site/scripts/docs.js"
+      ],
+      "structured_data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "The CSS cascade, specificity and layers",
+            "url": "https://csslib.github.io/site/docs/cascade/",
+            "description": "How the CSS cascade picks a winner: origins and !important, specificity scoring with :is() and :where(), @layer ordering, @scope proximity, inheritance keywords like revert-layer, and custom properties. Diagrams, tables and copy-ready code.",
+            "dateModified": "2026-12-02",
+            "inLanguage": "en",
+            "proficiencyLevel": "Intermediate",
+            "keywords": [
+              "CSS cascade",
+              "CSS specificity",
+              "cascade layers",
+              "@layer",
+              "@scope",
+              "!important",
+              ":where()",
+              "revert-layer",
+              "CSS inheritance"
+            ],
+            "about": {
+              "@type": "Thing",
+              "name": "Cascading Style Sheets"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "csslib",
+              "url": "https://csslib.github.io/"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Abhishek Sengar"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "csslib",
+                "item": "https://csslib.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSS Docs",
+                "item": "https://csslib.github.io/site/docs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Cascade & layers",
+                "item": "https://csslib.github.io/site/docs/cascade/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "site/docs/selectors/",
+      "source": "docs-selectors",
+      "section": "docs",
+      "title": "Modern CSS Selectors: :has(), :is(), :where() & Nesting | csslib Docs",
+      "description": "Visual guide to modern CSS selectors: :has() parent and sibling patterns, :is() and :where() specificity, native nesting, :nth-child(of S), :user-invalid and :state().",
+      "og_type": "article",
+      "main_class": "is-docs",
+      "stylesheets": [
+        "/site/styles/docs.css"
+      ],
+      "body_scripts": [
+        "/site/scripts/docs.js"
+      ],
+      "structured_data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Modern CSS selectors",
+            "url": "https://csslib.github.io/site/docs/selectors/",
+            "description": "Visual guide to modern CSS selectors: :has() parent and sibling patterns, :is() and :where() specificity, native nesting, :nth-child(of S), :user-invalid and :state().",
+            "dateModified": "2026-12-02",
+            "inLanguage": "en",
+            "proficiencyLevel": "Intermediate",
+            "keywords": [
+              "CSS selectors",
+              ":has()",
+              "CSS parent selector",
+              ":is()",
+              ":where()",
+              "CSS nesting",
+              ":nth-child of",
+              ":user-invalid",
+              ":focus-visible",
+              "CSS pseudo-elements",
+              ":state()",
+              "CSS combinators"
+            ],
+            "about": {
+              "@type": "Thing",
+              "name": "Cascading Style Sheets"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "csslib",
+              "url": "https://csslib.github.io/"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Abhishek Sengar"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "csslib",
+                "item": "https://csslib.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSS Docs",
+                "item": "https://csslib.github.io/site/docs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Modern selectors",
+                "item": "https://csslib.github.io/site/docs/selectors/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "site/docs/layout/",
+      "source": "docs-layout",
+      "section": "docs",
+      "title": "CSS Box Model, Flexbox & Alignment Explained with Diagrams | csslib Docs",
+      "description": "Learn the CSS box model, box-sizing, logical properties, margin collapsing, Flexbox grow, shrink and basis, gap, box alignment and the min-width: 0 fix, with diagrams.",
+      "og_type": "article",
+      "main_class": "is-docs",
+      "stylesheets": [
+        "/site/styles/docs.css"
+      ],
+      "body_scripts": [
+        "/site/scripts/docs.js"
+      ],
+      "structured_data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "The box model, Flexbox and alignment",
+            "url": "https://csslib.github.io/site/docs/layout/",
+            "description": "Learn the CSS box model, box-sizing, logical properties, margin collapsing, Flexbox grow, shrink and basis, gap, box alignment and the min-width: 0 fix, with diagrams.",
+            "dateModified": "2026-12-02",
+            "inLanguage": "en",
+            "proficiencyLevel": "Beginner",
+            "keywords": [
+              "CSS box model",
+              "box-sizing",
+              "logical properties",
+              "Flexbox",
+              "flex-grow",
+              "flex-basis",
+              "justify-content",
+              "align-items",
+              "CSS alignment",
+              "min-content",
+              "fit-content",
+              "margin collapsing",
+              "aspect-ratio"
+            ],
+            "about": {
+              "@type": "Thing",
+              "name": "Cascading Style Sheets"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "csslib",
+              "url": "https://csslib.github.io/"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Abhishek Sengar"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "csslib",
+                "item": "https://csslib.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSS Docs",
+                "item": "https://csslib.github.io/site/docs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Flexbox & alignment",
+                "item": "https://csslib.github.io/site/docs/layout/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "site/docs/grid/",
+      "source": "docs-grid",
+      "section": "docs",
+      "title": "CSS Grid & Subgrid Guide with Diagrams and Layout Recipes | csslib Docs",
+      "description": "Learn CSS Grid: lines, tracks and areas, fr and minmax(), auto-fill vs auto-fit, template areas, dense packing, subgrid, alignment, grid lanes and layout recipes.",
+      "og_type": "article",
+      "main_class": "is-docs",
+      "stylesheets": [
+        "/site/styles/docs.css"
+      ],
+      "body_scripts": [
+        "/site/scripts/docs.js"
+      ],
+      "structured_data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "CSS Grid and subgrid, in depth",
+            "url": "https://csslib.github.io/site/docs/grid/",
+            "description": "Learn CSS Grid: lines, tracks and areas, fr and minmax(), auto-fill vs auto-fit, template areas, dense packing, subgrid, alignment, grid lanes and layout recipes.",
+            "dateModified": "2026-12-02",
+            "inLanguage": "en",
+            "proficiencyLevel": "Intermediate",
+            "keywords": [
+              "CSS Grid",
+              "subgrid",
+              "grid-template-areas",
+              "auto-fill vs auto-fit",
+              "minmax",
+              "fr unit",
+              "grid-auto-flow dense",
+              "CSS masonry",
+              "grid-lanes",
+              "CSS layout recipes"
+            ],
+            "about": {
+              "@type": "Thing",
+              "name": "Cascading Style Sheets"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "csslib",
+              "url": "https://csslib.github.io/"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Abhishek Sengar"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "csslib",
+                "item": "https://csslib.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSS Docs",
+                "item": "https://csslib.github.io/site/docs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Grid & subgrid",
+                "item": "https://csslib.github.io/site/docs/grid/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "site/docs/responsive/",
+      "source": "docs-responsive",
+      "section": "docs",
+      "title": "Responsive CSS: Container Queries, dvh Units & clamp() | csslib Docs",
+      "description": "Responsive CSS with diagrams: container queries, media query range syntax, cqi and dvh units, style queries, fluid type with clamp() and prefers-* media features.",
+      "og_type": "article",
+      "main_class": "is-docs",
+      "stylesheets": [
+        "/site/styles/docs.css"
+      ],
+      "body_scripts": [
+        "/site/scripts/docs.js"
+      ],
+      "structured_data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Responsive design with container queries, fluid units and clamp()",
+            "url": "https://csslib.github.io/site/docs/responsive/",
+            "description": "Responsive CSS with diagrams: container queries, media query range syntax, cqi and dvh units, style queries, fluid type with clamp() and prefers-* media features.",
+            "dateModified": "2026-12-02",
+            "inLanguage": "en",
+            "proficiencyLevel": "Intermediate",
+            "keywords": [
+              "responsive design",
+              "container queries",
+              "media query range syntax",
+              "container query units",
+              "dvh svh lvh",
+              "clamp() fluid typography",
+              "prefers-reduced-motion",
+              "responsive images",
+              "auto-fit grid"
+            ],
+            "about": {
+              "@type": "Thing",
+              "name": "Cascading Style Sheets"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "csslib",
+              "url": "https://csslib.github.io/"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Abhishek Sengar"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "csslib",
+                "item": "https://csslib.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSS Docs",
+                "item": "https://csslib.github.io/site/docs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Responsive design",
+                "item": "https://csslib.github.io/site/docs/responsive/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "site/docs/color/",
+      "source": "docs-color",
+      "section": "docs",
+      "title": "Modern CSS Color: OKLCH, color-mix() & Relative Colors | csslib Docs",
+      "description": "Modern CSS color with diagrams: oklch(), Display P3, color-mix(), relative color syntax, palettes, gradient interpolation, light-dark() theming and contrast.",
+      "og_type": "article",
+      "main_class": "is-docs",
+      "stylesheets": [
+        "/site/styles/docs.css"
+      ],
+      "body_scripts": [
+        "/site/scripts/docs.js"
+      ],
+      "structured_data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Modern CSS color: OKLCH, color-mix() and wide gamut",
+            "url": "https://csslib.github.io/site/docs/color/",
+            "description": "Modern CSS color with diagrams: oklch(), Display P3, color-mix(), relative color syntax, palettes, gradient interpolation, light-dark() theming and contrast.",
+            "dateModified": "2026-12-02",
+            "inLanguage": "en",
+            "proficiencyLevel": "Intermediate",
+            "keywords": [
+              "CSS color",
+              "oklch",
+              "OKLCH",
+              "color-mix()",
+              "relative color syntax",
+              "Display P3",
+              "CSS gradients in oklch",
+              "light-dark()",
+              "color-scheme",
+              "accent-color",
+              "forced-colors",
+              "contrast-color()",
+              "CSS color palette"
+            ],
+            "about": {
+              "@type": "Thing",
+              "name": "Cascading Style Sheets"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "csslib",
+              "url": "https://csslib.github.io/"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Abhishek Sengar"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "csslib",
+                "item": "https://csslib.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSS Docs",
+                "item": "https://csslib.github.io/site/docs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Color",
+                "item": "https://csslib.github.io/site/docs/color/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "site/docs/motion/",
+      "source": "docs-motion",
+      "section": "docs",
+      "title": "CSS Transitions, Animations & View Transitions Guide | csslib Docs",
+      "description": "CSS motion with diagrams: transitions vs @keyframes, cheap properties, easing and linear(), @starting-style, @property, view transitions and scroll-driven animations.",
+      "og_type": "article",
+      "main_class": "is-docs",
+      "stylesheets": [
+        "/site/styles/docs.css"
+      ],
+      "body_scripts": [
+        "/site/scripts/docs.js"
+      ],
+      "structured_data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "CSS motion: transitions, animations and view transitions",
+            "url": "https://csslib.github.io/site/docs/motion/",
+            "description": "CSS motion with diagrams: transitions vs @keyframes, cheap properties, easing and linear(), @starting-style, @property, view transitions and scroll-driven animations.",
+            "dateModified": "2026-12-02",
+            "inLanguage": "en",
+            "proficiencyLevel": "Intermediate",
+            "keywords": [
+              "CSS transitions",
+              "CSS animations",
+              "@keyframes",
+              "easing functions",
+              "linear() easing",
+              "@starting-style",
+              "transition-behavior allow-discrete",
+              "view transitions",
+              "scroll-driven animations",
+              "animation-range",
+              "prefers-reduced-motion",
+              "@property"
+            ],
+            "about": {
+              "@type": "Thing",
+              "name": "Cascading Style Sheets"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "csslib",
+              "url": "https://csslib.github.io/"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Abhishek Sengar"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "csslib",
+                "item": "https://csslib.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSS Docs",
+                "item": "https://csslib.github.io/site/docs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Motion & transitions",
+                "item": "https://csslib.github.io/site/docs/motion/"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "error_pages": [
+    {
+      "path": "404.html",
+      "source": "not-found",
+      "title": "Page not found | csslib",
+      "description": "This page does not exist on csslib. Find CSS Studio, PureCharts.css, Modern CSS guides and CSS resources from the csslib home page.",
+      "og_type": "website",
+      "stylesheets": [
+        "/site/styles/home.css"
+      ]
     }
   ],
   "static_pages": [
     {
-      "path": "site/atelier/css-animation-generator/"
+      "path": "site/studio/css-keyframes/app/"
     },
     {
-      "path": "site/atelier/css-gradient-generator/"
+      "path": "site/studio/oklch-gradient-generator/app/"
     },
     {
-      "path": "site/atelier/css-property-playground/"
+      "path": "site/studio/css-property-playground/app/"
     },
     {
-      "path": "site/atelier/css-layout-builder/"
+      "path": "site/studio/css-layout-builder/app/"
     }
   ]
 }

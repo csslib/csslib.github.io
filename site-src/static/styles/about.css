@@ -55,7 +55,7 @@
   width: 88px;
   height: 88px;
   border-radius: 30%;
-  background: conic-gradient(from 200deg, var(--kinetix), var(--chroma), var(--intrinsic), var(--specimen), var(--kinetix));
+  background: conic-gradient(from 200deg, var(--keyframe), var(--oklch-gradient), var(--flexgrid), var(--property-playground), var(--keyframe));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 0 rgba(13, 15, 26, 0.18), 0 18px 30px -12px rgba(13, 15, 26, 0.4);
   color: #ffffff;
   font: 800 30px/1 var(--display-font);

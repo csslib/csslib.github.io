@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (C) 2026 Abhishek Sengar -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Box Model, Flexbox &amp; Alignment Explained with Diagrams | csslib Docs</title>
+  <meta name="description" content="Learn the CSS box model, box-sizing, logical properties, margin collapsing, Flexbox grow, shrink and basis, gap, box alignment and the min-width: 0 fix, with diagrams." />
+  <meta name="theme-color" content="#f5f6fa" />
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href="https://csslib.github.io/site/docs/layout/" />
+  <meta property="og:url" content="https://csslib.github.io/site/docs/layout/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="csslib" />
+  <meta property="og:title" content="CSS Box Model, Flexbox &amp; Alignment Explained with Diagrams | csslib Docs" />
+  <meta property="og:description" content="Learn the CSS box model, box-sizing, logical properties, margin collapsing, Flexbox grow, shrink and basis, gap, box alignment and the min-width: 0 fix, with diagrams." />
+  <meta property="og:image" content="https://csslib.github.io/site/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="csslib: free, open-source CSS projects" />
+  <meta name="twitter:image" content="https://csslib.github.io/site/social-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/site/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;display=swap" />
+  <link rel="stylesheet" href="/site/studio/suite/styles/tokens.css" />
+  <link rel="stylesheet" href="/site/styles/site.css" />
+  <link rel="stylesheet" href="/site/styles/docs.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "The box model, Flexbox and alignment",
+      "url": "https://csslib.github.io/site/docs/layout/",
+      "description": "Learn the CSS box model, box-sizing, logical properties, margin collapsing, Flexbox grow, shrink and basis, gap, box alignment and the min-width: 0 fix, with diagrams.",
+      "dateModified": "2026-12-02",
+      "inLanguage": "en",
+      "proficiencyLevel": "Beginner",
+      "keywords": [
+        "CSS box model",
+        "box-sizing",
+        "logical properties",
+        "Flexbox",
+        "flex-grow",
+        "flex-basis",
+        "justify-content",
+        "align-items",
+        "CSS alignment",
+        "min-content",
+        "fit-content",
+        "margin collapsing",
+        "aspect-ratio"
+      ],
+      "about": {
+        "@type": "Thing",
+        "name": "Cascading Style Sheets"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "csslib",
+        "url": "https://csslib.github.io/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Abhishek Sengar"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "csslib",
+          "item": "https://csslib.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CSS Docs",
+          "item": "https://csslib.github.io/site/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Flexbox & alignment",
+          "item": "https://csslib.github.io/site/docs/layout/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script src="/site/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-bar">
+      <a class="brand" href="/" aria-label="csslib home">
+        <span class="brand-tile"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 5.5c-2.6 0-3.8 1.3-3.8 3.9v3.4c0 1.6-.8 2.5-2.7 2.7v1c1.9.2 2.7 1.1 2.7 2.7v3.4c0 2.6 1.2 3.9 3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 5.5c2.6 0 3.8 1.3 3.8 3.9v3.4c0 1.6.8 2.5 2.7 2.7v1c-1.9.2-2.7 1.1-2.7 2.7v3.4c0 2.6-1.2 3.9-3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="2.4" fill="#6366f1"/><circle cx="12.9" cy="18.4" r="2.4" fill="rgb(var(--keyframe-500-rgb))"/><circle cx="19.1" cy="18.4" r="2.4" fill="rgb(var(--property-playground-500-rgb))"/></svg></span>
+        <span class="brand-text"><span class="brand-name">csslib</span><span class="brand-tagline">Open-source CSS projects</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="site-nav-link" type="button" popovertarget="studio-menu" aria-expanded="false">CSS Studio <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <a class="site-nav-link" href="/site/pure-charts/">PureCharts.css</a>
+        <button class="site-nav-link" type="button" popovertarget="learn-menu" aria-expanded="false">Learn <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <a class="site-nav-link" href="/site/docs/" aria-current="page">Docs</a>
+        <a class="site-nav-link" href="/site/about/">About</a>
+      </nav>
+      <div class="site-header-actions">
+        <a class="button is-small" href="/#projects">Explore projects <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <button class="menu-button" type="button" popovertarget="mobile-menu" aria-expanded="false" aria-label="Menu"><span></span></button>
+    </div>
+    <div class="nav-popover studios-popover" id="studio-menu" popover>
+      <a class="project-menu-head" href="/site/studio/">
+        <span class="brand-tile is-small"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="rgb(var(--keyframe-500-rgb))"/><path d="M22.4 3.6c3.3-.2 6 2 6.1 5 .1 3.6-2.6 6.9-6.3 7.1-3.1.2-6-2-6.1-5-.1-3.4 3-6.9 6.3-7.1Z" fill="rgb(var(--oklch-gradient-500-rgb))"/><rect x="4" y="18" width="12" height="11" fill="rgb(var(--property-playground-500-rgb))"/><path d="M22.5 17.5 29 29H16Z" fill="rgb(var(--flexgrid-500-rgb))"/></svg></span>
+        <span><strong>CSS Studio</strong><small>Four visual CSS studios · Overview →</small></span>
+      </a>
+      <ul class="studio-menu-grid">
+          <li>
+            <a class="studio-menu-item is-keyframe" href="/site/studio/css-keyframes/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/></svg></span>
+              <span><strong>Keyframe Studio</strong><small>CSS animation generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-oklch-gradient" href="/site/studio/oklch-gradient-generator/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 3.2c3.9-.3 7.9 2.3 8.2 6.3.4 4.6-3.1 9.9-8.3 10.9-4.5.8-9-2-9.3-6.4-.3-4.1 2.9-5.4 4.2-7.6 1.2-2 2.3-3 5.2-3.2Z"/></svg></span>
+              <span><strong>OKLCH Gradient Lab</strong><small>CSS gradient generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-property-playground" href="/site/studio/css-property-playground/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16"/></svg></span>
+              <span><strong>CSS Property Playground</strong><small>Interactive CSS property explorer</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-flexgrid" href="/site/studio/css-layout-builder/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3Z"/></svg></span>
+              <span><strong>FlexGrid Builder</strong><small>CSS Grid &amp; Flexbox layout builder</small></span>
+            </a>
+          </li>
+      </ul>
+    </div>
+    <div class="nav-popover learn-popover" id="learn-menu" popover>
+      <ul class="learn-menu-list">
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/docs/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>
+            <span><strong>CSS Docs</strong><small>In-depth guides with diagrams: cascade, selectors, layout, grid, responsive, color and motion</small></span>
+          </a>
+        </li>
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/modern-css/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4Z"/></svg></span>
+            <span><strong>Modern CSS</strong><small>The newest CSS features, with live demos and browser support</small></span>
+          </a>
+        </li>
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/resources/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3.5h10.5L19 7v13.5H5Z"/></svg></span>
+            <span><strong>CSS resources</strong><small>Official specs, docs, support tables and tools</small></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="nav-popover mobile-popover" id="mobile-menu" popover data-anchor="header">
+      <div class="mobile-menu-section">
+        <a class="project-menu-head" href="/site/studio/">
+          <span class="brand-tile is-small"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="rgb(var(--keyframe-500-rgb))"/><path d="M22.4 3.6c3.3-.2 6 2 6.1 5 .1 3.6-2.6 6.9-6.3 7.1-3.1.2-6-2-6.1-5-.1-3.4 3-6.9 6.3-7.1Z" fill="rgb(var(--oklch-gradient-500-rgb))"/><rect x="4" y="18" width="12" height="11" fill="rgb(var(--property-playground-500-rgb))"/><path d="M22.5 17.5 29 29H16Z" fill="rgb(var(--flexgrid-500-rgb))"/></svg></span>
+          <span><strong>CSS Studio</strong><small>Four visual CSS studios</small></span>
+        </a>
+        <ul class="studio-menu-grid">
+          <li>
+            <a class="studio-menu-item is-keyframe" href="/site/studio/css-keyframes/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/></svg></span>
+              <span><strong>Keyframe Studio</strong><small>CSS animation generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-oklch-gradient" href="/site/studio/oklch-gradient-generator/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 3.2c3.9-.3 7.9 2.3 8.2 6.3.4 4.6-3.1 9.9-8.3 10.9-4.5.8-9-2-9.3-6.4-.3-4.1 2.9-5.4 4.2-7.6 1.2-2 2.3-3 5.2-3.2Z"/></svg></span>
+              <span><strong>OKLCH Gradient Lab</strong><small>CSS gradient generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-property-playground" href="/site/studio/css-property-playground/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16"/></svg></span>
+              <span><strong>CSS Property Playground</strong><small>Interactive CSS property explorer</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-flexgrid" href="/site/studio/css-layout-builder/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3Z"/></svg></span>
+              <span><strong>FlexGrid Builder</strong><small>CSS Grid &amp; Flexbox layout builder</small></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="mobile-menu-section">
+        <a class="mobile-menu-link" href="/site/pure-charts/">PureCharts.css — CSS charting library</a>
+        <a class="mobile-menu-link" href="/site/docs/">CSS Docs — in-depth guides with diagrams</a>
+        <a class="mobile-menu-link" href="/site/modern-css/">Modern CSS — new features explained</a>
+        <a class="mobile-menu-link" href="/site/resources/">CSS resources — specs, docs and tools</a>
+        <a class="mobile-menu-link" href="/site/about/">About</a>
+        <a class="button" href="/#projects">Explore projects <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="is-docs">
+    <div class="docs-shell">
+        <svg class="visually-hidden" aria-hidden="true" focusable="false"><defs><marker id="doc-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2a2f45"/></marker></defs></svg>
+        <nav class="docs-sidebar" aria-label="CSS Docs">
+          <div class="docs-sidebar-inner">
+            <div class="docs-sidebar-group">
+              <p class="docs-nav-title">CSS Docs</p>
+              <ul class="docs-nav-list">
+                <li><a href="/site/docs/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg></span>Overview &amp; cheat sheet</a></li>
+                <li><a href="/site/docs/cascade/" style="--nav-icon-color: #4338ca; --nav-icon-soft: #e0e7ff"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4.5 8 2l6 2.5L8 7zM2 8l6 2.5L14 8M2 11.5 8 14l6-2.5"/></svg></span>Cascade &amp; layers</a></li>
+                <li><a href="/site/docs/selectors/" style="--nav-icon-color: #b45309; --nav-icon-soft: #fef3c7"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></span>Modern selectors</a></li>
+                <li><a href="/site/docs/layout/" aria-current="page" style="--nav-icon-color: rgb(var(--flexgrid-700-rgb)); --nav-icon-soft: rgb(var(--flexgrid-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12M5 2.5v3M11 6.5v3M7 10.5v3"/></svg></span>Flexbox &amp; alignment</a></li>
+                <li><a href="/site/docs/grid/" style="--nav-icon-color: rgb(var(--property-playground-700-rgb)); --nav-icon-soft: rgb(var(--property-playground-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2h12v12H2zM2 6.5h12M2 10.5h12M6.5 2v12M10.5 2v12"/></svg></span>Grid &amp; subgrid</a></li>
+                <li><a href="/site/docs/responsive/" style="--nav-icon-color: #0f766e; --nav-icon-soft: #ccfbf1"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 3h9v8h-9zM12 6h2.5v7H12zM4 13.5h4"/></svg></span>Responsive design</a></li>
+                <li><a href="/site/docs/color/" style="--nav-icon-color: rgb(var(--oklch-gradient-700-rgb)); --nav-icon-soft: rgb(var(--oklch-gradient-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2.8 5l10.4 6M2.8 11l10.4-6"/></svg></span>Color</a></li>
+                <li><a href="/site/docs/motion/" style="--nav-icon-color: rgb(var(--keyframe-700-rgb)); --nav-icon-soft: rgb(var(--keyframe-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 13c3 0 4-10 7-10 2 0 2.5 3 5 3"/><circle cx="2" cy="13" r="1"/></svg></span>Motion &amp; transitions</a></li>
+              </ul>
+            </div>
+            <div class="docs-sidebar-group">
+              <p class="docs-nav-title">More to learn</p>
+              <ul class="docs-nav-list">
+                <li><a href="/site/modern-css/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5 9.7 6.3 14.5 8 9.7 9.7 8 14.5 6.3 9.7 1.5 8 6.3 6.3Z"/></svg></span>New CSS features</a></li>
+                <li><a href="/site/resources/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 1.5h6.5l2.5 2.5v10.5h-9z"/></svg></span>CSS resources</a></li>
+              </ul>
+            </div>
+            <div class="docs-sidebar-card">
+              <strong>Try it visually</strong>
+              <span>Every concept here has a hands-on studio. Build grids, tune easing and mix OKLCH colors, then copy the CSS.</span>
+              <a href="/site/studio/">Open CSS Studio →</a>
+            </div>
+          </div>
+        </nav>
+
+      <nav class="docs-toc" aria-labelledby="toc-title">
+        <div class="docs-toc-inner">
+          <p class="docs-nav-title" id="toc-title">On this page</p>
+          <ol class="docs-toc-list">
+            <li><a href="#box-model">The box model</a></li>
+            <li><a href="#logical-properties">Logical properties</a></li>
+            <li><a href="#display">Display and margin collapsing</a></li>
+            <li><a href="#flex-axes">Flexbox axes</a></li>
+            <li><a href="#flex-sizing">Grow, shrink and basis</a></li>
+            <li><a href="#wrapping-gap">Wrapping and gap</a></li>
+            <li><a href="#alignment">Box alignment cheat sheet</a></li>
+            <li><a href="#intrinsic-sizing">Intrinsic sizing</a></li>
+            <li><a href="#patterns">Layout patterns</a></li>
+            <li><a href="#flex-or-grid">Flexbox or Grid?</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="docs-article">
+        <header class="doc-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">csslib</a><span aria-hidden="true">/</span><a href="/site/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Flexbox &amp; alignment</span>
+          </nav>
+          <h1>The box model, Flexbox and alignment</h1>
+          <p class="doc-lead">Every layout starts with boxes. This guide covers how a box is sized, how logical properties make it work in any language, how Flexbox shares out space along a line, and the alignment properties shared by Flexbox and Grid, with the gotchas that trip people up.</p>
+          <ul class="doc-meta">
+            <li>14 min read</li>
+            <li>Beginner to intermediate</li>
+            <li>Updated December 2026</li>
+          </ul>
+          <dl class="doc-summary">
+            <div><dt>You will learn</dt><dd>How boxes are measured, and exactly how Flexbox turns free space into item sizes.</dd></div>
+            <div><dt>Key tools</dt><dd><code>box-sizing</code>, <code>margin-inline</code>, <code>flex</code>, <code>gap</code>, <code>place-items</code>, <code>min-width: 0</code></dd></div>
+            <div><dt>Browser support</dt><dd>All Baseline widely available, except <code>width: stretch</code> (limited).</dd></div>
+          </dl>
+        </header>
+
+        <section class="doc-section" id="box-model" aria-labelledby="box-model-title">
+          <h2 id="box-model-title"><span class="doc-section-number">01</span>The box model</h2>
+          <p class="doc-intro">Every element generates a box with four layers: content, padding, border and margin. <code>box-sizing</code> decides which of those layers <code>width</code> and <code>height</code> measure.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <ul>
+                <li><strong>content-box</strong> (the default): <code>width</code> sets the content only. Padding and border are added on top, so <code>width: 100%</code> plus padding overflows its parent.</li>
+                <li><strong>border-box</strong>: <code>width</code> includes padding and border. The content shrinks to fit. This is what almost every reset sets.</li>
+                <li><strong>Margin</strong> is never part of the size. It is space outside the border, and it can be negative or <code>auto</code>.</li>
+                <li><strong>Outline and box-shadow</strong> are painted outside the border but take no space.</li>
+              </ul>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 300px;
+  padding: 24px;
+  border: 1px solid;
+}</code></pre></div>
+              <p>With <code>border-box</code> the card is 300px wide and its content is 250px. With <code>content-box</code> the same card would be 350px wide.</p>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 262" role="img" aria-labelledby="box-model-svg-title">
+                <title id="box-model-svg-title">Nested rectangles showing margin outside border, border around padding, and padding around content.</title>
+                <rect class="dg-amber" x="10" y="10" width="420" height="220" rx="12" style="stroke-dasharray: 6 4"/>
+                <text x="24" y="30" class="dg-text-amber" style="font-weight: 700">margin</text>
+                <rect class="dg-solid-ink" x="40" y="40" width="360" height="160" rx="8"/>
+                <text x="50" y="52" class="dg-label dg-on-dark">border</text>
+                <rect class="dg-teal" x="56" y="56" width="328" height="128" rx="4"/>
+                <text x="68" y="76" class="dg-text-teal" style="font-weight: 700">padding</text>
+                <rect class="dg-indigo" x="100" y="88" width="240" height="66" rx="4"/>
+                <text x="220" y="117" text-anchor="middle" class="dg-title dg-text-indigo">content</text>
+                <text x="220" y="137" text-anchor="middle" class="dg-label">width × height (content-box)</text>
+                <path class="dg-line" d="M40 246H400M40 241v10M400 241v10"/>
+                <text x="220" y="258" text-anchor="middle" class="dg-label">width with border-box: content + padding + border</text>
+              </svg>
+              <figcaption><strong>The four layers of a box.</strong> <code>border-box</code> measures to the outer edge of the border; margin always sits outside.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="logical-properties" aria-labelledby="logical-properties-title">
+          <h2 id="logical-properties-title"><span class="doc-section-number">02</span>Logical properties</h2>
+          <p class="doc-intro">Physical properties (<code>left</code>, <code>margin-top</code>) are tied to the screen. Logical properties follow the direction text flows: the <strong>inline axis</strong> is the direction of a line of text, and the <strong>block axis</strong> is the direction paragraphs stack. Write them once and the layout adapts to right-to-left and vertical languages.</p>
+          <div class="doc-split">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 232" role="img" aria-labelledby="axes-svg-title">
+                <title id="axes-svg-title">In horizontal writing the inline axis runs left to right and block axis top to bottom. In vertical-rl writing the inline axis runs top to bottom and the block axis right to left.</title>
+                <text x="110" y="18" text-anchor="middle" class="dg-code">horizontal-tb</text>
+                <rect class="dg-box" x="10" y="30" width="200" height="190" rx="12"/>
+                <rect class="dg-sunken" x="40" y="70" width="150" height="12" rx="4"/>
+                <rect class="dg-sunken" x="40" y="92" width="130" height="12" rx="4"/>
+                <rect class="dg-sunken" x="40" y="114" width="150" height="12" rx="4"/>
+                <rect class="dg-sunken" x="40" y="136" width="90" height="12" rx="4"/>
+                <path class="dg-arrow" d="M40 52H190"/>
+                <text x="115" y="46" text-anchor="middle" class="dg-text-teal" style="font-weight: 700">inline →</text>
+                <path class="dg-arrow" d="M24 70V200"/>
+                <text x="0" y="0" class="dg-text-indigo" style="font-weight: 700" transform="translate(34 178) rotate(-90)">block</text>
+                <text x="330" y="18" text-anchor="middle" class="dg-code">vertical-rl</text>
+                <rect class="dg-box" x="230" y="30" width="200" height="190" rx="12"/>
+                <rect class="dg-sunken" x="380" y="60" width="12" height="140" rx="4"/>
+                <rect class="dg-sunken" x="358" y="60" width="12" height="120" rx="4"/>
+                <rect class="dg-sunken" x="336" y="60" width="12" height="140" rx="4"/>
+                <rect class="dg-sunken" x="314" y="60" width="12" height="80" rx="4"/>
+                <path class="dg-arrow" d="M412 60V200"/>
+                <text x="0" y="0" class="dg-text-teal" style="font-weight: 700" transform="translate(424 100) rotate(90)">inline</text>
+                <path class="dg-arrow" d="M392 44H260"/>
+                <text x="244" y="62" class="dg-text-indigo" style="font-weight: 700">← block</text>
+              </svg>
+              <figcaption><strong>Axes follow the writing mode.</strong> <code>margin-inline-start</code> is the left margin in English, the right margin in Arabic and the top margin in vertical Japanese.</figcaption>
+            </figure>
+            <div class="doc-table-scroll">
+              <table class="doc-table">
+                <caption>Mappings for left-to-right, horizontal text.</caption>
+                <thead><tr><th scope="col">Physical</th><th scope="col">Logical</th></tr></thead>
+                <tbody>
+                  <tr><td><code>width</code> / <code>height</code></td><td><code>inline-size</code> / <code>block-size</code></td></tr>
+                  <tr><td><code>min-width</code></td><td><code>min-inline-size</code></td></tr>
+                  <tr><td><code>margin-top</code> / <code>-bottom</code></td><td><code>margin-block-start</code> / <code>-end</code></td></tr>
+                  <tr><td><code>margin-left</code> + <code>-right</code></td><td><code>margin-inline</code></td></tr>
+                  <tr><td><code>padding-top</code> + <code>-bottom</code></td><td><code>padding-block</code></td></tr>
+                  <tr><td><code>border-left</code></td><td><code>border-inline-start</code></td></tr>
+                  <tr><td><code>top</code> / <code>left</code></td><td><code>inset-block-start</code> / <code>inset-inline-start</code></td></tr>
+                  <tr><td><code>top</code> + <code>bottom</code></td><td><code>inset-block</code></td></tr>
+                  <tr><td><code>border-top-left-radius</code></td><td><code>border-start-start-radius</code></td></tr>
+                  <tr><td><code>text-align: left</code></td><td><code>text-align: start</code></td></tr>
+                  <tr><td><code>float: left</code></td><td><code>float: inline-start</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.callout {
+  margin-block: 1.5rem;
+  padding-inline: 1rem 1.5rem;
+  border-inline-start: 4px solid teal;
+  max-inline-size: 65ch;
+}
+
+.wrapper {
+  margin-inline: auto;
+  inline-size: min(100% - 2rem, 1200px);
+}</code></pre></div>
+        </section>
+
+        <section class="doc-section" id="display" aria-labelledby="display-title">
+          <h2 id="display-title"><span class="doc-section-number">03</span>Display and margin collapsing</h2>
+          <p class="doc-intro"><code>display</code> sets two things: the <strong>outer</strong> type (how the box sits among its siblings: block or inline) and the <strong>inner</strong> type (how its children are laid out: flow, flex or grid). The two-value syntax makes this explicit and is Baseline since 2023.</p>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Keyword</th><th scope="col">Two-value form</th><th scope="col">What it means</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>block</code></th><td><code>block flow</code></td><td>Takes a full line; children in normal flow.</td></tr>
+                <tr><th scope="row"><code>inline</code></th><td><code>inline flow</code></td><td>Sits in a line of text; ignores <code>width</code> and vertical margins.</td></tr>
+                <tr><th scope="row"><code>inline-block</code></th><td><code>inline flow-root</code></td><td>Sits in a line, but sized like a block.</td></tr>
+                <tr><th scope="row"><code>flow-root</code></th><td><code>block flow-root</code></td><td>A block that starts a new formatting context: contains floats and stops margin collapse.</td></tr>
+                <tr><th scope="row"><code>flex</code> / <code>inline-flex</code></th><td><code>block flex</code> / <code>inline flex</code></td><td>Children become flex items.</td></tr>
+                <tr><th scope="row"><code>grid</code> / <code>inline-grid</code></th><td><code>block grid</code> / <code>inline grid</code></td><td>Children become grid items.</td></tr>
+                <tr><th scope="row"><code>contents</code></th><td>none</td><td>The box disappears; its children act as children of its parent. Avoid on buttons, lists and tables, where it can hide semantics.</td></tr>
+                <tr><th scope="row"><code>none</code></th><td>none</td><td>No box at all, and removed from the accessibility tree.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-split is-wide-start">
+            <div class="doc-prose">
+              <h3>Margin collapsing</h3>
+              <p>In normal block flow, vertical margins that touch combine into one margin the size of the larger. Two paragraphs with <code>margin-block: 24px</code> and <code>16px</code> sit 24px apart, not 40px.</p>
+              <ul>
+                <li>Adjacent siblings collapse their touching margins.</li>
+                <li>A parent with no padding, border or <code>flow-root</code> collapses with its first and last child, so a child's top margin "leaks" out of the parent.</li>
+                <li>Margins never collapse in flex and grid containers, horizontally, or across padding and borders.</li>
+              </ul>
+              <div class="callout is-note"><strong>Avoid the surprise</strong><p>Space children with <code>gap</code> on a flex or grid parent, or use margins in one direction only (for example <code>margin-block-start</code>).</p></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 340 236" role="img" aria-labelledby="collapse-svg-title">
+                <title id="collapse-svg-title">Two stacked blocks with bottom margin 24px and top margin 16px overlap so the space between them is 24px.</title>
+                <rect class="dg-teal" x="40" y="14" width="200" height="56" rx="8"/>
+                <text x="140" y="47" text-anchor="middle" class="dg-title dg-text-teal">p</text>
+                <rect class="dg-amber" x="40" y="70" width="200" height="72" style="stroke-dasharray: 5 4; opacity: 0.75"/>
+                <text x="140" y="90" text-anchor="middle" class="dg-label">margin-block-end: 24px</text>
+                <rect class="dg-pink" x="40" y="94" width="200" height="48" style="stroke-dasharray: 3 3; opacity: 0.6"/>
+                <text x="140" y="124" text-anchor="middle" class="dg-label">margin-block-start: 16px</text>
+                <rect class="dg-indigo" x="40" y="142" width="200" height="56" rx="8"/>
+                <text x="140" y="175" text-anchor="middle" class="dg-title dg-text-indigo">p</text>
+                <path class="dg-line" d="M256 70H268M256 142H268M262 70V142"/>
+                <text x="274" y="110" class="dg-title">24px</text>
+                <text x="170" y="226" text-anchor="middle" class="dg-label">the smaller margin hides inside the larger one</text>
+              </svg>
+              <figcaption><strong>Collapsing margins.</strong> The result is the larger margin, not the sum.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="flex-axes" aria-labelledby="flex-axes-title">
+          <h2 id="flex-axes-title"><span class="doc-section-number">04</span>Flexbox axes</h2>
+          <p class="doc-intro">Flexbox lays items out in one direction at a time. That direction is the <strong>main axis</strong>; the perpendicular one is the <strong>cross axis</strong>. Every flex property is defined against these two axes, so learning them once explains <code>justify-content</code> versus <code>align-items</code>.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <ul>
+                <li><code>flex-direction: row</code> (default): main axis follows the inline axis, so left to right in English.</li>
+                <li><code>column</code>: main axis follows the block axis, top to bottom.</li>
+                <li><code>row-reverse</code> / <code>column-reverse</code>: swap main-start and main-end. Visual order changes but tab order does not, so prefer them for decoration only.</li>
+                <li><code>justify-*</code> works on the main axis; <code>align-*</code> works on the cross axis.</li>
+              </ul>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.toolbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}</code></pre></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 250" role="img" aria-labelledby="flex-axes-svg-title">
+                <title id="flex-axes-svg-title">A row flex container with three items. The main axis runs horizontally from main-start to main-end; the cross axis runs vertically from cross-start to cross-end.</title>
+                <rect class="dg-box" x="50" y="30" width="370" height="170" rx="14"/>
+                <rect class="dg-teal" x="66" y="70" width="80" height="90" rx="10"/>
+                <text x="106" y="120" text-anchor="middle" class="dg-title dg-text-teal">1</text>
+                <rect class="dg-teal" x="158" y="60" width="110" height="110" rx="10"/>
+                <text x="213" y="120" text-anchor="middle" class="dg-title dg-text-teal">2</text>
+                <rect class="dg-teal" x="280" y="78" width="70" height="74" rx="10"/>
+                <text x="315" y="120" text-anchor="middle" class="dg-title dg-text-teal">3</text>
+                <path class="dg-arrow" d="M66 222H404"/>
+                <text x="66" y="242" class="dg-label">main-start</text>
+                <text x="404" y="242" text-anchor="end" class="dg-label">main-end</text>
+                <text x="235" y="242" text-anchor="middle" class="dg-text-indigo" style="font-weight: 700">main axis · justify-content</text>
+                <path class="dg-arrow" d="M28 44V188"/>
+                <text x="0" y="0" class="dg-text-orange" style="font-weight: 700" transform="translate(20 190) rotate(-90)">cross axis · align-items</text>
+                <text x="404" y="50" text-anchor="end" class="dg-label">cross-start</text>
+                <text x="404" y="190" text-anchor="end" class="dg-label">cross-end</text>
+              </svg>
+              <figcaption><strong>Main and cross axes</strong> for <code>flex-direction: row</code>. With <code>column</code>, the two axes swap.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="flex-sizing" aria-labelledby="flex-sizing-title">
+          <h2 id="flex-sizing-title"><span class="doc-section-number">05</span>Grow, shrink and basis</h2>
+          <p class="doc-intro">Flexbox sizes items in two passes. First each item gets its <code>flex-basis</code>. Then the container measures the leftover space: if there is free space it is shared by <code>flex-grow</code>; if items overflow, the excess is taken away by <code>flex-shrink</code>.</p>
+          <figure class="doc-figure">
+            <svg class="diagram" viewBox="0 0 460 268" role="img" aria-labelledby="flex-grow-svg-title">
+              <title id="flex-grow-svg-title">A 600px container with three 100px items leaves 300px of free space. With flex-grow 1, 2 and 1 the space splits into 75, 150 and 75 pixels, giving items of 175, 250 and 175 pixels.</title>
+              <text x="20" y="20" class="dg-label">STEP 1 · flex-basis: 100px each, container 600px</text>
+              <rect class="dg-sunken" x="20" y="30" width="420" height="62" rx="10"/>
+              <rect class="dg-teal" x="26" y="36" width="64" height="50" rx="8"/>
+              <rect class="dg-indigo" x="96" y="36" width="64" height="50" rx="8"/>
+              <rect class="dg-teal" x="166" y="36" width="64" height="50" rx="8"/>
+              <text x="58" y="66" text-anchor="middle" class="dg-code">100</text>
+              <text x="128" y="66" text-anchor="middle" class="dg-code">100</text>
+              <text x="198" y="66" text-anchor="middle" class="dg-code">100</text>
+              <rect class="dg-dashed" x="236" y="36" width="198" height="50" rx="8"/>
+              <text x="335" y="66" text-anchor="middle" class="dg-text-amber" style="font-weight: 700">free space 300px</text>
+              <text x="20" y="122" class="dg-label">STEP 2 · flex-grow 1 : 2 : 1 → 4 shares of 75px</text>
+              <rect class="dg-sunken" x="20" y="132" width="420" height="62" rx="10"/>
+              <rect class="dg-teal" x="26" y="138" width="117" height="50" rx="8"/>
+              <rect class="dg-indigo" x="149" y="138" width="166" height="50" rx="8"/>
+              <rect class="dg-teal" x="321" y="138" width="113" height="50" rx="8"/>
+              <text x="84" y="160" text-anchor="middle" class="dg-code">grow: 1</text>
+              <text x="84" y="178" text-anchor="middle" class="dg-title dg-text-teal">175px</text>
+              <text x="232" y="160" text-anchor="middle" class="dg-code">grow: 2</text>
+              <text x="232" y="178" text-anchor="middle" class="dg-title dg-text-indigo">250px</text>
+              <text x="377" y="160" text-anchor="middle" class="dg-code">grow: 1</text>
+              <text x="377" y="178" text-anchor="middle" class="dg-title dg-text-teal">175px</text>
+              <text x="20" y="226" class="dg-label">size = basis + free space × (grow ÷ total grow)</text>
+              <text x="20" y="246" class="dg-code">100 + 300 × 2/4 = 250px</text>
+            </svg>
+            <figcaption><strong>Sharing free space.</strong> <code>flex-grow</code> splits the leftover space, not the whole width. Items only end up in a 1 : 2 : 1 ratio if their basis is 0, which is what <code>flex: 1</code> does.</figcaption>
+          </figure>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <h3>How shrinking works</h3>
+              <p>When items overflow, each one gives up space in proportion to <code>flex-shrink × flex-basis</code>. Two 200px items in a 300px container with <code>flex-shrink: 1</code> each lose 50px, ending at 150px. A larger item shrinks more, because it has more to give.</p>
+              <p>An item never shrinks below its <strong>automatic minimum size</strong>, which is roughly its <code>min-content</code> width: the longest word or widest image. That is why long URLs and code blocks push flex layouts wider. See <a href="#intrinsic-sizing">the min-width: 0 fix</a>.</p>
+              <p><code>flex-shrink: 0</code> stops an item shrinking at all, which suits icons and avatars.</p>
+            </div>
+            <div class="doc-table-scroll">
+              <table class="doc-table">
+                <caption>The <code>flex</code> shorthand sets grow, shrink and basis together.</caption>
+                <thead><tr><th scope="col">Shorthand</th><th scope="col">Expands to</th><th scope="col">Behaviour</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>flex: initial</code></th><td><code>0 1 auto</code></td><td>Default. Content size, can shrink, never grows.</td></tr>
+                  <tr><th scope="row"><code>flex: auto</code></th><td><code>1 1 auto</code></td><td>Content size first, then shares free space.</td></tr>
+                  <tr><th scope="row"><code>flex: none</code></th><td><code>0 0 auto</code></td><td>Fixed at content size.</td></tr>
+                  <tr><th scope="row"><code>flex: 1</code></th><td><code>1 1 0%</code></td><td>Equal widths, ignoring content.</td></tr>
+                  <tr><th scope="row"><code>flex: 2</code></th><td><code>2 1 0%</code></td><td>Twice the share of a <code>flex: 1</code> sibling.</td></tr>
+                  <tr><th scope="row"><code>flex: 240px</code></th><td><code>1 1 240px</code></td><td>Starts at 240px, then grows and shrinks.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="wrapping-gap" aria-labelledby="wrapping-gap-title">
+          <h2 id="wrapping-gap-title"><span class="doc-section-number">06</span>Wrapping and gap</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>By default flex items stay on one line and shrink. <code>flex-wrap: wrap</code> lets them break onto new lines once they reach their basis. Each line is then laid out on its own: free space is shared within a line, not across lines, so the last line's items can grow wider than the rest.</p>
+              <p><code>gap</code> (also <code>row-gap</code> and <code>column-gap</code>) adds space only between items, never at the edges. It replaces the old negative-margin trick and works in Flexbox, Grid and multi-column layout.</p>
+              <p>With wrapping on, <code>align-content</code> controls how the lines themselves are spaced in the cross axis.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.cards {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 16px;
+}
+
+.cards &gt; * {
+  flex: 1 1 260px;
+}</code></pre></div>
+          </div>
+          <div class="callout is-warning"><strong>Wrapping cards that never line up?</strong><p>A wrapped flex row cannot align columns across lines. If the last row should keep the same widths as the rows above, use Grid with <code>repeat(auto-fill, minmax(260px, 1fr))</code>.</p></div>
+        </section>
+
+        <section class="doc-section" id="alignment" aria-labelledby="alignment-title">
+          <h2 id="alignment-title"><span class="doc-section-number">07</span>Box alignment cheat sheet</h2>
+          <p class="doc-intro">Flexbox and Grid share one set of alignment properties. The rule of thumb: <code>*-content</code> moves the whole group of items (or tracks), <code>*-items</code> sets the default for every item, and <code>*-self</code> overrides one item. <code>justify</code> is the inline (or main) axis; <code>align</code> is the block (or cross) axis.</p>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Flexbox</th><th scope="col">Grid</th><th scope="col">Block layout</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>justify-content</code></th><td>Distributes free space along the main axis</td><td>Positions the tracks in the inline axis</td><td>No effect</td></tr>
+                <tr><th scope="row"><code>align-content</code></th><td>Spaces the lines; needs <code>flex-wrap</code></td><td>Positions the tracks in the block axis</td><td>Aligns content vertically, Baseline 2024</td></tr>
+                <tr><th scope="row"><code>justify-items</code></th><td>Ignored</td><td>Default inline alignment inside each area</td><td>No effect</td></tr>
+                <tr><th scope="row"><code>align-items</code></th><td>Default cross-axis alignment of items</td><td>Default block alignment inside each area</td><td>No effect</td></tr>
+                <tr><th scope="row"><code>justify-self</code></th><td>Ignored; use <code>margin-inline: auto</code></td><td>One item's inline alignment</td><td>Absolutely positioned boxes</td></tr>
+                <tr><th scope="row"><code>align-self</code></th><td>One item's cross-axis alignment</td><td>One item's block alignment</td><td>Absolutely positioned boxes</td></tr>
+                <tr><th scope="row"><code>gap</code></th><td>Between items and lines</td><td>Between tracks</td><td>Multi-column only</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="doc-cards">
+            <li><h3>Distribution values</h3><p>For <code>*-content</code>: share free space between and around items.</p><pre><code>justify-content: space-between;
+justify-content: space-around;
+justify-content: space-evenly;</code></pre></li>
+            <li><h3>Position values</h3><p>Work for content, items and self. Prefer <code>start</code>/<code>end</code> over <code>flex-start</code>/<code>left</code>.</p><pre><code>align-items: start;
+align-items: center;
+align-items: end;
+align-items: baseline;</code></pre></li>
+            <li><h3>stretch and normal</h3><p>The default <code>normal</code> acts as <code>stretch</code> for items without a fixed size, so flex items fill the line's height.</p><pre><code>.row { align-items: stretch; }
+.row &gt; img { align-self: start; }</code></pre></li>
+            <li><h3>place-* shorthands</h3><p>Set <code>align</code> then <code>justify</code> in one line. One value sets both.</p><pre><code>place-content: center;
+place-items: center start;
+place-self: end;</code></pre></li>
+            <li><h3>safe alignment</h3><p><code>safe</code> falls back to <code>start</code> when centering would push content off the start edge, where it cannot be scrolled to.</p><pre><code>justify-content: safe center;</code></pre></li>
+            <li><h3>auto margins win</h3><p>In Flexbox, an <code>auto</code> margin absorbs free space before <code>justify-content</code> runs.</p><pre><code>.nav .logout {
+  margin-inline-start: auto;
+}</code></pre></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="intrinsic-sizing" aria-labelledby="intrinsic-sizing-title">
+          <h2 id="intrinsic-sizing-title"><span class="doc-section-number">08</span>Intrinsic sizing and the min-width: 0 gotcha</h2>
+          <p class="doc-intro">Intrinsic sizes come from the content itself. These keywords work for <code>width</code>, <code>height</code>, their logical versions, <code>flex-basis</code> and grid track sizes.</p>
+          <div class="doc-split is-wide-end">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 400 236" role="img" aria-labelledby="intrinsic-svg-title">
+                <title id="intrinsic-svg-title">The same sentence sized with min-content wraps at every word, with max-content stays on one line, and with fit-content fills the available width up to its max-content size.</title>
+                <text x="10" y="18" class="dg-code">min-content</text>
+                <rect class="dg-teal" x="10" y="26" width="76" height="84" rx="8"/>
+                <text x="18" y="46" class="dg-label">Ship</text>
+                <text x="18" y="64" class="dg-label">modern</text>
+                <text x="18" y="82" class="dg-label">layouts</text>
+                <text x="18" y="100" class="dg-label">today</text>
+                <text x="110" y="18" class="dg-code">max-content</text>
+                <rect class="dg-indigo" x="110" y="26" width="200" height="30" rx="8"/>
+                <text x="120" y="46" class="dg-label">Ship modern layouts today</text>
+                <text x="110" y="84" class="dg-code">fit-content</text>
+                <rect class="dg-dashed" x="110" y="92" width="280" height="30" rx="8"/>
+                <rect class="dg-orange" x="110" y="92" width="200" height="30" rx="8"/>
+                <text x="120" y="112" class="dg-label">Ship modern layouts today</text>
+                <text x="350" y="112" text-anchor="middle" class="dg-label">space</text>
+                <text x="10" y="152" class="dg-code">fit-content in a narrow parent</text>
+                <rect class="dg-dashed" x="10" y="160" width="150" height="66" rx="8"/>
+                <rect class="dg-orange" x="10" y="160" width="150" height="66" rx="8"/>
+                <text x="20" y="184" class="dg-label">Ship modern</text>
+                <text x="20" y="202" class="dg-label">layouts today</text>
+                <text x="180" y="192" class="dg-label">min(max-content,</text>
+                <text x="180" y="210" class="dg-label">max(min-content, available))</text>
+              </svg>
+              <figcaption><strong>Intrinsic keywords.</strong> <code>fit-content</code> behaves like <code>max-content</code> when there is room and wraps when there is not.</figcaption>
+            </figure>
+            <dl class="doc-columns is-two">
+              <div><dt><code>min-content</code></dt><dd>As narrow as possible: wraps at every opportunity. The width of the longest word or widest image.</dd></div>
+              <div><dt><code>max-content</code></dt><dd>As wide as the content wants, with no wrapping. Can overflow.</dd></div>
+              <div><dt><code>fit-content</code></dt><dd>Fills the available space but never grows past <code>max-content</code>. Good for buttons and tags.</dd></div>
+              <div><dt><code>fit-content(300px)</code></dt><dd>Grid track function: like <code>fit-content</code>, capped at 300px.</dd></div>
+              <div><dt><code>stretch</code></dt><dd>Fills the containing block minus margins. Limited availability: Chromium only, with <code>-webkit-fill-available</code> as the fallback.</dd></div>
+              <div><dt><code>auto</code></dt><dd>For block boxes, fills the line. For flex items, uses the content size before growing.</dd></div>
+            </dl>
+          </div>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <h3>Why does my flex item overflow?</h3>
+              <p>Flex and grid items default to <code>min-width: auto</code>, which means "never narrower than my <code>min-content</code>". A long word, a <code>&lt;pre&gt;</code> block or a wide table inside a <code>flex: 1</code> column then forces the whole row wider than the screen, and <code>overflow</code> or <code>text-overflow</code> on the child seems to do nothing.</p>
+              <p>Set <code>min-width: 0</code> (or <code>min-inline-size: 0</code>) on the item so it is allowed to shrink. In Grid, use <code>minmax(0, 1fr)</code> instead of <code>1fr</code>. Setting <code>overflow</code> to anything other than <code>visible</code> on the item also resets its automatic minimum.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.layout {
+  display: flex;
+}
+
+.layout-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.layout-main pre {
+  overflow-x: auto;
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="patterns" aria-labelledby="patterns-title">
+          <h2 id="patterns-title"><span class="doc-section-number">09</span>Layout patterns you can copy</h2>
+          <div class="doc-demo">
+            <nav aria-label="Demo navigation" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14px; font-weight: 600">
+              <span style="padding: 4px 10px; border-radius: 8px; background: var(--learn-soft)">Logo</span>
+              <span>Docs</span>
+              <span>Blog</span>
+              <span style="margin-inline-start: auto; padding: 4px 10px; border-radius: 8px; background: var(--ink); color: #ffffff">Sign in</span>
+            </nav>
+            <p class="doc-demo-caption">A live flex row: <code>margin-inline-start: auto</code> on the last item pushes it to the end.</p>
+          </div>
+          <ul class="doc-cards is-wide">
+            <li><h3>Center anything</h3><p>Two lines in Grid, or three in Flexbox. Works for unknown sizes.</p><pre><code>.center {
+  display: grid;
+  place-items: center;
+}</code></pre></li>
+            <li><h3>Push to the end</h3><p>An auto margin takes all free space on one side.</p><pre><code>.nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav .account {
+  margin-inline-start: auto;
+}</code></pre></li>
+            <li><h3>Cluster</h3><p>Tags, buttons and chips that wrap naturally with even spacing.</p><pre><code>.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}</code></pre></li>
+            <li><h3>Sidebar that wraps</h3><p>Sidebar stays 240px; the main area takes the rest, and wraps below once it would be narrower than half.</p><pre><code>.with-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.sidebar { flex: 1 1 240px; }
+
+.main {
+  flex: 999 1 0;
+  min-width: 50%;
+}</code></pre></li>
+            <li><h3>Holy grail</h3><p>Header, footer, and three columns, with the footer kept at the bottom of short pages.</p><pre><code>body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+}
+
+.page main { flex: 1; min-width: 0; }
+.page aside { flex: 0 0 200px; }</code></pre></li>
+            <li><h3>Media object</h3><p>Fixed image, flexible text, aligned to the top.</p><pre><code>.media {
+  display: flex;
+  gap: 16px;
+  align-items: start;
+}
+
+.media img {
+  flex: none;
+  inline-size: 64px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}</code></pre></li>
+          </ul>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <h3>aspect-ratio</h3>
+              <p><code>aspect-ratio</code> gives a box a preferred shape when only one dimension is set. It replaced the padding-top percentage hack and has been Baseline since 2021. Pair it with <code>object-fit</code> for images, and remember that content taller than the ratio allows still grows the box unless you set <code>min-height: 0</code> or <code>overflow</code>.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.video {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.avatar {
+  inline-size: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="flex-or-grid" aria-labelledby="flex-or-grid-title">
+          <h2 id="flex-or-grid-title"><span class="doc-section-number">10</span>Flexbox or Grid?</h2>
+          <p class="doc-intro">Both are fully supported and they mix freely: a grid page can hold flex toolbars. Choose by asking whether the layout is driven by the content or by the container.</p>
+          <div class="doc-do-dont">
+            <div><h4>Reach for Flexbox when</h4><ul>
+              <li>Items sit in one row or one column.</li>
+              <li>Each item's size should come from its content: nav links, buttons, tags.</li>
+              <li>You want items to wrap and each line to fill itself.</li>
+              <li>You need to push one item away with an auto margin.</li>
+            </ul></div>
+            <div style="border-top-color: #6366f1"><h4 style="color: #4338ca">Reach for Grid when</h4><ul>
+              <li>Items must line up in rows <em>and</em> columns.</li>
+              <li>The container defines the sizes: page layouts, card galleries.</li>
+              <li>The last row of wrapped cards should match the others.</li>
+              <li>Nested content must align across siblings (subgrid).</li>
+            </ul></div>
+          </div>
+          <ul class="doc-links" aria-label="Further reading">
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction" rel="noopener">MDN: Box model</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values" rel="noopener">MDN: Logical properties</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts" rel="noopener">MDN: Flexbox basics</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_alignment" rel="noopener">MDN: Box alignment</a></li>
+            <li><a href="https://drafts.csswg.org/css-flexbox-1/" rel="noopener">Spec: CSS Flexbox 1</a></li>
+            <li><a href="https://drafts.csswg.org/css-align-3/" rel="noopener">Spec: CSS Box Alignment 3</a></li>
+            <li><a href="https://drafts.csswg.org/css-sizing-3/" rel="noopener">Spec: CSS Sizing 3</a></li>
+            <li><a href="/site/studio/css-layout-builder/">Try it: FlexGrid Builder</a></li>
+          </ul>
+        </section>
+
+        <nav class="doc-pager" aria-label="Previous and next guide">
+          <a href="/site/docs/selectors/"><small>← Previous</small><strong>Modern selectors</strong></a>
+          <a class="is-next" href="/site/docs/grid/"><small>Next →</small><strong>Grid &amp; subgrid</strong></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/" aria-label="csslib home">
+        <span class="brand-tile"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 5.5c-2.6 0-3.8 1.3-3.8 3.9v3.4c0 1.6-.8 2.5-2.7 2.7v1c1.9.2 2.7 1.1 2.7 2.7v3.4c0 2.6 1.2 3.9 3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 5.5c2.6 0 3.8 1.3 3.8 3.9v3.4c0 1.6.8 2.5 2.7 2.7v1c-1.9.2-2.7 1.1-2.7 2.7v3.4c0 2.6-1.2 3.9-3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="2.4" fill="#6366f1"/><circle cx="12.9" cy="18.4" r="2.4" fill="rgb(var(--keyframe-500-rgb))"/><circle cx="19.1" cy="18.4" r="2.4" fill="rgb(var(--property-playground-500-rgb))"/></svg></span>
+        <span class="brand-text"><span class="brand-name">csslib</span><span class="brand-tagline">Open-source CSS projects</span></span>
+      </a>
+          <p>A growing collection of free, open-source CSS projects: visual studios, libraries and experiments that run in your browser.</p>
+        </div>
+        <div class="footer-column">
+          <h2>CSS Studio</h2>
+          <ul>
+            <li><a href="/site/studio/">All studios</a></li>
+            <li><a href="/site/studio/css-keyframes/">Keyframe Studio</a></li>
+            <li><a href="/site/studio/oklch-gradient-generator/">OKLCH Gradient Lab</a></li>
+            <li><a href="/site/studio/css-property-playground/">CSS Property Playground</a></li>
+            <li><a href="/site/studio/css-layout-builder/">FlexGrid Builder</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>PureCharts.css</h2>
+          <ul>
+            <li><a href="/site/pure-charts/">Documentation</a></li>
+            <li><a href="/site/pure-charts/#gallery">Chart gallery</a></li>
+            <li><a href="/pure-charts-1.0.0.css" download>Download v1.0.0</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>CSS Docs</h2>
+          <ul>
+            <li><a href="/site/docs/">All docs &amp; cheat sheet</a></li>
+            <li><a href="/site/docs/cascade/">Cascade &amp; layers</a></li>
+            <li><a href="/site/docs/selectors/">Modern selectors</a></li>
+            <li><a href="/site/docs/layout/">Flexbox &amp; alignment</a></li>
+            <li><a href="/site/docs/grid/">Grid &amp; subgrid</a></li>
+            <li><a href="/site/docs/responsive/">Responsive design</a></li>
+            <li><a href="/site/docs/color/">Color</a></li>
+            <li><a href="/site/docs/motion/">Motion &amp; transitions</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="/site/modern-css/">Modern CSS</a></li>
+            <li><a href="/site/resources/">CSS resources</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="noopener">MDN CSS docs</a></li>
+            <li><a href="https://drafts.csswg.org/" rel="noopener">CSS specifications</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>csslib</h2>
+          <ul>
+            <li><a href="/">All projects</a></li>
+            <li><a href="/site/about/">About</a></li>
+            <li><a href="https://github.com/monad-one" rel="noopener me">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/abhishek-sengar" rel="noopener me">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Abhishek Sengar. All csslib projects are released under the <a href="/LICENSE">MIT License</a>.</span>
+        <span>Plain HTML and CSS, with a little JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site/scripts/docs.js" defer></script>
+</body>
+</html>

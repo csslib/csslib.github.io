@@ -320,7 +320,7 @@
 .demo-media-thumb {
   min-height: 72px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--learn), var(--vektor));
+  background: linear-gradient(135deg, var(--learn), var(--pure-charts));
 }
 
 @container (min-width: 380px) {
@@ -499,7 +499,7 @@
   width: 150px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: conic-gradient(from var(--demo-angle), var(--learn), var(--vektor), #f59e0b, var(--learn));
+  background: conic-gradient(from var(--demo-angle), var(--learn), var(--pure-charts), #f59e0b, var(--learn));
   animation: demo-spin 4s linear infinite;
 }
 

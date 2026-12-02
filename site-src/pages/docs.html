@@ -1,0 +1,302 @@
+    <div class="docs-shell">
+{{> docs-sidebar}}
+      <nav class="docs-toc" aria-labelledby="toc-title">
+        <div class="docs-toc-inner">
+          <p class="docs-nav-title" id="toc-title">On this page</p>
+          <ol class="docs-toc-list">
+            <li><a href="#guides">All guides</a></li>
+            <li><a href="#path">Learning path</a></li>
+            <li><a href="#cheat-sheet">Modern CSS cheat sheet</a></li>
+            <li><a href="#choose">Pick the right tool</a></li>
+            <li><a href="#baseline-css">A modern base stylesheet</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="docs-article">
+        <header class="doc-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">csslib</a><span aria-hidden="true">/</span><span aria-current="page">Docs</span>
+          </nav>
+          <h1>CSS Docs</h1>
+          <p class="doc-lead">In-depth, illustrated guides to how modern CSS really works: the cascade, selectors, Flexbox, Grid, responsive design, color and motion. Each guide explains the mechanism with diagrams, then gives you tables, patterns and copy-ready code.</p>
+          <ul class="doc-meta">
+            <li>7 guides</li>
+            <li>40+ diagrams and tables</li>
+            <li>Free, no sign-up</li>
+            <li>Updated December 2026</li>
+          </ul>
+          <dl class="doc-summary">
+            <div><dt>Who it is for</dt><dd>Developers who know some CSS and want to understand why it behaves the way it does.</dd></div>
+            <div><dt>How to read</dt><dd>Follow the learning path in order, or jump to a guide from the sidebar.</dd></div>
+            <div><dt>Looking for new features?</dt><dd>The <a href="/site/modern-css/">Modern CSS</a> page lists each new feature with live demos and browser support.</dd></div>
+          </dl>
+        </header>
+
+        <section class="doc-section" id="guides" aria-labelledby="guides-title">
+          <h2 id="guides-title"><span class="doc-section-number">01</span>All guides</h2>
+          <ul class="docs-hub-grid">
+            <li>
+              <a class="docs-hub-card" href="/site/docs/cascade/" style="--hub-card-soft: #eef2ff">
+                <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false"><g transform="translate(70 18)"><path d="M0 30 80 0l80 30-80 30z" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><path d="M0 50 80 80l80-30" fill="none" stroke="#0d9488" stroke-width="2"/><path d="M0 68 80 98l80-30" fill="none" stroke="#f9572a" stroke-width="2"/><text x="80" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#4338ca">@layer</text></g></svg>
+                <strong>Cascade &amp; layers</strong>
+                <p>How the browser picks a winning rule: origins, specificity, <code>@layer</code>, <code>@scope</code> and inheritance.</p>
+                <ul class="chip-list"><li>specificity</li><li>@layer</li><li>@scope</li><li>revert-layer</li></ul>
+              </a>
+            </li>
+            <li>
+              <a class="docs-hub-card" href="/site/docs/selectors/" style="--hub-card-soft: #fef3c7">
+                <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false"><circle cx="150" cy="22" r="11" fill="#d97706"/><path d="M150 33v14M150 47 100 66M150 47l50 19M100 77v14M200 77v14" stroke="#92400e" stroke-width="2" fill="none"/><rect x="82" y="66" width="36" height="22" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="2"/><rect x="182" y="66" width="36" height="22" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/><circle cx="100" cy="100" r="8" fill="#ffffff" stroke="#d97706" stroke-width="2"/><circle cx="200" cy="100" r="8" fill="#d97706"/><text x="232" y="83" font-size="13" font-weight="700" fill="#92400e">:has()</text></svg>
+                <strong>Modern selectors</strong>
+                <p><code>:has()</code>, <code>:is()</code>, <code>:where()</code>, nesting, form-state pseudo-classes and a full selector reference.</p>
+                <ul class="chip-list"><li>:has()</li><li>nesting</li><li>:user-invalid</li><li>nth-child of S</li></ul>
+              </a>
+            </li>
+            <li>
+              <a class="docs-hub-card" href="/site/docs/layout/" style="--hub-card-soft: rgb(var(--flexgrid-50-rgb))">
+                <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false"><rect x="40" y="24" width="220" height="72" rx="10" fill="#ffffff" stroke="rgb(var(--flexgrid-500-rgb))" stroke-width="2"/><rect x="52" y="36" width="40" height="48" rx="6" fill="rgb(var(--flexgrid-200-rgb))"/><rect x="100" y="36" width="96" height="48" rx="6" fill="rgb(var(--flexgrid-500-rgb))"/><rect x="204" y="36" width="44" height="48" rx="6" fill="rgb(var(--flexgrid-200-rgb))"/><path d="M52 106h196" stroke="rgb(var(--flexgrid-700-rgb))" stroke-width="2" marker-end="url(#doc-arrowhead)"/><text x="148" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">flex: 1</text></svg>
+                <strong>Flexbox &amp; alignment</strong>
+                <p>The box model, logical properties, flex sizing math and the Box Alignment properties shared by Flexbox and Grid.</p>
+                <ul class="chip-list"><li>flex-basis</li><li>place-items</li><li>logical properties</li><li>min-content</li></ul>
+              </a>
+            </li>
+            <li>
+              <a class="docs-hub-card" href="/site/docs/grid/" style="--hub-card-soft: rgb(var(--property-playground-50-rgb))">
+                <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false"><g fill="#ffffff" stroke="rgb(var(--property-playground-600-rgb))" stroke-width="2"><rect x="60" y="14" width="180" height="24" rx="6" fill="rgb(var(--property-playground-500-rgb))"/><rect x="60" y="46" width="52" height="60" rx="6" fill="rgb(var(--property-playground-200-rgb))"/><rect x="120" y="46" width="120" height="26" rx="6"/><rect x="120" y="80" width="56" height="26" rx="6"/><rect x="184" y="80" width="56" height="26" rx="6"/></g><text x="150" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">grid-template-areas</text></svg>
+                <strong>Grid &amp; subgrid</strong>
+                <p>Lines, tracks and areas, <code>auto-fit</code> vs <code>auto-fill</code>, implicit grids, subgrid and layout recipes.</p>
+                <ul class="chip-list"><li>fr</li><li>minmax()</li><li>subgrid</li><li>named lines</li></ul>
+              </a>
+            </li>
+            <li>
+              <a class="docs-hub-card" href="/site/docs/responsive/" style="--hub-card-soft: #f0fdfa">
+                <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false"><rect x="30" y="16" width="150" height="92" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="42" y="30" width="126" height="30" rx="6" fill="#99f6e4"/><rect x="42" y="68" width="60" height="28" rx="6" fill="#ccfbf1"/><rect x="108" y="68" width="60" height="28" rx="6" fill="#ccfbf1"/><rect x="204" y="16" width="66" height="92" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="214" y="30" width="46" height="22" rx="5" fill="#99f6e4"/><rect x="214" y="58" width="46" height="18" rx="5" fill="#ccfbf1"/><rect x="214" y="82" width="46" height="18" rx="5" fill="#ccfbf1"/></svg>
+                <strong>Responsive design</strong>
+                <p>Container queries, <code>cqi</code> and <code>dvh</code> units, fluid type with <code>clamp()</code> and user-preference queries.</p>
+                <ul class="chip-list"><li>@container</li><li>clamp()</li><li>dvh</li><li>prefers-*</li></ul>
+              </a>
+            </li>
+            <li>
+              <a class="docs-hub-card" href="/site/docs/color/" style="--hub-card-soft: rgb(var(--oklch-gradient-50-rgb))">
+                <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false"><defs><linearGradient id="hub-color-gradient" x1="0" x2="1"><stop offset="0" stop-color="oklch(0.7 0.18 20)"/><stop offset="0.33" stop-color="oklch(0.7 0.18 120)"/><stop offset="0.66" stop-color="oklch(0.7 0.18 220)"/><stop offset="1" stop-color="oklch(0.7 0.18 320)"/></linearGradient></defs><rect x="40" y="22" width="220" height="34" rx="10" fill="url(#hub-color-gradient)"/><g stroke="#ffffff" stroke-width="2"><rect x="40" y="68" width="40" height="34" rx="8" fill="oklch(0.92 0.05 330)"/><rect x="85" y="68" width="40" height="34" rx="8" fill="oklch(0.8 0.1 330)"/><rect x="130" y="68" width="40" height="34" rx="8" fill="oklch(0.65 0.18 330)"/><rect x="175" y="68" width="40" height="34" rx="8" fill="oklch(0.5 0.17 330)"/><rect x="220" y="68" width="40" height="34" rx="8" fill="oklch(0.35 0.12 330)"/></g></svg>
+                <strong>Color</strong>
+                <p>OKLCH, wide gamut, <code>color-mix()</code>, relative colors, gradient interpolation and theming with <code>light-dark()</code>.</p>
+                <ul class="chip-list"><li>oklch()</li><li>color-mix()</li><li>display-p3</li><li>light-dark()</li></ul>
+              </a>
+            </li>
+            <li>
+              <a class="docs-hub-card" href="/site/docs/motion/" style="--hub-card-soft: rgb(var(--keyframe-50-rgb))">
+                <svg viewBox="0 0 300 120" aria-hidden="true" focusable="false"><path d="M40 100h220M40 100V18" stroke="rgb(var(--keyframe-300-rgb))" stroke-width="2" fill="none"/><path d="M40 100C110 100 120 18 260 18" stroke="rgb(var(--keyframe-500-rgb))" stroke-width="3" fill="none"/><circle cx="40" cy="100" r="6" fill="rgb(var(--keyframe-600-rgb))"/><circle cx="260" cy="18" r="6" fill="rgb(var(--keyframe-600-rgb))"/><path d="M40 100 110 100M260 18 120 18" stroke="rgb(var(--keyframe-400-rgb))" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/></svg>
+                <strong>Motion &amp; transitions</strong>
+                <p>Easing curves, keyframes, <code>@starting-style</code>, view transitions, scroll-driven animations and reduced motion.</p>
+                <ul class="chip-list"><li>linear()</li><li>@starting-style</li><li>view transitions</li><li>animation-timeline</li></ul>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="path" aria-labelledby="path-title">
+          <h2 id="path-title"><span class="doc-section-number">02</span>Learning path</h2>
+          <p class="doc-intro">The guides build on each other. Rules first, then boxes, then the space boxes live in, then the paint and motion on top.</p>
+          <figure class="doc-figure">
+            <svg class="diagram" viewBox="0 0 720 200" role="img" aria-labelledby="path-svg-title">
+              <title id="path-svg-title">Learning path in three stages: rules (cascade, selectors), layout (flexbox, grid, responsive) and presentation (color, motion).</title>
+              <text x="20" y="22" class="dg-label">1 · RULES</text>
+              <text x="250" y="22" class="dg-label">2 · LAYOUT</text>
+              <text x="560" y="22" class="dg-label">3 · PRESENTATION</text>
+              <rect class="dg-indigo" x="20" y="36" width="190" height="52" rx="12"/>
+              <text x="115" y="67" text-anchor="middle" class="dg-title">Cascade &amp; layers</text>
+              <rect class="dg-amber" x="20" y="116" width="190" height="52" rx="12"/>
+              <text x="115" y="147" text-anchor="middle" class="dg-title">Modern selectors</text>
+              <path class="dg-arrow" d="M115 90v22"/>
+              <rect class="dg-blue" x="250" y="36" width="130" height="52" rx="12"/>
+              <text x="315" y="67" text-anchor="middle" class="dg-title">Flexbox</text>
+              <rect class="dg-teal" x="250" y="116" width="130" height="52" rx="12"/>
+              <text x="315" y="147" text-anchor="middle" class="dg-title">Grid</text>
+              <rect class="dg-box" x="400" y="76" width="130" height="52" rx="12"/>
+              <text x="465" y="107" text-anchor="middle" class="dg-title">Responsive</text>
+              <path class="dg-arrow" d="M212 142h34"/>
+              <path class="dg-arrow" d="M315 90v22"/>
+              <path class="dg-arrow" d="M382 62q14 0 18 14"/>
+              <path class="dg-arrow" d="M382 142q14 0 18 -14"/>
+              <rect class="dg-pink" x="560" y="36" width="140" height="52" rx="12"/>
+              <text x="630" y="67" text-anchor="middle" class="dg-title">Color</text>
+              <rect class="dg-orange" x="560" y="116" width="140" height="52" rx="12"/>
+              <text x="630" y="147" text-anchor="middle" class="dg-title">Motion</text>
+              <path class="dg-arrow" d="M532 96q14 -10 26 -26"/>
+              <path class="dg-arrow" d="M630 90v22"/>
+              <text x="360" y="194" text-anchor="middle" class="dg-label">Each guide stands alone; arrows show the order that makes the next guide easiest.</text>
+            </svg>
+            <figcaption><strong>Suggested order.</strong> If you only have an hour, read the cascade and Grid guides first; they explain most real-world CSS surprises.</figcaption>
+          </figure>
+        </section>
+
+        <section class="doc-section" id="cheat-sheet" aria-labelledby="cheat-sheet-title">
+          <h2 id="cheat-sheet-title"><span class="doc-section-number">03</span>Modern CSS cheat sheet</h2>
+          <p class="doc-intro">The one-liners worth memorising, grouped by guide. Every entry works in all major browsers as of December 2026 unless marked <em>limited</em>.</p>
+          <div class="cheat-sheet">
+            <section style="--cheat-color: #6366f1" aria-label="Cascade">
+              <h3>Cascade</h3>
+              <dl>
+                <div><dt><code>@layer a, b, c;</code></dt><dd>Declare layer order once; later layers win.</dd></div>
+                <div><dt><code>:where(.x)</code></dt><dd>Match without adding specificity.</dd></div>
+                <div><dt><code>@scope (.card) to (.slot)</code></dt><dd>Style a subtree, stop at a boundary.</dd></div>
+                <div><dt><code>all: revert-layer</code></dt><dd>Undo the current layer's styles.</dd></div>
+                <div><dt><code>font: inherit</code></dt><dd>Make form controls use page type.</dd></div>
+              </dl>
+            </section>
+            <section style="--cheat-color: #d97706" aria-label="Selectors">
+              <h3>Selectors</h3>
+              <dl>
+                <div><dt><code>.card:has(img)</code></dt><dd>Select a parent by its content.</dd></div>
+                <div><dt><code>h2:has(+ p)</code></dt><dd>Select an element by what follows it.</dd></div>
+                <div><dt><code>.a { &amp;:hover { } }</code></dt><dd>Native nesting, no preprocessor.</dd></div>
+                <div><dt><code>:user-invalid</code></dt><dd>Invalid only after the user interacts.</dd></div>
+                <div><dt><code>:nth-child(2 of .on)</code></dt><dd>Count only matching siblings.</dd></div>
+              </dl>
+            </section>
+            <section style="--cheat-color: rgb(var(--flexgrid-500-rgb))" aria-label="Flexbox and alignment">
+              <h3>Flexbox &amp; alignment</h3>
+              <dl>
+                <div><dt><code>flex: 1</code></dt><dd>Grow and shrink from a zero basis: equal columns.</dd></div>
+                <div><dt><code>margin-inline-start: auto</code></dt><dd>Push an item to the end.</dd></div>
+                <div><dt><code>place-items: center</code></dt><dd>Center in both axes (Grid).</dd></div>
+                <div><dt><code>min-width: 0</code></dt><dd>Let a flex item shrink below its content.</dd></div>
+                <div><dt><code>inline-size: fit-content</code></dt><dd>Shrink-wrap a block to its content.</dd></div>
+              </dl>
+            </section>
+            <section style="--cheat-color: rgb(var(--property-playground-500-rgb))" aria-label="Grid">
+              <h3>Grid</h3>
+              <dl>
+                <div><dt><code>repeat(auto-fit, minmax(min(100%, 16rem), 1fr))</code></dt><dd>Responsive cards with no media queries.</dd></div>
+                <div><dt><code>grid-template-rows: subgrid</code></dt><dd>Align nested rows to the parent grid.</dd></div>
+                <div><dt><code>grid-area: 1 / 1</code></dt><dd>Stack children in one cell.</dd></div>
+                <div><dt><code>grid-column: 1 / -1</code></dt><dd>Span every column.</dd></div>
+                <div><dt><code>grid-auto-flow: dense</code></dt><dd>Backfill holes in the grid.</dd></div>
+              </dl>
+            </section>
+            <section style="--cheat-color: #0d9488" aria-label="Responsive">
+              <h3>Responsive</h3>
+              <dl>
+                <div><dt><code>container-type: inline-size</code></dt><dd>Make an element queryable by width.</dd></div>
+                <div><dt><code>@container (width &gt; 40rem)</code></dt><dd>Respond to the container, not the viewport.</dd></div>
+                <div><dt><code>font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem)</code></dt><dd>Fluid type with a floor and a ceiling.</dd></div>
+                <div><dt><code>min-block-size: 100dvh</code></dt><dd>Full height that tracks mobile toolbars.</dd></div>
+                <div><dt><code>@media (width &gt;= 48rem)</code></dt><dd>Range syntax for media queries.</dd></div>
+              </dl>
+            </section>
+            <section style="--cheat-color: rgb(var(--oklch-gradient-500-rgb))" aria-label="Color">
+              <h3>Color</h3>
+              <dl>
+                <div><dt><code>oklch(0.65 0.15 250)</code></dt><dd>Lightness, chroma, hue; even steps.</dd></div>
+                <div><dt><code>color-mix(in oklch, red, blue 30%)</code></dt><dd>Blend two colors in any space.</dd></div>
+                <div><dt><code>oklch(from var(--c) l c h / 50%)</code></dt><dd>Derive a translucent variant.</dd></div>
+                <div><dt><code>light-dark(#fff, #111)</code></dt><dd>Pick a value by <code>color-scheme</code>.</dd></div>
+                <div><dt><code>linear-gradient(in oklch, …)</code></dt><dd>Gradients without a grey middle.</dd></div>
+              </dl>
+            </section>
+            <section style="--cheat-color: rgb(var(--keyframe-500-rgb))" aria-label="Motion">
+              <h3>Motion</h3>
+              <dl>
+                <div><dt><code>@starting-style { opacity: 0 }</code></dt><dd>Animate an element's first appearance.</dd></div>
+                <div><dt><code>transition: display .3s allow-discrete</code></dt><dd>Fade out before <code>display: none</code>.</dd></div>
+                <div><dt><code>animation-timeline: view()</code></dt><dd>Drive keyframes by scroll position.</dd></div>
+                <div><dt><code>view-transition-name: hero</code></dt><dd>Morph an element between states.</dd></div>
+                <div><dt><code>@media (prefers-reduced-motion: reduce)</code></dt><dd>Tone down motion on request.</dd></div>
+              </dl>
+            </section>
+          </div>
+        </section>
+
+        <section class="doc-section" id="choose" aria-labelledby="choose-title">
+          <h2 id="choose-title"><span class="doc-section-number">04</span>Pick the right tool</h2>
+          <p class="doc-intro">Most CSS problems have an old answer and a modern one. Reach for the right-hand column first.</p>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <thead><tr><th scope="col">You want to…</th><th scope="col">Old approach</th><th scope="col">Modern answer</th><th scope="col">Guide</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Override a library's styles</th><td>Higher specificity, <code>!important</code></td><td><code>@import … layer(vendor)</code></td><td><a href="/site/docs/cascade/#layers">Cascade</a></td></tr>
+                <tr><th scope="row">Style a parent by its child</th><td>JavaScript class toggles</td><td><code>:has()</code></td><td><a href="/site/docs/selectors/">Selectors</a></td></tr>
+                <tr><th scope="row">Lay out a row of items</th><td>Floats, inline-block</td><td>Flexbox with <code>gap</code></td><td><a href="/site/docs/layout/">Flexbox</a></td></tr>
+                <tr><th scope="row">Build a page or card grid</th><td>12-column frameworks</td><td>Grid, <code>auto-fit</code>, subgrid</td><td><a href="/site/docs/grid/">Grid</a></td></tr>
+                <tr><th scope="row">Adapt a component to its slot</th><td>Viewport media queries</td><td>Container queries</td><td><a href="/site/docs/responsive/">Responsive</a></td></tr>
+                <tr><th scope="row">Generate tints and shades</th><td>Sass <code>lighten()</code></td><td><code>color-mix()</code>, relative color</td><td><a href="/site/docs/color/">Color</a></td></tr>
+                <tr><th scope="row">Support dark mode</th><td>Duplicate rule sets</td><td><code>color-scheme</code> + <code>light-dark()</code></td><td><a href="/site/docs/color/">Color</a></td></tr>
+                <tr><th scope="row">Animate in and out of <code>display: none</code></th><td>setTimeout juggling</td><td><code>@starting-style</code> + <code>allow-discrete</code></td><td><a href="/site/docs/motion/">Motion</a></td></tr>
+                <tr><th scope="row">Scroll-linked effects</th><td>Scroll listeners</td><td><code>animation-timeline</code></td><td><a href="/site/docs/motion/">Motion</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-section" id="baseline-css" aria-labelledby="baseline-css-title">
+          <h2 id="baseline-css-title"><span class="doc-section-number">05</span>A modern base stylesheet</h2>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <p>A small starting point that applies ideas from every guide. It is layered, so anything you write later overrides it without a specificity fight.</p>
+              <ul>
+                <li><strong>Layers</strong> keep the reset weakest.</li>
+                <li><strong><code>color-scheme</code></strong> gives native controls and scrollbars a dark mode.</li>
+                <li><strong><code>interpolate-size</code></strong> lets <code>height: auto</code> animate where supported; elsewhere it is ignored.</li>
+                <li><strong><code>text-wrap</code></strong> balances headings and avoids lonely last words.</li>
+                <li><strong>Reduced motion</strong> is respected globally.</li>
+              </ul>
+              <div class="callout is-note"><strong>Make it yours</strong><p>Change <code>--brand</code> and the whole palette follows, because the other colors derive from it with relative color syntax.</p></div>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@layer reset, tokens, base, components, utilities;
+
+@layer reset {
+  *, ::before, ::after { box-sizing: border-box; }
+  :where(body, h1, h2, h3, p, figure) { margin: 0; }
+  :where(img, svg, video) { display: block; max-inline-size: 100%; }
+  :where(button, input, select, textarea) { font: inherit; }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+    interpolate-size: allow-keywords;
+    --brand: oklch(0.6 0.15 185);
+    --brand-soft: oklch(from var(--brand) 0.95 0.04 h);
+    --text: light-dark(#0d0f1a, #e8eaf3);
+    --surface: light-dark(#ffffff, #12141f);
+    --space: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+  }
+}
+
+@layer base {
+  body {
+    background: var(--surface);
+    color: var(--text);
+    font: 100%/1.6 system-ui, sans-serif;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: var(--brand); }
+  :focus-visible { outline: 3px solid var(--brand); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title"><span class="doc-section-number">06</span>Questions</h2>
+          <div class="faq">
+            <details><summary>How are the CSS Docs different from the Modern CSS page?</summary><p>The <a href="/site/modern-css/">Modern CSS</a> page is a catalogue: one card per new feature, with a demo and browser support. The docs are guides: they explain how whole areas of CSS work, such as the cascade or Grid, with diagrams, reference tables and patterns.</p></details>
+            <details><summary>Can I use these features in production?</summary><p>Yes, unless a guide marks a feature as limited availability. Support notes follow Baseline, the cross-browser status used by MDN and web.dev, and were checked in December 2026.</p></details>
+            <details><summary>Do I need a framework or build step?</summary><p>No. Every example is plain CSS that works in a stylesheet or a &lt;style&gt; element. Native nesting, layers and color functions replace most of what preprocessors were used for.</p></details>
+            <details><summary>Can I copy the code?</summary><p>Yes. Every snippet has a Copy button, and all csslib content is released under the MIT License.</p></details>
+          </div>
+        </section>
+
+        <nav class="doc-pager" aria-label="Next guide">
+          <a class="is-next" href="/site/docs/cascade/"><small>Start reading →</small><strong>Cascade &amp; layers</strong></a>
+        </nav>
+      </article>
+    </div>

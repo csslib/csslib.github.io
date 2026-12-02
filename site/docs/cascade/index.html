@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (C) 2026 Abhishek Sengar -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Cascade, Specificity &amp; Cascade Layers Explained with Diagrams | csslib Docs</title>
+  <meta name="description" content="How the CSS cascade picks a winner: origins and !important, specificity scoring with :is() and :where(), @layer ordering, @scope proximity, inheritance keywords like revert-layer, and custom properties. Diagrams, tables and copy-ready code." />
+  <meta name="theme-color" content="#f5f6fa" />
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href="https://csslib.github.io/site/docs/cascade/" />
+  <meta property="og:url" content="https://csslib.github.io/site/docs/cascade/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="csslib" />
+  <meta property="og:title" content="CSS Cascade, Specificity &amp; Cascade Layers Explained with Diagrams | csslib Docs" />
+  <meta property="og:description" content="How the CSS cascade picks a winner: origins and !important, specificity scoring with :is() and :where(), @layer ordering, @scope proximity, inheritance keywords like revert-layer, and custom properties. Diagrams, tables and copy-ready code." />
+  <meta property="og:image" content="https://csslib.github.io/site/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="csslib: free, open-source CSS projects" />
+  <meta name="twitter:image" content="https://csslib.github.io/site/social-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/site/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;display=swap" />
+  <link rel="stylesheet" href="/site/studio/suite/styles/tokens.css" />
+  <link rel="stylesheet" href="/site/styles/site.css" />
+  <link rel="stylesheet" href="/site/styles/docs.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "The CSS cascade, specificity and layers",
+      "url": "https://csslib.github.io/site/docs/cascade/",
+      "description": "How the CSS cascade picks a winner: origins and !important, specificity scoring with :is() and :where(), @layer ordering, @scope proximity, inheritance keywords like revert-layer, and custom properties. Diagrams, tables and copy-ready code.",
+      "dateModified": "2026-12-02",
+      "inLanguage": "en",
+      "proficiencyLevel": "Intermediate",
+      "keywords": [
+        "CSS cascade",
+        "CSS specificity",
+        "cascade layers",
+        "@layer",
+        "@scope",
+        "!important",
+        ":where()",
+        "revert-layer",
+        "CSS inheritance"
+      ],
+      "about": {
+        "@type": "Thing",
+        "name": "Cascading Style Sheets"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "csslib",
+        "url": "https://csslib.github.io/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Abhishek Sengar"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "csslib",
+          "item": "https://csslib.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CSS Docs",
+          "item": "https://csslib.github.io/site/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cascade & layers",
+          "item": "https://csslib.github.io/site/docs/cascade/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script src="/site/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-bar">
+      <a class="brand" href="/" aria-label="csslib home">
+        <span class="brand-tile"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 5.5c-2.6 0-3.8 1.3-3.8 3.9v3.4c0 1.6-.8 2.5-2.7 2.7v1c1.9.2 2.7 1.1 2.7 2.7v3.4c0 2.6 1.2 3.9 3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 5.5c2.6 0 3.8 1.3 3.8 3.9v3.4c0 1.6.8 2.5 2.7 2.7v1c-1.9.2-2.7 1.1-2.7 2.7v3.4c0 2.6-1.2 3.9-3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="2.4" fill="#6366f1"/><circle cx="12.9" cy="18.4" r="2.4" fill="rgb(var(--keyframe-500-rgb))"/><circle cx="19.1" cy="18.4" r="2.4" fill="rgb(var(--property-playground-500-rgb))"/></svg></span>
+        <span class="brand-text"><span class="brand-name">csslib</span><span class="brand-tagline">Open-source CSS projects</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="site-nav-link" type="button" popovertarget="studio-menu" aria-expanded="false">CSS Studio <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <a class="site-nav-link" href="/site/pure-charts/">PureCharts.css</a>
+        <button class="site-nav-link" type="button" popovertarget="learn-menu" aria-expanded="false">Learn <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <a class="site-nav-link" href="/site/docs/" aria-current="page">Docs</a>
+        <a class="site-nav-link" href="/site/about/">About</a>
+      </nav>
+      <div class="site-header-actions">
+        <a class="button is-small" href="/#projects">Explore projects <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <button class="menu-button" type="button" popovertarget="mobile-menu" aria-expanded="false" aria-label="Menu"><span></span></button>
+    </div>
+    <div class="nav-popover studios-popover" id="studio-menu" popover>
+      <a class="project-menu-head" href="/site/studio/">
+        <span class="brand-tile is-small"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="rgb(var(--keyframe-500-rgb))"/><path d="M22.4 3.6c3.3-.2 6 2 6.1 5 .1 3.6-2.6 6.9-6.3 7.1-3.1.2-6-2-6.1-5-.1-3.4 3-6.9 6.3-7.1Z" fill="rgb(var(--oklch-gradient-500-rgb))"/><rect x="4" y="18" width="12" height="11" fill="rgb(var(--property-playground-500-rgb))"/><path d="M22.5 17.5 29 29H16Z" fill="rgb(var(--flexgrid-500-rgb))"/></svg></span>
+        <span><strong>CSS Studio</strong><small>Four visual CSS studios · Overview →</small></span>
+      </a>
+      <ul class="studio-menu-grid">
+          <li>
+            <a class="studio-menu-item is-keyframe" href="/site/studio/css-keyframes/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/></svg></span>
+              <span><strong>Keyframe Studio</strong><small>CSS animation generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-oklch-gradient" href="/site/studio/oklch-gradient-generator/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 3.2c3.9-.3 7.9 2.3 8.2 6.3.4 4.6-3.1 9.9-8.3 10.9-4.5.8-9-2-9.3-6.4-.3-4.1 2.9-5.4 4.2-7.6 1.2-2 2.3-3 5.2-3.2Z"/></svg></span>
+              <span><strong>OKLCH Gradient Lab</strong><small>CSS gradient generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-property-playground" href="/site/studio/css-property-playground/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16"/></svg></span>
+              <span><strong>CSS Property Playground</strong><small>Interactive CSS property explorer</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-flexgrid" href="/site/studio/css-layout-builder/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3Z"/></svg></span>
+              <span><strong>FlexGrid Builder</strong><small>CSS Grid &amp; Flexbox layout builder</small></span>
+            </a>
+          </li>
+      </ul>
+    </div>
+    <div class="nav-popover learn-popover" id="learn-menu" popover>
+      <ul class="learn-menu-list">
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/docs/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>
+            <span><strong>CSS Docs</strong><small>In-depth guides with diagrams: cascade, selectors, layout, grid, responsive, color and motion</small></span>
+          </a>
+        </li>
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/modern-css/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4Z"/></svg></span>
+            <span><strong>Modern CSS</strong><small>The newest CSS features, with live demos and browser support</small></span>
+          </a>
+        </li>
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/resources/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3.5h10.5L19 7v13.5H5Z"/></svg></span>
+            <span><strong>CSS resources</strong><small>Official specs, docs, support tables and tools</small></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="nav-popover mobile-popover" id="mobile-menu" popover data-anchor="header">
+      <div class="mobile-menu-section">
+        <a class="project-menu-head" href="/site/studio/">
+          <span class="brand-tile is-small"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="rgb(var(--keyframe-500-rgb))"/><path d="M22.4 3.6c3.3-.2 6 2 6.1 5 .1 3.6-2.6 6.9-6.3 7.1-3.1.2-6-2-6.1-5-.1-3.4 3-6.9 6.3-7.1Z" fill="rgb(var(--oklch-gradient-500-rgb))"/><rect x="4" y="18" width="12" height="11" fill="rgb(var(--property-playground-500-rgb))"/><path d="M22.5 17.5 29 29H16Z" fill="rgb(var(--flexgrid-500-rgb))"/></svg></span>
+          <span><strong>CSS Studio</strong><small>Four visual CSS studios</small></span>
+        </a>
+        <ul class="studio-menu-grid">
+          <li>
+            <a class="studio-menu-item is-keyframe" href="/site/studio/css-keyframes/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/></svg></span>
+              <span><strong>Keyframe Studio</strong><small>CSS animation generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-oklch-gradient" href="/site/studio/oklch-gradient-generator/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 3.2c3.9-.3 7.9 2.3 8.2 6.3.4 4.6-3.1 9.9-8.3 10.9-4.5.8-9-2-9.3-6.4-.3-4.1 2.9-5.4 4.2-7.6 1.2-2 2.3-3 5.2-3.2Z"/></svg></span>
+              <span><strong>OKLCH Gradient Lab</strong><small>CSS gradient generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-property-playground" href="/site/studio/css-property-playground/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16"/></svg></span>
+              <span><strong>CSS Property Playground</strong><small>Interactive CSS property explorer</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-flexgrid" href="/site/studio/css-layout-builder/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3Z"/></svg></span>
+              <span><strong>FlexGrid Builder</strong><small>CSS Grid &amp; Flexbox layout builder</small></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="mobile-menu-section">
+        <a class="mobile-menu-link" href="/site/pure-charts/">PureCharts.css — CSS charting library</a>
+        <a class="mobile-menu-link" href="/site/docs/">CSS Docs — in-depth guides with diagrams</a>
+        <a class="mobile-menu-link" href="/site/modern-css/">Modern CSS — new features explained</a>
+        <a class="mobile-menu-link" href="/site/resources/">CSS resources — specs, docs and tools</a>
+        <a class="mobile-menu-link" href="/site/about/">About</a>
+        <a class="button" href="/#projects">Explore projects <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="is-docs">
+    <div class="docs-shell">
+        <svg class="visually-hidden" aria-hidden="true" focusable="false"><defs><marker id="doc-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2a2f45"/></marker></defs></svg>
+        <nav class="docs-sidebar" aria-label="CSS Docs">
+          <div class="docs-sidebar-inner">
+            <div class="docs-sidebar-group">
+              <p class="docs-nav-title">CSS Docs</p>
+              <ul class="docs-nav-list">
+                <li><a href="/site/docs/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg></span>Overview &amp; cheat sheet</a></li>
+                <li><a href="/site/docs/cascade/" aria-current="page" style="--nav-icon-color: #4338ca; --nav-icon-soft: #e0e7ff"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4.5 8 2l6 2.5L8 7zM2 8l6 2.5L14 8M2 11.5 8 14l6-2.5"/></svg></span>Cascade &amp; layers</a></li>
+                <li><a href="/site/docs/selectors/" style="--nav-icon-color: #b45309; --nav-icon-soft: #fef3c7"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></span>Modern selectors</a></li>
+                <li><a href="/site/docs/layout/" style="--nav-icon-color: rgb(var(--flexgrid-700-rgb)); --nav-icon-soft: rgb(var(--flexgrid-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12M5 2.5v3M11 6.5v3M7 10.5v3"/></svg></span>Flexbox &amp; alignment</a></li>
+                <li><a href="/site/docs/grid/" style="--nav-icon-color: rgb(var(--property-playground-700-rgb)); --nav-icon-soft: rgb(var(--property-playground-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2h12v12H2zM2 6.5h12M2 10.5h12M6.5 2v12M10.5 2v12"/></svg></span>Grid &amp; subgrid</a></li>
+                <li><a href="/site/docs/responsive/" style="--nav-icon-color: #0f766e; --nav-icon-soft: #ccfbf1"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 3h9v8h-9zM12 6h2.5v7H12zM4 13.5h4"/></svg></span>Responsive design</a></li>
+                <li><a href="/site/docs/color/" style="--nav-icon-color: rgb(var(--oklch-gradient-700-rgb)); --nav-icon-soft: rgb(var(--oklch-gradient-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2.8 5l10.4 6M2.8 11l10.4-6"/></svg></span>Color</a></li>
+                <li><a href="/site/docs/motion/" style="--nav-icon-color: rgb(var(--keyframe-700-rgb)); --nav-icon-soft: rgb(var(--keyframe-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 13c3 0 4-10 7-10 2 0 2.5 3 5 3"/><circle cx="2" cy="13" r="1"/></svg></span>Motion &amp; transitions</a></li>
+              </ul>
+            </div>
+            <div class="docs-sidebar-group">
+              <p class="docs-nav-title">More to learn</p>
+              <ul class="docs-nav-list">
+                <li><a href="/site/modern-css/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5 9.7 6.3 14.5 8 9.7 9.7 8 14.5 6.3 9.7 1.5 8 6.3 6.3Z"/></svg></span>New CSS features</a></li>
+                <li><a href="/site/resources/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 1.5h6.5l2.5 2.5v10.5h-9z"/></svg></span>CSS resources</a></li>
+              </ul>
+            </div>
+            <div class="docs-sidebar-card">
+              <strong>Try it visually</strong>
+              <span>Every concept here has a hands-on studio. Build grids, tune easing and mix OKLCH colors, then copy the CSS.</span>
+              <a href="/site/studio/">Open CSS Studio →</a>
+            </div>
+          </div>
+        </nav>
+
+      <nav class="docs-toc" aria-labelledby="toc-title">
+        <div class="docs-toc-inner">
+          <p class="docs-nav-title" id="toc-title">On this page</p>
+          <ol class="docs-toc-list">
+            <li><a href="#cascade-steps">How the cascade decides</a></li>
+            <li><a href="#origins">Origins and !important</a></li>
+            <li><a href="#specificity">Specificity</a></li>
+            <li><a href="#layers">Cascade layers</a></li>
+            <li><a href="#scope">@scope and proximity</a></li>
+            <li><a href="#inheritance">Inheritance and keywords</a></li>
+            <li><a href="#custom-properties">Custom properties</a></li>
+            <li><a href="#architecture">A layered architecture</a></li>
+            <li><a href="#debugging">Debugging checklist</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="docs-article">
+        <header class="doc-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">csslib</a><span aria-hidden="true">/</span><a href="/site/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Cascade &amp; layers</span>
+          </nav>
+          <h1>The CSS cascade, specificity and layers</h1>
+          <p class="doc-lead">When two rules set the same property on the same element, the cascade picks a winner. Knowing its steps in order (origin, layers, specificity, scope, then source order) turns "why is my style not applying?" into a quick lookup instead of a guessing game.</p>
+          <ul class="doc-meta">
+            <li>12 min read</li>
+            <li>Beginner to advanced</li>
+            <li>Updated December 2026</li>
+          </ul>
+          <dl class="doc-summary">
+            <div><dt>You will learn</dt><dd>The exact order the browser uses to resolve conflicting declarations.</dd></div>
+            <div><dt>Key tools</dt><dd><code>@layer</code>, <code>@scope</code>, <code>:where()</code>, <code>revert-layer</code></dd></div>
+            <div><dt>Browser support</dt><dd>Everything here is Baseline: layers since 2022, <code>@scope</code> since 2026.</dd></div>
+          </dl>
+        </header>
+
+        <section class="doc-section" id="cascade-steps" aria-labelledby="cascade-steps-title">
+          <h2 id="cascade-steps-title"><span class="doc-section-number">01</span>How the cascade decides</h2>
+          <p class="doc-intro">For every property of every element, the browser collects all declarations that match, then sorts them. It moves to the next step only when the current step is a tie. The first step that separates two declarations decides the winner, and later steps never get a say.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <ol>
+                <li><strong>Origin and importance.</strong> Browser defaults, your styles, and <code>!important</code> versions of each.</li>
+                <li><strong>Context.</strong> Shadow DOM: outer page styles beat a component's own normal styles.</li>
+                <li><strong>Style attribute.</strong> Inline <code>style=""</code> beats any selector.</li>
+                <li><strong>Layers.</strong> Later <code>@layer</code> beats earlier; unlayered styles beat all layers.</li>
+                <li><strong>Specificity.</strong> IDs, then classes, then types.</li>
+                <li><strong>Scope proximity.</strong> The closer <code>@scope</code> root wins.</li>
+                <li><strong>Order of appearance.</strong> The last declaration wins.</li>
+              </ol>
+              <div class="callout is-note"><strong>The key insight</strong><p>Layers are checked <em>before</em> specificity. A single class in a later layer beats an ID selector in an earlier one.</p></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 372" role="img" aria-labelledby="cascade-steps-svg-title">
+                <title id="cascade-steps-svg-title">The seven cascade steps as a funnel, from origin and importance down to order of appearance.</title>
+                <rect class="dg-indigo" x="10" y="8" width="420" height="40" rx="10"/>
+                <text x="26" y="33" class="dg-title">1 · Origin &amp; importance</text><text x="416" y="33" text-anchor="end" class="dg-label">user agent · author · !important</text>
+                <rect class="dg-indigo" x="30" y="58" width="380" height="40" rx="10"/>
+                <text x="46" y="83" class="dg-title">2 · Context</text><text x="396" y="83" text-anchor="end" class="dg-label">shadow host vs. shadow tree</text>
+                <rect class="dg-blue" x="50" y="108" width="340" height="40" rx="10"/>
+                <text x="66" y="133" class="dg-title">3 · Style attribute</text><text x="376" y="133" text-anchor="end" class="dg-label">style="…"</text>
+                <rect class="dg-teal" x="70" y="158" width="300" height="40" rx="10"/>
+                <text x="86" y="183" class="dg-title">4 · Layers</text><text x="356" y="183" text-anchor="end" class="dg-label">@layer order</text>
+                <rect class="dg-amber" x="90" y="208" width="260" height="40" rx="10"/>
+                <text x="106" y="233" class="dg-title">5 · Specificity</text><text x="336" y="233" text-anchor="end" class="dg-label">(A, B, C)</text>
+                <rect class="dg-pink" x="110" y="258" width="220" height="40" rx="10"/>
+                <text x="126" y="283" class="dg-title">6 · Scope proximity</text>
+                <rect class="dg-orange" x="130" y="308" width="180" height="40" rx="10"/>
+                <text x="146" y="333" class="dg-title">7 · Source order</text>
+                <path class="dg-arrow" d="M220 352v16"/>
+              </svg>
+              <figcaption><strong>The cascade funnel.</strong> Each band only matters when every band above it is a tie.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="origins" aria-labelledby="origins-title">
+          <h2 id="origins-title"><span class="doc-section-number">02</span>Origins and !important</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>Styles come from three <strong>origins</strong>: the browser's default stylesheet (user agent), the reader's own preferences (user), and your stylesheets (author). Normal author styles beat everything else, which is why your CSS overrides the browser default margins on <code>body</code>.</p>
+              <p><code>!important</code> flips the order. An important user style, such as a reader forcing a larger font, beats an important author style. That reversal protects accessibility settings, and it is also why <code>!important</code> inside cascade layers behaves "backwards" (see <a href="#layers">layers</a>).</p>
+              <p>Animations and transitions sit in their own slots: running <code>@keyframes</code> override normal declarations, and transitions override even <code>!important</code> ones while they run.</p>
+            </div>
+            <div class="doc-table-scroll">
+              <table class="doc-table">
+                <caption>Highest priority at the top.</caption>
+                <thead><tr><th scope="col">Rank</th><th scope="col">Origin</th><th scope="col">Example</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1</th><td>Transitions</td><td><code>transition: color .3s</code> in flight</td></tr>
+                  <tr><th scope="row">2</th><td>User agent <code>!important</code></td><td>Forced form control styles</td></tr>
+                  <tr><th scope="row">3</th><td>User <code>!important</code></td><td>Reader's minimum font size</td></tr>
+                  <tr><th scope="row">4</th><td>Author <code>!important</code></td><td><code>.hidden { display: none !important }</code></td></tr>
+                  <tr><th scope="row">5</th><td>Animations</td><td>A running <code>@keyframes</code></td></tr>
+                  <tr><th scope="row">6</th><td>Author normal</td><td>Your stylesheets</td></tr>
+                  <tr><th scope="row">7</th><td>User normal</td><td>Reader stylesheet</td></tr>
+                  <tr><th scope="row">8</th><td>User agent normal</td><td><code>h1 { font-size: 2em }</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="specificity" aria-labelledby="specificity-title">
+          <h2 id="specificity-title"><span class="doc-section-number">03</span>Specificity</h2>
+          <p class="doc-intro">Specificity is a three-part score, written (A, B, C). Compare A first; only if A ties compare B, then C. It is not a base-10 number: eleven classes (0, 11, 0) still lose to one ID (1, 0, 0).</p>
+          <div class="doc-split is-wide-start">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 210" role="img" aria-labelledby="specificity-svg-title">
+                <title id="specificity-svg-title">The selector #nav .item:hover a broken into ID, class and type columns, scoring 1, 2, 1.</title>
+                <text x="230" y="30" text-anchor="middle" class="dg-code" style="font-size: 16px">#nav .item:hover a</text>
+                <path class="dg-line" d="M150 40 L80 78M220 40 L230 78M268 40 L230 78M322 40 L380 78"/>
+                <rect class="dg-pink" x="20" y="80" width="120" height="110" rx="14"/>
+                <text x="80" y="135" text-anchor="middle" class="dg-title" style="font-size: 40px">1</text>
+                <text x="80" y="160" text-anchor="middle" class="dg-text-pink" style="font-weight: 700">A · IDs</text>
+                <text x="80" y="178" text-anchor="middle" class="dg-label">#nav</text>
+                <rect class="dg-amber" x="170" y="80" width="120" height="110" rx="14"/>
+                <text x="230" y="135" text-anchor="middle" class="dg-title" style="font-size: 40px">2</text>
+                <text x="230" y="160" text-anchor="middle" class="dg-text-amber" style="font-weight: 700">B · classes</text>
+                <text x="230" y="178" text-anchor="middle" class="dg-label">.item  :hover</text>
+                <rect class="dg-blue" x="320" y="80" width="120" height="110" rx="14"/>
+                <text x="380" y="135" text-anchor="middle" class="dg-title" style="font-size: 40px">1</text>
+                <text x="380" y="160" text-anchor="middle" class="dg-text-blue" style="font-weight: 700">C · types</text>
+                <text x="380" y="178" text-anchor="middle" class="dg-label">a</text>
+              </svg>
+              <figcaption><strong>Counting specificity.</strong> B counts classes, attributes and pseudo-classes. C counts type selectors and pseudo-elements. <code>*</code> and combinators count nothing.</figcaption>
+            </figure>
+            <div class="doc-table-scroll">
+              <table class="doc-table">
+                <thead><tr><th scope="col">Selector</th><th scope="col">Score</th></tr></thead>
+                <tbody>
+                  <tr><td><code>*</code></td><td>0, 0, 0</td></tr>
+                  <tr><td><code>li</code></td><td>0, 0, 1</td></tr>
+                  <tr><td><code>ul li::marker</code></td><td>0, 0, 3</td></tr>
+                  <tr><td><code>.card</code></td><td>0, 1, 0</td></tr>
+                  <tr><td><code>[type="email"]</code></td><td>0, 1, 0</td></tr>
+                  <tr><td><code>.card:hover h2</code></td><td>0, 2, 1</td></tr>
+                  <tr><td><code>#main</code></td><td>1, 0, 0</td></tr>
+                  <tr><td><code>:where(#main) p</code></td><td>0, 0, 1</td></tr>
+                  <tr><td><code>:is(#main, p) a</code></td><td>1, 0, 1</td></tr>
+                  <tr><td><code>a:not(.button)</code></td><td>0, 1, 1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <ul class="doc-cards">
+            <li><h3>:where() is always zero</h3><p>Wrap selectors in <code>:where()</code> to add conditions without adding weight. Ideal for resets and library defaults that should be easy to override.</p><pre><code>:where(ul, ol)[role="list"] {
+  list-style: none;
+}</code></pre></li>
+            <li><h3>:is(), :not(), :has() take the max</h3><p>These count as their most specific argument. <code>:is(.a, #b)</code> weighs as an ID even when it matches through <code>.a</code>.</p><pre><code>:is(.card, #promo) h2 { }</code></pre><p>Scores 1, 0, 1 for every match.</p></li>
+            <li><h3>Nesting uses :is() rules</h3><p>A nested <code>&amp;</code> behaves like <code>:is(parent)</code>, so a parent list with an ID gives every nested rule ID weight.</p><pre><code>#app, .page {
+  .title { }
+}</code></pre><p>Becomes <code>:is(#app, .page) .title</code>: 1, 1, 0.</p></li>
+            <li><h3>Raising weight safely</h3><p>Repeat a class to win without an ID or <code>!important</code>. Better still, move the rule to a later layer.</p><pre><code>.button.button { }</code></pre><p>Scores 0, 2, 0.</p></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="layers" aria-labelledby="layers-title">
+          <h2 id="layers-title"><span class="doc-section-number">04</span>Cascade layers</h2>
+          <p class="doc-intro"><code>@layer</code> groups rules into named layers whose priority you set once, at the top of your CSS. Because layers are compared before specificity, an override in a later layer always works, however specific the rule it fights.</p>
+          <div class="doc-split">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 420 300" role="img" aria-labelledby="layers-svg-title">
+                <title id="layers-svg-title">Layer stack: reset at the bottom, then vendor, components, utilities, with unlayered styles on top. For important declarations the order reverses.</title>
+                <text x="20" y="22" class="dg-label">NORMAL DECLARATIONS</text>
+                <text x="400" y="22" text-anchor="end" class="dg-label">!IMPORTANT</text>
+                <rect class="dg-box" x="20" y="36" width="300" height="40" rx="10" style="stroke-dasharray: 5 4"/>
+                <text x="36" y="61" class="dg-title">unlayered styles</text>
+                <rect class="dg-orange" x="20" y="86" width="300" height="40" rx="10"/>
+                <text x="36" y="111" class="dg-title">@layer utilities</text>
+                <rect class="dg-teal" x="20" y="136" width="300" height="40" rx="10"/>
+                <text x="36" y="161" class="dg-title">@layer components</text>
+                <rect class="dg-indigo" x="20" y="186" width="300" height="40" rx="10"/>
+                <text x="36" y="211" class="dg-title">@layer vendor</text>
+                <rect class="dg-sunken" x="20" y="236" width="300" height="40" rx="10"/>
+                <text x="36" y="261" class="dg-title">@layer reset</text>
+                <path class="dg-arrow" d="M352 266V46"/>
+                <text x="360" y="160" class="dg-label" transform="rotate(-90 360 160)" text-anchor="middle">wins ↑</text>
+                <path class="dg-arrow" d="M392 46V266"/>
+                <text x="400" y="160" class="dg-label" transform="rotate(90 400 160)" text-anchor="middle">wins ↓</text>
+              </svg>
+              <figcaption><strong>Layer priority.</strong> Later layers win for normal declarations; unlayered CSS wins over all of them. With <code>!important</code> the stack flips, so an important reset beats an important utility.</figcaption>
+            </figure>
+            <div class="doc-stack">
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@layer reset, vendor, components, utilities;
+
+@import url("carousel.css") layer(vendor);
+
+@layer components {
+  #sidebar .card { padding: 24px; }
+}
+
+@layer utilities {
+  .p-0 { padding: 0; }
+}
+
+@layer components.forms {
+  input { border-radius: 8px; }
+}</code></pre></div>
+              <p>Declare the order once, pull third-party CSS into a layer with <code>@import … layer()</code>, then add rules in any file. Here <code>.p-0</code> beats <code>#sidebar .card</code> because <code>utilities</code> comes later. Nested layers use dot notation.</p>
+              <div class="callout is-warning"><strong>Unlayered wins</strong><p>Any CSS outside a layer beats all layered CSS. When adopting layers in an existing codebase, start by layering third-party code so your old, unlayered styles keep winning.</p></div>
+            </div>
+          </div>
+          <ul class="doc-columns">
+            <li><strong>Anonymous layers</strong><code>@layer { … }</code> creates a layer you cannot add to later. Handy for bundling one file.</li>
+            <li><strong>First mention sets order</strong>A layer's position is fixed the first time its name appears, even inside an <code>@import</code>.</li>
+            <li><strong>revert-layer</strong>Sets a property back to what the previous layer gave it: perfect for "undo this utility".</li>
+            <li><strong>Media and layers</strong><code>@import url(x.css) layer(print) media print;</code> combines both conditions.</li>
+            <li><strong>DevTools</strong>Chrome, Firefox and Safari show each rule's layer in the Styles panel, plus a layer tree view.</li>
+            <li><strong>Frameworks</strong>Tailwind CSS v4 ships its output as <code>theme</code>, <code>base</code>, <code>components</code> and <code>utilities</code> layers.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="scope" aria-labelledby="scope-title">
+          <h2 id="scope-title"><span class="doc-section-number">05</span>@scope and proximity</h2>
+          <div class="doc-split is-wide-start">
+            <div class="doc-prose">
+              <p><code>@scope</code> limits rules to a subtree, with an optional lower boundary. Selectors inside can stay short (<code>img</code> instead of <code>.card__media img</code>) because they only reach elements between the root and the limit. This "donut scope" lets a card style its own content without touching a nested card slot.</p>
+              <p>Scope adds a cascade step called <strong>proximity</strong>, which runs after specificity. When a light theme and a dark theme are nested, the theme whose root is closest to the element wins, whichever appears last in the file.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@scope (.card) to (.card-slot) {
+  :scope { padding: 20px; }
+  img { border-radius: 12px; }
+}
+
+@scope (.light) { a { color: navy; } }
+@scope (.dark)  { a { color: skyblue; } }</code></pre></div>
+              <p>A link inside <code>&lt;div class="dark"&gt;&lt;div class="light"&gt;</code> is navy, because <code>.light</code> is the closer root.</p>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 360 300" role="img" aria-labelledby="scope-svg-title">
+                <title id="scope-svg-title">Donut scope: the .card root contains styled elements, but the .card-slot boundary and everything inside it is excluded.</title>
+                <rect class="dg-teal" x="10" y="10" width="340" height="280" rx="18"/>
+                <text x="28" y="38" class="dg-title dg-text-teal">.card  (scope root)</text>
+                <rect class="dg-box" x="28" y="54" width="130" height="60" rx="10"/>
+                <text x="93" y="89" text-anchor="middle">img ✓ styled</text>
+                <rect class="dg-box" x="174" y="54" width="158" height="60" rx="10"/>
+                <text x="253" y="89" text-anchor="middle">h3 ✓ styled</text>
+                <rect class="dg-sunken" x="28" y="130" width="304" height="140" rx="14" style="stroke-dasharray: 6 4; stroke: #94a3b8; stroke-width: 1.5"/>
+                <text x="46" y="156" class="dg-title">.card-slot  (scope limit)</text>
+                <rect class="dg-box" x="46" y="172" width="126" height="78" rx="10"/>
+                <text x="109" y="215" text-anchor="middle" class="dg-label">img ✗ untouched</text>
+                <rect class="dg-box" x="188" y="172" width="126" height="78" rx="10"/>
+                <text x="251" y="215" text-anchor="middle" class="dg-label">nested .card …</text>
+              </svg>
+              <figcaption><strong>Donut scope.</strong> Rules reach from the root down to, but not into, the limit.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="inheritance" aria-labelledby="inheritance-title">
+          <h2 id="inheritance-title"><span class="doc-section-number">06</span>Inheritance and the global keywords</h2>
+          <p class="doc-intro">If no declaration wins for a property, the browser falls back to inheritance (for inherited properties such as <code>color</code>) or to the property's initial value (for the rest, such as <code>border</code>). Five keywords that work on every property let you choose the fallback yourself.</p>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Keyword</th><th scope="col">Resolves to</th><th scope="col">Typical use</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>inherit</code></th><td>The parent's computed value</td><td><code>button { font: inherit; }</code> so controls match the page text</td></tr>
+                <tr><th scope="row"><code>initial</code></th><td>The spec's initial value (for <code>display</code>, that is <code>inline</code>)</td><td>Rarely what you want for <code>display</code>; fine for <code>max-width</code></td></tr>
+                <tr><th scope="row"><code>unset</code></th><td><code>inherit</code> if the property inherits, else <code>initial</code></td><td><code>all: unset</code> to strip a component bare</td></tr>
+                <tr><th scope="row"><code>revert</code></th><td>The value from the previous origin, usually the browser default</td><td><code>ul { list-style: revert; }</code> inside prose after a reset</td></tr>
+                <tr><th scope="row"><code>revert-layer</code></th><td>The value from the previous cascade layer</td><td>Undo a utility for one element without guessing the old value</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <h3>Properties that inherit</h3>
+              <p>Mostly typography and visibility. Set them once on <code>body</code> or a component root.</p>
+              <ul class="chip-list">
+                <li>color</li><li>font-*</li><li>line-height</li><li>letter-spacing</li><li>text-align</li><li>text-wrap</li><li>white-space</li><li>visibility</li><li>cursor</li><li>list-style</li><li>direction</li><li>color-scheme</li><li>custom properties</li>
+              </ul>
+            </div>
+            <div class="doc-prose">
+              <h3>Properties that do not</h3>
+              <p>Box and layout properties apply to one element only, so children do not pick up their parent's margin.</p>
+              <ul class="chip-list">
+                <li>margin</li><li>padding</li><li>border</li><li>background</li><li>width / height</li><li>display</li><li>position</li><li>overflow</li><li>opacity</li><li>transform</li><li>z-index</li><li>grid-*</li><li>flex-*</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="custom-properties" aria-labelledby="custom-properties-title">
+          <h2 id="custom-properties-title"><span class="doc-section-number">07</span>Custom properties in the cascade</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>Custom properties (<code>--brand</code>) cascade and inherit like any other property, so a value set on <code>:root</code> reaches everything, and a value set on a component overrides it for that subtree only.</p>
+              <p>They are resolved at <strong>computed-value time</strong>. If <code>var()</code> produces something invalid for the property, the property becomes <code>unset</code>, not the previous valid declaration. This "invalid at computed-value time" rule surprises people because the fallback in an earlier rule is already gone.</p>
+              <p>In the example, <code>.box</code> ends up with the inherited color, not red, and the <code>gap</code> fallback applies only when <code>--gap</code> is not set.</p>
+              <p>Register a property with <code>@property</code> to give it a type and an initial value. The browser then rejects invalid values early, can animate it, and you can stop it inheriting.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>:root { --space: 16px; }
+.compact { --space: 8px; }
+
+.card {
+  padding: var(--space);
+  gap: var(--gap, var(--space));
+}
+
+.box {
+  color: red;
+  color: var(--missing);
+}
+
+@property --space {
+  syntax: "&lt;length&gt;";
+  inherits: true;
+  initial-value: 16px;
+}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="architecture" aria-labelledby="architecture-title">
+          <h2 id="architecture-title"><span class="doc-section-number">08</span>A layered architecture you can copy</h2>
+          <p class="doc-intro">This structure works for a single page or a design system. Each layer has one job, so you always know where a new rule belongs.</p>
+          <ul class="doc-cards is-wide">
+            <li style="border-top: 4px solid #94a3b8"><h3>reset</h3><p>Box sizing, margin removal, media defaults. Use <code>:where()</code> so nothing here needs overriding.</p><pre><code>@layer reset {
+  *, ::before, ::after { box-sizing: border-box; }
+  :where(body, h1, h2, p) { margin: 0; }
+}</code></pre></li>
+            <li style="border-top: 4px solid #6366f1"><h3>tokens</h3><p>Custom properties for color, spacing and type. No selectors beyond <code>:root</code> and theme classes.</p><pre><code>@layer tokens {
+  :root { --radius: 12px; --brand: oklch(.6 .15 185); }
+}</code></pre></li>
+            <li style="border-top: 4px solid #0d9488"><h3>components</h3><p>One block per component, each wrapped in <code>@scope</code> so selectors stay short.</p><pre><code>@layer components {
+  @scope (.card) { img { border-radius: var(--radius); } }
+}</code></pre></li>
+            <li style="border-top: 4px solid rgb(249 87 42)"><h3>utilities</h3><p>Single-purpose classes that should always win over components, without <code>!important</code>.</p><pre><code>@layer utilities {
+  .visually-hidden { position: absolute; clip: rect(0 0 0 0); }
+}</code></pre></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="debugging" aria-labelledby="debugging-title">
+          <h2 id="debugging-title"><span class="doc-section-number">09</span>Debugging checklist</h2>
+          <div class="doc-do-dont">
+            <div><h4>Do</h4><ul>
+              <li>Open DevTools, select the element and read the struck-through rules in the Styles panel: the winner is at the top.</li>
+              <li>Use the Computed panel to see which rule set the final value and which layer it came from.</li>
+              <li>Declare the full layer order in one statement at the top of your first stylesheet.</li>
+              <li>Keep specificity flat with single classes, and use <code>:where()</code> for defaults.</li>
+            </ul></div>
+            <div class="is-dont"><h4>Avoid</h4><ul>
+              <li>Fixing a lost battle with <code>!important</code>; it reverses inside layers and escalates.</li>
+              <li>ID selectors for styling. One ID outweighs any number of classes.</li>
+              <li>Assuming a later file wins. Layer order and specificity are checked first.</li>
+              <li>Relying on a <code>var()</code> fallback from an earlier rule; invalid values become <code>unset</code>.</li>
+            </ul></div>
+          </div>
+          <ul class="doc-links" aria-label="Further reading">
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction" rel="noopener">MDN: Introducing the cascade</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer" rel="noopener">MDN: @layer</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope" rel="noopener">MDN: @scope</a></li>
+            <li><a href="https://drafts.csswg.org/css-cascade-6/" rel="noopener">Spec: CSS Cascading and Inheritance 6</a></li>
+            <li><a href="https://drafts.csswg.org/selectors-4/#specificity-rules" rel="noopener">Spec: Selectors 4 specificity</a></li>
+          </ul>
+        </section>
+
+        <nav class="doc-pager" aria-label="Previous and next guide">
+          <a href="/site/docs/"><small>← Back to</small><strong>Docs overview</strong></a>
+          <a class="is-next" href="/site/docs/selectors/"><small>Next →</small><strong>Modern selectors</strong></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/" aria-label="csslib home">
+        <span class="brand-tile"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 5.5c-2.6 0-3.8 1.3-3.8 3.9v3.4c0 1.6-.8 2.5-2.7 2.7v1c1.9.2 2.7 1.1 2.7 2.7v3.4c0 2.6 1.2 3.9 3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 5.5c2.6 0 3.8 1.3 3.8 3.9v3.4c0 1.6.8 2.5 2.7 2.7v1c-1.9.2-2.7 1.1-2.7 2.7v3.4c0 2.6-1.2 3.9-3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="2.4" fill="#6366f1"/><circle cx="12.9" cy="18.4" r="2.4" fill="rgb(var(--keyframe-500-rgb))"/><circle cx="19.1" cy="18.4" r="2.4" fill="rgb(var(--property-playground-500-rgb))"/></svg></span>
+        <span class="brand-text"><span class="brand-name">csslib</span><span class="brand-tagline">Open-source CSS projects</span></span>
+      </a>
+          <p>A growing collection of free, open-source CSS projects: visual studios, libraries and experiments that run in your browser.</p>
+        </div>
+        <div class="footer-column">
+          <h2>CSS Studio</h2>
+          <ul>
+            <li><a href="/site/studio/">All studios</a></li>
+            <li><a href="/site/studio/css-keyframes/">Keyframe Studio</a></li>
+            <li><a href="/site/studio/oklch-gradient-generator/">OKLCH Gradient Lab</a></li>
+            <li><a href="/site/studio/css-property-playground/">CSS Property Playground</a></li>
+            <li><a href="/site/studio/css-layout-builder/">FlexGrid Builder</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>PureCharts.css</h2>
+          <ul>
+            <li><a href="/site/pure-charts/">Documentation</a></li>
+            <li><a href="/site/pure-charts/#gallery">Chart gallery</a></li>
+            <li><a href="/pure-charts-1.0.0.css" download>Download v1.0.0</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>CSS Docs</h2>
+          <ul>
+            <li><a href="/site/docs/">All docs &amp; cheat sheet</a></li>
+            <li><a href="/site/docs/cascade/">Cascade &amp; layers</a></li>
+            <li><a href="/site/docs/selectors/">Modern selectors</a></li>
+            <li><a href="/site/docs/layout/">Flexbox &amp; alignment</a></li>
+            <li><a href="/site/docs/grid/">Grid &amp; subgrid</a></li>
+            <li><a href="/site/docs/responsive/">Responsive design</a></li>
+            <li><a href="/site/docs/color/">Color</a></li>
+            <li><a href="/site/docs/motion/">Motion &amp; transitions</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="/site/modern-css/">Modern CSS</a></li>
+            <li><a href="/site/resources/">CSS resources</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="noopener">MDN CSS docs</a></li>
+            <li><a href="https://drafts.csswg.org/" rel="noopener">CSS specifications</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>csslib</h2>
+          <ul>
+            <li><a href="/">All projects</a></li>
+            <li><a href="/site/about/">About</a></li>
+            <li><a href="https://github.com/monad-one" rel="noopener me">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/abhishek-sengar" rel="noopener me">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Abhishek Sengar. All csslib projects are released under the <a href="/LICENSE">MIT License</a>.</span>
+        <span>Plain HTML and CSS, with a little JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site/scripts/docs.js" defer></script>
+</body>
+</html>

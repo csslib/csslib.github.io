@@ -1,0 +1,514 @@
+    <div class="docs-shell">
+{{> docs-sidebar}}
+      <nav class="docs-toc" aria-labelledby="toc-title">
+        <div class="docs-toc-inner">
+          <p class="docs-nav-title" id="toc-title">On this page</p>
+          <ol class="docs-toc-list">
+            <li><a href="#anatomy">Anatomy of a grid</a></li>
+            <li><a href="#track-sizing">Sizing tracks</a></li>
+            <li><a href="#repeat">repeat(), auto-fill and auto-fit</a></li>
+            <li><a href="#placement">Placing items</a></li>
+            <li><a href="#implicit">The implicit grid and dense packing</a></li>
+            <li><a href="#subgrid">Subgrid</a></li>
+            <li><a href="#alignment">Alignment and overlap</a></li>
+            <li><a href="#masonry">Masonry and grid lanes</a></li>
+            <li><a href="#recipes">Layout recipes</a></li>
+            <li><a href="#accessibility">Order and accessibility</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="docs-article">
+        <header class="doc-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">csslib</a><span aria-hidden="true">/</span><a href="/site/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Grid &amp; subgrid</span>
+          </nav>
+          <h1>CSS Grid and subgrid, in depth</h1>
+          <p class="doc-lead">Grid is CSS's two-dimensional layout system: you define rows and columns on a container, then place children onto them by line number, name or area. This guide covers the vocabulary, every track-sizing function, auto-placement, subgrid and the recipes you will reach for most.</p>
+          <ul class="doc-meta">
+            <li>14 min read</li>
+            <li>Beginner to advanced</li>
+            <li>Updated December 2026</li>
+          </ul>
+          <dl class="doc-summary">
+            <div><dt>You will learn</dt><dd>How tracks are sized, how items are placed, and how nested grids line up with subgrid.</dd></div>
+            <div><dt>Key tools</dt><dd><code>fr</code>, <code>minmax()</code>, <code>repeat()</code>, <code>grid-template-areas</code>, <code>subgrid</code></dd></div>
+            <div><dt>Browser support</dt><dd>Grid is Baseline widely available since 2017; subgrid since 2023 (widely available in 2026).</dd></div>
+          </dl>
+        </header>
+
+        <section class="doc-section" id="anatomy" aria-labelledby="anatomy-title">
+          <h2 id="anatomy-title"><span class="doc-section-number">01</span>Anatomy of a grid</h2>
+          <p class="doc-intro">Everything in Grid is described with a handful of terms. Lines are the dividers, tracks are the rows and columns between two lines, cells are where a row and a column cross, and areas are rectangles of one or more cells. Gaps sit between tracks, never at the outer edges.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <ul>
+                <li><strong>Grid line.</strong> Numbered from 1 at the start edge. A grid with 3 columns has 4 column lines.</li>
+                <li><strong>Negative numbers</strong> count from the end: <code>-1</code> is always the last explicit line, so <code>grid-column: 1 / -1</code> spans the full width.</li>
+                <li><strong>Track.</strong> One row or one column, sized by <code>grid-template-rows</code> or <code>grid-template-columns</code>.</li>
+                <li><strong>Cell.</strong> The smallest unit: one row track crossed with one column track.</li>
+                <li><strong>Area.</strong> Any rectangle of cells, named or addressed by lines.</li>
+                <li><strong>Gap.</strong> Space between tracks, set with <code>gap</code>, <code>row-gap</code> and <code>column-gap</code>.</li>
+              </ul>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 80px 80px;
+  gap: 20px;
+}</code></pre></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 300" role="img" aria-labelledby="anatomy-svg-title">
+                <title id="anatomy-svg-title">A three-column, two-row grid showing positive line numbers 1 to 4 along the top, negative numbers -4 to -1 along the bottom, a highlighted cell, column track, area and gap.</title>
+                <rect class="dg-teal" x="60" y="50" width="100" height="80" rx="8"/>
+                <text x="110" y="95" text-anchor="middle" class="dg-text-teal" style="font-weight: 700">cell</text>
+                <rect class="dg-box" x="180" y="50" width="100" height="80" rx="8"/>
+                <rect class="dg-indigo" x="300" y="50" width="100" height="180" rx="8"/>
+                <text x="350" y="135" text-anchor="middle" class="dg-text-indigo" style="font-weight: 700">column</text>
+                <text x="350" y="152" text-anchor="middle" class="dg-text-indigo" style="font-weight: 700">track</text>
+                <rect class="dg-orange" x="60" y="150" width="220" height="80" rx="8"/>
+                <text x="170" y="195" text-anchor="middle" class="dg-text-orange" style="font-weight: 700">area (2 columns × 1 row)</text>
+                <rect class="dg-amber" x="160" y="50" width="20" height="80" style="stroke-dasharray: 3 3"/>
+                <rect class="dg-amber" x="280" y="50" width="20" height="80" style="stroke-dasharray: 3 3"/>
+                <rect class="dg-amber" x="60" y="130" width="340" height="20" style="stroke-dasharray: 3 3"/>
+                <text x="230" y="144" text-anchor="middle" class="dg-text-amber" style="font-size: 11px; font-weight: 700">row gap</text>
+                <path class="dg-line" d="M60 40V240M170 40V240M290 40V240M400 40V240" style="stroke-dasharray: 4 3"/>
+                <text x="60" y="32" text-anchor="middle" class="dg-code">1</text>
+                <text x="170" y="32" text-anchor="middle" class="dg-code">2</text>
+                <text x="290" y="32" text-anchor="middle" class="dg-code">3</text>
+                <text x="400" y="32" text-anchor="middle" class="dg-code">4</text>
+                <text x="60" y="256" text-anchor="middle" class="dg-code dg-text-pink">-4</text>
+                <text x="170" y="256" text-anchor="middle" class="dg-code dg-text-pink">-3</text>
+                <text x="290" y="256" text-anchor="middle" class="dg-code dg-text-pink">-2</text>
+                <text x="400" y="256" text-anchor="middle" class="dg-code dg-text-pink">-1</text>
+                <text x="40" y="54" text-anchor="middle" class="dg-code">1</text>
+                <text x="40" y="144" text-anchor="middle" class="dg-code">2</text>
+                <text x="40" y="234" text-anchor="middle" class="dg-code">3</text>
+                <text x="230" y="284" text-anchor="middle" class="dg-label">column lines run through the middle of each gap</text>
+              </svg>
+              <figcaption><strong>Grid vocabulary.</strong> Positive line numbers count from the start, negative ones from the end. A line's "thickness" is the gap.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="track-sizing" aria-labelledby="track-sizing-title">
+          <h2 id="track-sizing-title"><span class="doc-section-number">02</span>Sizing tracks</h2>
+          <p class="doc-intro">The browser sizes tracks in a fixed order: fixed lengths first, then content-based tracks, and finally <code>fr</code> tracks share whatever space is left. Mixing the units is the whole point: a fixed sidebar, a content-sized label column and a flexible main column can live in one template.</p>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <caption>Track sizing values for grid-template-columns and grid-template-rows.</caption>
+              <thead><tr><th scope="col">Value</th><th scope="col">Means</th><th scope="col">Example</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>200px</code>, <code>20%</code>, <code>12rem</code></th><td>A fixed size. Percentages resolve against the container.</td><td><code>240px 1fr</code></td></tr>
+                <tr><th scope="row"><code>fr</code></th><td>A share of the leftover space after other tracks are sized.</td><td><code>1fr 2fr</code> splits 1 : 2</td></tr>
+                <tr><th scope="row"><code>auto</code></th><td>Fits content; stretches to fill spare space when nothing uses <code>fr</code>.</td><td><code>auto 1fr auto</code> header, body, footer</td></tr>
+                <tr><th scope="row"><code>min-content</code></th><td>As narrow as possible: the longest word or widest image.</td><td>Tight label columns</td></tr>
+                <tr><th scope="row"><code>max-content</code></th><td>As wide as the content wants, with no wrapping.</td><td>Button rows, tags</td></tr>
+                <tr><th scope="row"><code>fit-content(300px)</code></th><td>Like <code>max-content</code>, but capped at the given size.</td><td>Sidebars that hug short content</td></tr>
+                <tr><th scope="row"><code>minmax(min, max)</code></th><td>Never smaller than min, never larger than max.</td><td><code>minmax(200px, 1fr)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <h3>Why does my 1fr column overflow?</h3>
+              <p><code>1fr</code> is shorthand for <code>minmax(auto, 1fr)</code>. Its minimum is the content's minimum size, so a long URL or a wide <code>&lt;pre&gt;</code> pushes the track wider than its share. Use <code>minmax(0, 1fr)</code> when equal columns must stay equal, and let the content scroll or wrap inside.</p>
+              <div class="callout is-note"><strong>Rule of thumb</strong><p>Write <code>repeat(3, minmax(0, 1fr))</code> for strict equal columns and plain <code>1fr</code> when content may push its track wider.</p></div>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.layout {
+  display: grid;
+  grid-template-columns:
+    fit-content(16rem)
+    minmax(0, 1fr)
+    minmax(12rem, 20rem);
+}
+
+.equal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="repeat" aria-labelledby="repeat-title">
+          <h2 id="repeat-title"><span class="doc-section-number">03</span>repeat(), auto-fill and auto-fit</h2>
+          <p class="doc-intro"><code>repeat(count, tracks)</code> saves typing. Swap the count for <code>auto-fill</code> or <code>auto-fit</code> and the browser decides how many columns fit, giving you a responsive grid with no media queries. The two keywords only differ when there are fewer items than columns.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <ul>
+                <li><strong>auto-fill</strong> keeps the empty tracks. Items stay at their minimum size and leave room on the right.</li>
+                <li><strong>auto-fit</strong> collapses empty tracks to zero, so <code>1fr</code> items stretch across the whole row.</li>
+              </ul>
+              <p>The popular <strong>RAM pattern</strong> (repeat, auto, minmax) uses <code>min(100%, 240px)</code> as the minimum so a single column never overflows a container narrower than 240px.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}</code></pre></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 250" role="img" aria-labelledby="repeat-svg-title">
+                <title id="repeat-svg-title">Three items in a container wide enough for five 80px columns. With auto-fill two empty tracks remain; with auto-fit the empty tracks collapse and the items stretch.</title>
+                <text x="30" y="30" class="dg-title">auto-fill</text>
+                <text x="430" y="30" text-anchor="end" class="dg-code">repeat(auto-fill, minmax(80px, 1fr))</text>
+                <rect class="dg-sunken" x="30" y="40" width="400" height="64" rx="10"/>
+                <rect class="dg-teal" x="34" y="44" width="72" height="56" rx="7"/>
+                <rect class="dg-teal" x="114" y="44" width="72" height="56" rx="7"/>
+                <rect class="dg-teal" x="194" y="44" width="72" height="56" rx="7"/>
+                <rect class="dg-dashed" x="274" y="44" width="72" height="56" rx="7"/>
+                <rect class="dg-dashed" x="354" y="44" width="72" height="56" rx="7"/>
+                <text x="70" y="77" text-anchor="middle" class="dg-text-teal" style="font-weight: 700">1</text>
+                <text x="150" y="77" text-anchor="middle" class="dg-text-teal" style="font-weight: 700">2</text>
+                <text x="230" y="77" text-anchor="middle" class="dg-text-teal" style="font-weight: 700">3</text>
+                <text x="350" y="77" text-anchor="middle" class="dg-label">empty tracks kept</text>
+                <text x="30" y="148" class="dg-title">auto-fit</text>
+                <text x="430" y="148" text-anchor="end" class="dg-code">repeat(auto-fit, minmax(80px, 1fr))</text>
+                <rect class="dg-sunken" x="30" y="158" width="400" height="64" rx="10"/>
+                <rect class="dg-indigo" x="34" y="162" width="126" height="56" rx="7"/>
+                <rect class="dg-indigo" x="167" y="162" width="126" height="56" rx="7"/>
+                <rect class="dg-indigo" x="300" y="162" width="126" height="56" rx="7"/>
+                <text x="97" y="195" text-anchor="middle" class="dg-text-indigo" style="font-weight: 700">1</text>
+                <text x="230" y="195" text-anchor="middle" class="dg-text-indigo" style="font-weight: 700">2</text>
+                <text x="363" y="195" text-anchor="middle" class="dg-text-indigo" style="font-weight: 700">3</text>
+                <text x="230" y="242" text-anchor="middle" class="dg-label">empty tracks collapse to 0; the 1fr items share the row</text>
+              </svg>
+              <figcaption><strong>auto-fill vs. auto-fit.</strong> Same container, same three items. Once a row is full, the two behave identically.</figcaption>
+            </figure>
+          </div>
+          <div class="doc-demo">
+            <div style="resize: horizontal; overflow: auto; min-width: 200px; max-width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface)">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 8px">
+                <div style="padding: 18px 10px; border-radius: 8px; background: var(--diagram-teal-soft); text-align: center; font-weight: 600">1</div>
+                <div style="padding: 18px 10px; border-radius: 8px; background: var(--diagram-teal-soft); text-align: center; font-weight: 600">2</div>
+                <div style="padding: 18px 10px; border-radius: 8px; background: var(--diagram-teal-soft); text-align: center; font-weight: 600">3</div>
+                <div style="padding: 18px 10px; border-radius: 8px; background: var(--diagram-teal-soft); text-align: center; font-weight: 600">4</div>
+              </div>
+            </div>
+            <p class="doc-demo-caption">Drag the bottom-right corner. Columns appear and disappear with the RAM pattern, with no media queries.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="placement" aria-labelledby="placement-title">
+          <h2 id="placement-title"><span class="doc-section-number">04</span>Placing items</h2>
+          <p class="doc-intro">Items flow into cells automatically, but you can place any item by line number, by span, by named line or by named area. All four methods mix freely in one grid.</p>
+          <ul class="doc-cards">
+            <li><h3>Line numbers</h3><p>Start line, slash, end line. Negative numbers count from the end.</p><pre><code>.hero {
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
+}</code></pre></li>
+            <li><h3>Span</h3><p>Say how many tracks to cover and let auto-placement pick the start.</p><pre><code>.wide {
+  grid-column: span 2;
+}</code></pre></li>
+            <li><h3>Named lines</h3><p>Name lines in square brackets. A <code>-start</code>/<code>-end</code> pair creates an implicit area.</p><pre><code>.page {
+  grid-template-columns:
+    [side-start] 240px [side-end main-start]
+    1fr [main-end];
+}
+.article { grid-column: main; }</code></pre></li>
+            <li><h3>grid-area shorthand</h3><p>Row start, column start, row end, column end, in that order.</p><pre><code>.box {
+  grid-area: 1 / 2 / 3 / 4;
+}</code></pre></li>
+          </ul>
+          <div class="doc-split">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 240" role="img" aria-labelledby="areas-svg-title">
+                <title id="areas-svg-title">The grid-template-areas strings head head, side main, foot foot drawn as a layout with a full-width header, a sidebar beside the main area, and a full-width footer.</title>
+                <rect class="dg-sunken" x="10" y="54" width="180" height="128" rx="12"/>
+                <text x="26" y="44" class="dg-label">grid-template-areas</text>
+                <text x="26" y="88" class="dg-code">"head head"</text>
+                <text x="26" y="122" class="dg-code">"side main"</text>
+                <text x="26" y="156" class="dg-code">"foot foot"</text>
+                <path class="dg-arrow" d="M196 118H222"/>
+                <rect class="dg-indigo" x="230" y="30" width="210" height="40" rx="8"/>
+                <text x="335" y="55" text-anchor="middle" class="dg-text-indigo" style="font-weight: 700">head</text>
+                <rect class="dg-amber" x="230" y="78" width="62" height="92" rx="8"/>
+                <text x="261" y="128" text-anchor="middle" class="dg-text-amber" style="font-weight: 700">side</text>
+                <rect class="dg-teal" x="300" y="78" width="140" height="92" rx="8"/>
+                <text x="370" y="128" text-anchor="middle" class="dg-text-teal" style="font-weight: 700">main</text>
+                <rect class="dg-pink" x="230" y="178" width="210" height="40" rx="8"/>
+                <text x="335" y="203" text-anchor="middle" class="dg-text-pink" style="font-weight: 700">foot</text>
+              </svg>
+              <figcaption><strong>Template areas are ASCII art.</strong> Each string is a row, each word a cell. Repeat a name to span; use <code>.</code> for an empty cell. Areas must be rectangles.</figcaption>
+            </figure>
+            <div class="doc-stack">
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.page {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "head head"
+    "side main"
+    "foot foot";
+  min-height: 100dvh;
+}
+
+.page-header { grid-area: head; }
+.page-nav    { grid-area: side; }
+.page-main   { grid-area: main; }
+.page-footer { grid-area: foot; }
+
+@media (width &lt; 700px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "main" "side" "foot";
+  }
+}</code></pre></div>
+              <p>Redefining the areas in a media or container query rearranges the whole page without touching the HTML. Each named area also creates named lines such as <code>main-start</code> and <code>main-end</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="implicit" aria-labelledby="implicit-title">
+          <h2 id="implicit-title"><span class="doc-section-number">05</span>The implicit grid and dense packing</h2>
+          <div class="doc-split is-wide-start">
+            <div class="doc-prose">
+              <p>The tracks you define are the <strong>explicit grid</strong>. When items need more room, because there are more items than cells or one is placed on line 8 of a 4-line grid, the browser adds <strong>implicit tracks</strong>. Size them with <code>grid-auto-rows</code> and <code>grid-auto-columns</code>; they default to <code>auto</code>.</p>
+              <p><code>grid-auto-flow</code> controls the auto-placement cursor. It fills row by row (<code>row</code>, the default) or column by column (<code>column</code>). The cursor only moves forward, so a wide item that does not fit leaves a hole behind it. Adding <code>dense</code> lets later items backfill those holes.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(120px, auto);
+  grid-auto-flow: row dense;
+}
+
+.gallery .is-wide { grid-column: span 2; }</code></pre></div>
+              <div class="callout is-warning"><strong>Dense changes visual order</strong><p>Backfilled items appear before items that come earlier in the HTML. Use <code>dense</code> for galleries of equal-importance tiles, not for reading content.</p></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 200" role="img" aria-labelledby="dense-svg-title">
+                <title id="dense-svg-title">Items A to E in a four-column grid. Without dense, item C spans two columns and wraps, leaving a hole at the end of row one. With dense, item D fills that hole.</title>
+                <text x="20" y="34" class="dg-title">row (sparse)</text>
+                <text x="244" y="34" class="dg-title">row dense</text>
+                <rect class="dg-teal" x="20" y="50" width="46" height="46" rx="6"/><text x="43" y="78" text-anchor="middle">A</text>
+                <rect class="dg-indigo" x="70" y="50" width="96" height="46" rx="6"/><text x="118" y="78" text-anchor="middle">B</text>
+                <rect class="dg-dashed" x="170" y="50" width="46" height="46" rx="6" style="stroke: #dc2626"/><text x="193" y="78" text-anchor="middle" class="dg-label">hole</text>
+                <rect class="dg-orange" x="20" y="100" width="96" height="46" rx="6"/><text x="68" y="128" text-anchor="middle">C</text>
+                <rect class="dg-teal" x="120" y="100" width="46" height="46" rx="6"/><text x="143" y="128" text-anchor="middle">D</text>
+                <rect class="dg-teal" x="170" y="100" width="46" height="46" rx="6"/><text x="193" y="128" text-anchor="middle">E</text>
+                <rect class="dg-teal" x="244" y="50" width="46" height="46" rx="6"/><text x="267" y="78" text-anchor="middle">A</text>
+                <rect class="dg-indigo" x="294" y="50" width="96" height="46" rx="6"/><text x="342" y="78" text-anchor="middle">B</text>
+                <rect class="dg-teal" x="394" y="50" width="46" height="46" rx="6" style="stroke-width: 2.5"/><text x="417" y="78" text-anchor="middle">D</text>
+                <rect class="dg-orange" x="244" y="100" width="96" height="46" rx="6"/><text x="292" y="128" text-anchor="middle">C</text>
+                <rect class="dg-teal" x="344" y="100" width="46" height="46" rx="6"/><text x="367" y="128" text-anchor="middle">E</text>
+                <path class="dg-line" d="M230 40V160" style="stroke-dasharray: 4 4"/>
+                <text x="230" y="186" text-anchor="middle" class="dg-label">HTML order: A, B (span 2), C (span 2), D, E</text>
+              </svg>
+              <figcaption><strong>Dense packing.</strong> With <code>dense</code>, the cursor restarts from the top for each item, so D slots into the gap that C could not use.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="subgrid" aria-labelledby="subgrid-title">
+          <h2 id="subgrid-title"><span class="doc-section-number">06</span>Subgrid</h2>
+          <p class="doc-intro">A grid item can be a grid itself, but its tracks are normally independent of the parent's. <code>subgrid</code> makes a nested grid adopt the tracks it spans in the parent instead, so content in sibling cards lines up across the row however much text each one holds.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-stack">
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 24px 16px;
+}
+
+.card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 8px;
+}</code></pre></div>
+              <ul class="doc-columns is-two">
+                <li><strong>Span what you share</strong>The card must span as many parent rows as it has parts: here title, body and button.</li>
+                <li><strong>Gaps inherit</strong>A subgrid inherits the parent's gaps; override them with its own <code>row-gap</code> or <code>column-gap</code>.</li>
+                <li><strong>One or both axes</strong>Use <code>subgrid</code> for rows, columns or both. The other axis can still be a normal template.</li>
+                <li><strong>Line names pass down</strong>Parent line names work inside the subgrid, and the subgrid can add its own: <code>subgrid [a] [b]</code>.</li>
+              </ul>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 310" role="img" aria-labelledby="subgrid-svg-title">
+                <title id="subgrid-svg-title">Three cards without subgrid have titles, bodies and buttons at different heights. With subgrid rows, each part lines up across all three cards.</title>
+                <text x="20" y="26" class="dg-title">Without subgrid</text>
+                <rect class="dg-box" x="20" y="40" width="130" height="100" rx="10"/>
+                <rect class="dg-indigo" x="28" y="48" width="114" height="16" rx="4"/>
+                <rect class="dg-sunken" x="28" y="70" width="114" height="30" rx="4"/>
+                <rect class="dg-solid-teal" x="28" y="106" width="60" height="16" rx="4"/>
+                <rect class="dg-box" x="165" y="40" width="130" height="100" rx="10"/>
+                <rect class="dg-indigo" x="173" y="48" width="114" height="30" rx="4"/>
+                <rect class="dg-sunken" x="173" y="84" width="114" height="20" rx="4"/>
+                <rect class="dg-solid-teal" x="173" y="110" width="60" height="16" rx="4"/>
+                <rect class="dg-box" x="310" y="40" width="130" height="100" rx="10"/>
+                <rect class="dg-indigo" x="318" y="48" width="114" height="16" rx="4"/>
+                <rect class="dg-sunken" x="318" y="70" width="114" height="42" rx="4"/>
+                <rect class="dg-solid-teal" x="318" y="118" width="60" height="16" rx="4"/>
+                <text x="20" y="178" class="dg-title">With grid-template-rows: subgrid</text>
+                <rect class="dg-box" x="20" y="190" width="130" height="110" rx="10"/>
+                <rect class="dg-box" x="165" y="190" width="130" height="110" rx="10"/>
+                <rect class="dg-box" x="310" y="190" width="130" height="110" rx="10"/>
+                <rect class="dg-indigo" x="28" y="198" width="114" height="16" rx="4"/>
+                <rect class="dg-indigo" x="173" y="198" width="114" height="30" rx="4"/>
+                <rect class="dg-indigo" x="318" y="198" width="114" height="16" rx="4"/>
+                <rect class="dg-sunken" x="28" y="234" width="114" height="30" rx="4"/>
+                <rect class="dg-sunken" x="173" y="234" width="114" height="20" rx="4"/>
+                <rect class="dg-sunken" x="318" y="234" width="114" height="42" rx="4"/>
+                <rect class="dg-solid-teal" x="28" y="282" width="60" height="12" rx="4"/>
+                <rect class="dg-solid-teal" x="173" y="282" width="60" height="12" rx="4"/>
+                <rect class="dg-solid-teal" x="318" y="282" width="60" height="12" rx="4"/>
+                <path class="dg-line" d="M12 231H448M12 279H448" style="stroke: #0d9488; stroke-dasharray: 5 4"/>
+              </svg>
+              <figcaption><strong>Shared row tracks.</strong> The tallest title and body in the row set the track heights, and every card's button sits on the same line.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="alignment" aria-labelledby="alignment-title">
+          <h2 id="alignment-title"><span class="doc-section-number">07</span>Alignment and overlap</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>Grid uses the Box Alignment properties. <code>justify-*</code> works along the inline axis (columns), <code>align-*</code> along the block axis (rows). <code>*-items</code> aligns every item inside its cell, <code>*-self</code> one item, and <code>*-content</code> moves the whole set of tracks inside the container when they do not fill it. The <a href="/site/docs/layout/">Flexbox &amp; alignment guide</a> has the full table.</p>
+              <div class="doc-table-scroll">
+                <table class="doc-table" style="min-width: 0">
+                  <thead><tr><th scope="col">Property</th><th scope="col">Moves</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>place-items: center</code></td><td>Every item, inside its cell</td></tr>
+                    <tr><td><code>justify-self: end</code></td><td>One item, horizontally</td></tr>
+                    <tr><td><code>align-content: center</code></td><td>All rows, inside the container</td></tr>
+                    <tr><td><code>place-content: center</code></td><td>The whole grid, both axes</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="doc-prose">
+              <h3>Stacking with grid-area: 1 / 1</h3>
+              <p>Several items can occupy the same cell. That replaces most absolute positioning for overlays: the container sizes to its largest child, and every layer can still be aligned with <code>place-self</code>. Grid items respect <code>z-index</code> without needing <code>position</code>.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.hero {
+  display: grid;
+}
+
+.hero > * {
+  grid-area: 1 / 1;
+}
+
+.hero-caption {
+  place-self: end start;
+  z-index: 1;
+  margin: 24px;
+}</code></pre></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="masonry" aria-labelledby="masonry-title">
+          <h2 id="masonry-title"><span class="doc-section-number">08</span>Masonry and grid lanes</h2>
+          <div class="doc-split is-wide-start">
+            <div class="doc-prose">
+              <p>Masonry layouts (columns of uneven-height items packed tightly, like a photo wall) are being added to CSS Grid Level 3. After years of debate over the syntax, the CSS Working Group settled on a new display type, <code>display: grid-lanes</code>, which reuses grid's track syntax for the lanes and packs items into whichever lane is shortest.</p>
+              <p>Support is still <strong>limited and experimental</strong>: it has appeared in preview and flagged builds, and the details may still change. Check the live status before you rely on it, and treat it as progressive enhancement over a normal grid.</p>
+              <div class="callout is-warning"><strong>Limited availability</strong><p>Wrap grid lanes in <code>@supports</code>. Browsers without it get an ordinary, row-aligned grid, which is a perfectly good fallback.</p></div>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.photos {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+@supports (display: grid-lanes) {
+  .photos {
+    display: grid-lanes;
+  }
+}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="recipes" aria-labelledby="recipes-title">
+          <h2 id="recipes-title"><span class="doc-section-number">09</span>Layout recipes</h2>
+          <p class="doc-intro">Five layouts that cover most pages. Copy one, then adjust the numbers. To build your own visually and export the CSS, try <a href="/site/studio/css-layout-builder/app/">FlexGrid Builder</a>.</p>
+          <ul class="doc-cards is-wide">
+            <li><h3>Full-bleed content grid</h3><p>Text stays at a readable width; any child can break out to the edges with one class.</p><pre><code>.content {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(1rem, 1fr)
+    [content-start] min(65ch, 100% - 2rem)
+    [content-end] minmax(1rem, 1fr) [full-end];
+}
+.content > * { grid-column: content; }
+.content > .full-bleed { grid-column: full; }</code></pre></li>
+            <li><h3>Sidebar + main</h3><p>The sidebar hugs its content up to a cap; <code>minmax(0, 1fr)</code> stops wide content overflowing.</p><pre><code>.with-sidebar {
+  display: grid;
+  grid-template-columns:
+    fit-content(18rem) minmax(0, 1fr);
+  gap: 32px;
+}</code></pre></li>
+            <li><h3>Dashboard</h3><p>Named areas with a dense, auto-sized row track for widgets.</p><pre><code>.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(160px, auto);
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+.widget.is-large { grid-column: span 2; grid-row: span 2; }</code></pre></li>
+            <li><h3>12-column system</h3><p>Equal, overflow-safe columns with span helpers.</p><pre><code>.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+.span-4 { grid-column: span 4; }
+.span-8 { grid-column: span 8; }</code></pre></li>
+            <li><h3>Sticky footer</h3><p>Header and footer take their content height; the main row takes the rest.</p><pre><code>body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+}</code></pre></li>
+            <li><h3>Perfect centering</h3><p>One line, both axes, any content size.</p><pre><code>.center {
+  display: grid;
+  place-items: center;
+}</code></pre></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="accessibility" aria-labelledby="accessibility-title">
+          <h2 id="accessibility-title"><span class="doc-section-number">10</span>Order and accessibility</h2>
+          <p class="doc-intro">Grid can show items in any visual order, but keyboard focus and screen readers still follow the HTML source. When the two disagree, a keyboard user's focus jumps around the page. Keep the source order logical and use placement only for presentation.</p>
+          <div class="doc-split">
+            <div class="doc-do-dont">
+              <div><h4>Do</h4><ul>
+                <li>Write HTML in reading order, then lay it out.</li>
+                <li>Rearrange with areas only when the order still makes sense, for example moving a sidebar below the main content on phones.</li>
+                <li>Tab through the page after changing placement.</li>
+              </ul></div>
+              <div class="is-dont"><h4>Avoid</h4><ul>
+                <li>Using <code>order</code> or line placement to fix a confusing source order.</li>
+                <li><code>grid-auto-flow: dense</code> on content people read in sequence.</li>
+                <li>Using <code>display: contents</code> on interactive elements such as buttons.</li>
+              </ul></div>
+            </div>
+            <div class="doc-stack">
+              <p><code>reading-flow</code> lets the browser follow the visual grid order for focus and reading instead of the source. It has <strong>limited availability</strong> (Chromium browsers only so far), so the source order still has to make sense everywhere else.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.gallery {
+  display: grid;
+  grid-auto-flow: dense;
+  reading-flow: grid-rows;
+}</code></pre></div>
+            </div>
+          </div>
+          <ul class="doc-links" aria-label="Further reading">
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout" rel="noopener">MDN: CSS grid layout</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid" rel="noopener">MDN: Subgrid</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/reading-flow" rel="noopener">MDN: reading-flow</a></li>
+            <li><a href="https://drafts.csswg.org/css-grid-2/" rel="noopener">Spec: CSS Grid Layout 2</a></li>
+            <li><a href="https://drafts.csswg.org/css-grid-3/" rel="noopener">Spec: CSS Grid Layout 3 (grid lanes)</a></li>
+            <li><a href="https://webstatus.dev/features/subgrid" rel="noopener">Browser support: subgrid</a></li>
+          </ul>
+        </section>
+
+        <nav class="doc-pager" aria-label="Previous and next guide">
+          <a href="/site/docs/layout/"><small>← Previous</small><strong>Flexbox &amp; alignment</strong></a>
+          <a class="is-next" href="/site/docs/responsive/"><small>Next →</small><strong>Responsive design</strong></a>
+        </nav>
+      </article>
+    </div>

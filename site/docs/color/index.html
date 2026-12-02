@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (C) 2026 Abhishek Sengar -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern CSS Color: OKLCH, color-mix() &amp; Relative Colors | csslib Docs</title>
+  <meta name="description" content="Modern CSS color with diagrams: oklch(), Display P3, color-mix(), relative color syntax, palettes, gradient interpolation, light-dark() theming and contrast." />
+  <meta name="theme-color" content="#f5f6fa" />
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href="https://csslib.github.io/site/docs/color/" />
+  <meta property="og:url" content="https://csslib.github.io/site/docs/color/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="csslib" />
+  <meta property="og:title" content="Modern CSS Color: OKLCH, color-mix() &amp; Relative Colors | csslib Docs" />
+  <meta property="og:description" content="Modern CSS color with diagrams: oklch(), Display P3, color-mix(), relative color syntax, palettes, gradient interpolation, light-dark() theming and contrast." />
+  <meta property="og:image" content="https://csslib.github.io/site/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="csslib: free, open-source CSS projects" />
+  <meta name="twitter:image" content="https://csslib.github.io/site/social-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/site/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;display=swap" />
+  <link rel="stylesheet" href="/site/studio/suite/styles/tokens.css" />
+  <link rel="stylesheet" href="/site/styles/site.css" />
+  <link rel="stylesheet" href="/site/styles/docs.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Modern CSS color: OKLCH, color-mix() and wide gamut",
+      "url": "https://csslib.github.io/site/docs/color/",
+      "description": "Modern CSS color with diagrams: oklch(), Display P3, color-mix(), relative color syntax, palettes, gradient interpolation, light-dark() theming and contrast.",
+      "dateModified": "2026-12-02",
+      "inLanguage": "en",
+      "proficiencyLevel": "Intermediate",
+      "keywords": [
+        "CSS color",
+        "oklch",
+        "OKLCH",
+        "color-mix()",
+        "relative color syntax",
+        "Display P3",
+        "CSS gradients in oklch",
+        "light-dark()",
+        "color-scheme",
+        "accent-color",
+        "forced-colors",
+        "contrast-color()",
+        "CSS color palette"
+      ],
+      "about": {
+        "@type": "Thing",
+        "name": "Cascading Style Sheets"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "csslib",
+        "url": "https://csslib.github.io/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Abhishek Sengar"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "csslib",
+          "item": "https://csslib.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CSS Docs",
+          "item": "https://csslib.github.io/site/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Color",
+          "item": "https://csslib.github.io/site/docs/color/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script src="/site/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-bar">
+      <a class="brand" href="/" aria-label="csslib home">
+        <span class="brand-tile"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 5.5c-2.6 0-3.8 1.3-3.8 3.9v3.4c0 1.6-.8 2.5-2.7 2.7v1c1.9.2 2.7 1.1 2.7 2.7v3.4c0 2.6 1.2 3.9 3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 5.5c2.6 0 3.8 1.3 3.8 3.9v3.4c0 1.6.8 2.5 2.7 2.7v1c-1.9.2-2.7 1.1-2.7 2.7v3.4c0 2.6-1.2 3.9-3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="2.4" fill="#6366f1"/><circle cx="12.9" cy="18.4" r="2.4" fill="rgb(var(--keyframe-500-rgb))"/><circle cx="19.1" cy="18.4" r="2.4" fill="rgb(var(--property-playground-500-rgb))"/></svg></span>
+        <span class="brand-text"><span class="brand-name">csslib</span><span class="brand-tagline">Open-source CSS projects</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="site-nav-link" type="button" popovertarget="studio-menu" aria-expanded="false">CSS Studio <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <a class="site-nav-link" href="/site/pure-charts/">PureCharts.css</a>
+        <button class="site-nav-link" type="button" popovertarget="learn-menu" aria-expanded="false">Learn <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <a class="site-nav-link" href="/site/docs/" aria-current="page">Docs</a>
+        <a class="site-nav-link" href="/site/about/">About</a>
+      </nav>
+      <div class="site-header-actions">
+        <a class="button is-small" href="/#projects">Explore projects <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <button class="menu-button" type="button" popovertarget="mobile-menu" aria-expanded="false" aria-label="Menu"><span></span></button>
+    </div>
+    <div class="nav-popover studios-popover" id="studio-menu" popover>
+      <a class="project-menu-head" href="/site/studio/">
+        <span class="brand-tile is-small"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="rgb(var(--keyframe-500-rgb))"/><path d="M22.4 3.6c3.3-.2 6 2 6.1 5 .1 3.6-2.6 6.9-6.3 7.1-3.1.2-6-2-6.1-5-.1-3.4 3-6.9 6.3-7.1Z" fill="rgb(var(--oklch-gradient-500-rgb))"/><rect x="4" y="18" width="12" height="11" fill="rgb(var(--property-playground-500-rgb))"/><path d="M22.5 17.5 29 29H16Z" fill="rgb(var(--flexgrid-500-rgb))"/></svg></span>
+        <span><strong>CSS Studio</strong><small>Four visual CSS studios · Overview →</small></span>
+      </a>
+      <ul class="studio-menu-grid">
+          <li>
+            <a class="studio-menu-item is-keyframe" href="/site/studio/css-keyframes/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/></svg></span>
+              <span><strong>Keyframe Studio</strong><small>CSS animation generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-oklch-gradient" href="/site/studio/oklch-gradient-generator/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 3.2c3.9-.3 7.9 2.3 8.2 6.3.4 4.6-3.1 9.9-8.3 10.9-4.5.8-9-2-9.3-6.4-.3-4.1 2.9-5.4 4.2-7.6 1.2-2 2.3-3 5.2-3.2Z"/></svg></span>
+              <span><strong>OKLCH Gradient Lab</strong><small>CSS gradient generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-property-playground" href="/site/studio/css-property-playground/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16"/></svg></span>
+              <span><strong>CSS Property Playground</strong><small>Interactive CSS property explorer</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-flexgrid" href="/site/studio/css-layout-builder/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3Z"/></svg></span>
+              <span><strong>FlexGrid Builder</strong><small>CSS Grid &amp; Flexbox layout builder</small></span>
+            </a>
+          </li>
+      </ul>
+    </div>
+    <div class="nav-popover learn-popover" id="learn-menu" popover>
+      <ul class="learn-menu-list">
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/docs/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>
+            <span><strong>CSS Docs</strong><small>In-depth guides with diagrams: cascade, selectors, layout, grid, responsive, color and motion</small></span>
+          </a>
+        </li>
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/modern-css/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4Z"/></svg></span>
+            <span><strong>Modern CSS</strong><small>The newest CSS features, with live demos and browser support</small></span>
+          </a>
+        </li>
+        <li>
+          <a class="studio-menu-item is-learn" href="/site/resources/">
+            <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3.5h10.5L19 7v13.5H5Z"/></svg></span>
+            <span><strong>CSS resources</strong><small>Official specs, docs, support tables and tools</small></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="nav-popover mobile-popover" id="mobile-menu" popover data-anchor="header">
+      <div class="mobile-menu-section">
+        <a class="project-menu-head" href="/site/studio/">
+          <span class="brand-tile is-small"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="rgb(var(--keyframe-500-rgb))"/><path d="M22.4 3.6c3.3-.2 6 2 6.1 5 .1 3.6-2.6 6.9-6.3 7.1-3.1.2-6-2-6.1-5-.1-3.4 3-6.9 6.3-7.1Z" fill="rgb(var(--oklch-gradient-500-rgb))"/><rect x="4" y="18" width="12" height="11" fill="rgb(var(--property-playground-500-rgb))"/><path d="M22.5 17.5 29 29H16Z" fill="rgb(var(--flexgrid-500-rgb))"/></svg></span>
+          <span><strong>CSS Studio</strong><small>Four visual CSS studios</small></span>
+        </a>
+        <ul class="studio-menu-grid">
+          <li>
+            <a class="studio-menu-item is-keyframe" href="/site/studio/css-keyframes/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/></svg></span>
+              <span><strong>Keyframe Studio</strong><small>CSS animation generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-oklch-gradient" href="/site/studio/oklch-gradient-generator/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 3.2c3.9-.3 7.9 2.3 8.2 6.3.4 4.6-3.1 9.9-8.3 10.9-4.5.8-9-2-9.3-6.4-.3-4.1 2.9-5.4 4.2-7.6 1.2-2 2.3-3 5.2-3.2Z"/></svg></span>
+              <span><strong>OKLCH Gradient Lab</strong><small>CSS gradient generator</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-property-playground" href="/site/studio/css-property-playground/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16"/></svg></span>
+              <span><strong>CSS Property Playground</strong><small>Interactive CSS property explorer</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="studio-menu-item is-flexgrid" href="/site/studio/css-layout-builder/">
+              <span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3Z"/></svg></span>
+              <span><strong>FlexGrid Builder</strong><small>CSS Grid &amp; Flexbox layout builder</small></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="mobile-menu-section">
+        <a class="mobile-menu-link" href="/site/pure-charts/">PureCharts.css — CSS charting library</a>
+        <a class="mobile-menu-link" href="/site/docs/">CSS Docs — in-depth guides with diagrams</a>
+        <a class="mobile-menu-link" href="/site/modern-css/">Modern CSS — new features explained</a>
+        <a class="mobile-menu-link" href="/site/resources/">CSS resources — specs, docs and tools</a>
+        <a class="mobile-menu-link" href="/site/about/">About</a>
+        <a class="button" href="/#projects">Explore projects <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="is-docs">
+    <div class="docs-shell">
+        <svg class="visually-hidden" aria-hidden="true" focusable="false"><defs><marker id="doc-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2a2f45"/></marker></defs></svg>
+        <nav class="docs-sidebar" aria-label="CSS Docs">
+          <div class="docs-sidebar-inner">
+            <div class="docs-sidebar-group">
+              <p class="docs-nav-title">CSS Docs</p>
+              <ul class="docs-nav-list">
+                <li><a href="/site/docs/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg></span>Overview &amp; cheat sheet</a></li>
+                <li><a href="/site/docs/cascade/" style="--nav-icon-color: #4338ca; --nav-icon-soft: #e0e7ff"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4.5 8 2l6 2.5L8 7zM2 8l6 2.5L14 8M2 11.5 8 14l6-2.5"/></svg></span>Cascade &amp; layers</a></li>
+                <li><a href="/site/docs/selectors/" style="--nav-icon-color: #b45309; --nav-icon-soft: #fef3c7"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></span>Modern selectors</a></li>
+                <li><a href="/site/docs/layout/" style="--nav-icon-color: rgb(var(--flexgrid-700-rgb)); --nav-icon-soft: rgb(var(--flexgrid-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12M5 2.5v3M11 6.5v3M7 10.5v3"/></svg></span>Flexbox &amp; alignment</a></li>
+                <li><a href="/site/docs/grid/" style="--nav-icon-color: rgb(var(--property-playground-700-rgb)); --nav-icon-soft: rgb(var(--property-playground-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2h12v12H2zM2 6.5h12M2 10.5h12M6.5 2v12M10.5 2v12"/></svg></span>Grid &amp; subgrid</a></li>
+                <li><a href="/site/docs/responsive/" style="--nav-icon-color: #0f766e; --nav-icon-soft: #ccfbf1"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 3h9v8h-9zM12 6h2.5v7H12zM4 13.5h4"/></svg></span>Responsive design</a></li>
+                <li><a href="/site/docs/color/" aria-current="page" style="--nav-icon-color: rgb(var(--oklch-gradient-700-rgb)); --nav-icon-soft: rgb(var(--oklch-gradient-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2.8 5l10.4 6M2.8 11l10.4-6"/></svg></span>Color</a></li>
+                <li><a href="/site/docs/motion/" style="--nav-icon-color: rgb(var(--keyframe-700-rgb)); --nav-icon-soft: rgb(var(--keyframe-100-rgb))"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 13c3 0 4-10 7-10 2 0 2.5 3 5 3"/><circle cx="2" cy="13" r="1"/></svg></span>Motion &amp; transitions</a></li>
+              </ul>
+            </div>
+            <div class="docs-sidebar-group">
+              <p class="docs-nav-title">More to learn</p>
+              <ul class="docs-nav-list">
+                <li><a href="/site/modern-css/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5 9.7 6.3 14.5 8 9.7 9.7 8 14.5 6.3 9.7 1.5 8 6.3 6.3Z"/></svg></span>New CSS features</a></li>
+                <li><a href="/site/resources/"><span class="docs-nav-icon"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 1.5h6.5l2.5 2.5v10.5h-9z"/></svg></span>CSS resources</a></li>
+              </ul>
+            </div>
+            <div class="docs-sidebar-card">
+              <strong>Try it visually</strong>
+              <span>Every concept here has a hands-on studio. Build grids, tune easing and mix OKLCH colors, then copy the CSS.</span>
+              <a href="/site/studio/">Open CSS Studio →</a>
+            </div>
+          </div>
+        </nav>
+
+      <nav class="docs-toc" aria-labelledby="toc-title">
+        <div class="docs-toc-inner">
+          <p class="docs-nav-title" id="toc-title">On this page</p>
+          <ol class="docs-toc-list">
+            <li><a href="#color-spaces">Color spaces and gamuts</a></li>
+            <li><a href="#perceptual">Why OKLCH</a></li>
+            <li><a href="#oklch">oklch() anatomy</a></li>
+            <li><a href="#wide-gamut">color() and Display P3</a></li>
+            <li><a href="#color-mix">color-mix()</a></li>
+            <li><a href="#relative-color">Relative color syntax</a></li>
+            <li><a href="#palettes">A palette from one variable</a></li>
+            <li><a href="#gradients">Gradient interpolation</a></li>
+            <li><a href="#theming">Theming and system colors</a></li>
+            <li><a href="#contrast">Contrast and reference</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="docs-article">
+        <header class="doc-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">csslib</a><span aria-hidden="true">/</span><a href="/site/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Color</span>
+          </nav>
+          <h1>Modern CSS color: OKLCH, color-mix() and wide gamut</h1>
+          <p class="doc-lead">CSS color is no longer just hex codes. Browsers now understand perceptual color spaces, wide-gamut displays, color mixing and colors derived from other colors. Together they let one brand variable produce a full, accessible palette and smooth gradients, with no preprocessor.</p>
+          <ul class="doc-meta">
+            <li>14 min read</li>
+            <li>Beginner to advanced</li>
+            <li>Updated December 2026</li>
+          </ul>
+          <dl class="doc-summary">
+            <div><dt>You will learn</dt><dd>How color spaces differ, and how to build palettes, themes and gradients from a single color.</dd></div>
+            <div><dt>Key tools</dt><dd><code>oklch()</code>, <code>color-mix()</code>, <code>from</code>, <code>light-dark()</code>, <code>in oklch</code></dd></div>
+            <div><dt>Browser support</dt><dd>All Baseline except <code>contrast-color()</code>. Relative colors and gradient interpolation since 2024.</dd></div>
+          </dl>
+        </header>
+
+        <section class="doc-section" id="color-spaces" aria-labelledby="color-spaces-title">
+          <h2 id="color-spaces-title"><span class="doc-section-number">01</span>Color spaces and gamuts</h2>
+          <p class="doc-intro">A <strong>color space</strong> is a coordinate system for color. A <strong>gamut</strong> is the range of colors a space or a screen can show. Hex, <code>rgb()</code> and <code>hsl()</code> are all limited to sRGB, the gamut of 1990s monitors. Most phones and laptops sold today show Display P3, about 50% more color, and CSS can now reach it.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <ul>
+                <li><strong>sRGB:</strong> the web's default. <code>#hex</code>, <code>rgb()</code>, <code>hsl()</code>, <code>hwb()</code> and named colors all live here.</li>
+                <li><strong>Display P3:</strong> wider reds and greens. Used by Apple devices and most recent OLED screens.</li>
+                <li><strong>Rec. 2020:</strong> wider still. Used for HDR video; few screens cover it fully.</li>
+                <li><strong>Lab, LCH, OKLab, OKLCH:</strong> not gamuts but <em>unbounded</em> perceptual spaces. They can describe any visible color, so they can point into P3 or beyond.</li>
+              </ul>
+              <div class="callout is-note"><strong>Gamut mapping</strong><p>When a color is outside what the screen can show, the browser maps it to the nearest color it can show. An <code>oklch()</code> value with high chroma looks vivid on a P3 screen and a little duller on an sRGB one, with no extra code.</p></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 420 340" role="img" aria-labelledby="gamut-svg-title">
+                <title id="gamut-svg-title">Chromaticity diagram: the horseshoe of visible colors contains the Rec. 2020 triangle, which contains Display P3, which contains the smaller sRGB triangle.</title>
+                <path class="dg-sunken" d="M120.1 318.2 106.2 309.3 82 272.2 60.9 213.8 43.8 126.2 46.4 49.9 74.2 19.8 111.2 29.9 145.6 48.5 178.7 70.8 211.6 95.2 244.3 120.3 275.8 144.8 304.6 167.3 328.4 185.9 346.3 199.8 378 224.5Z" style="stroke-width: 1.5"/>
+                <path class="dg-amber" d="M365.7 214.9 118.2 33.1 100.3 303.4Z" style="fill-opacity: 0.5"/>
+                <path class="dg-pink" d="M352.8 204.8 161.9 71.6 109 298.4Z" style="fill-opacity: 0.6"/>
+                <path class="dg-teal" d="M334.4 201.2 178 104 109 298.4Z" style="fill-opacity: 0.8"/>
+                <circle class="dg-solid-ink" cx="187" cy="203" r="3"/>
+                <text x="195" y="207" class="dg-label">white point</text>
+                <rect class="dg-box" x="262" y="14" width="150" height="96" rx="10"/>
+                <rect class="dg-sunken" x="274" y="26" width="14" height="14" rx="3"/>
+                <text x="296" y="38" class="dg-label">visible colors</text>
+                <rect class="dg-amber" x="274" y="46" width="14" height="14" rx="3"/>
+                <text x="296" y="58" class="dg-label">Rec. 2020</text>
+                <rect class="dg-pink" x="274" y="66" width="14" height="14" rx="3"/>
+                <text x="296" y="78" class="dg-label">Display P3</text>
+                <rect class="dg-teal" x="274" y="86" width="14" height="14" rx="3"/>
+                <text x="296" y="98" class="dg-label">sRGB (hex, rgb, hsl)</text>
+              </svg>
+              <figcaption><strong>Gamuts on the CIE chromaticity diagram.</strong> Each triangle is the set of colors a space can produce. sRGB misses many saturated greens and reds that P3 screens show.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="perceptual" aria-labelledby="perceptual-title">
+          <h2 id="perceptual-title"><span class="doc-section-number">02</span>Why OKLCH: lightness you can trust</h2>
+          <p class="doc-intro">HSL looks friendly, but its "lightness" is math on RGB channels, not what your eye sees. Every swatch in the top row has <code>hsl()</code> lightness 50%, yet yellow is nearly white and blue is nearly black. In the bottom row every swatch has OKLCH lightness 0.7, and they really do look equally light.</p>
+          <figure class="doc-figure">
+            <svg class="diagram" viewBox="0 0 440 232" role="img" aria-labelledby="perceptual-svg-title">
+              <title id="perceptual-svg-title">Top row: six HSL colors at 50% lightness with very different perceived lightness from 0.45 to 0.97. Bottom row: six OKLCH colors at lightness 0.7 that look equally light.</title>
+              <text x="15" y="20" class="dg-title">hsl(h 100% 50%)</text>
+              <text x="425" y="20" text-anchor="end" class="dg-label">perceived L varies</text>
+              <rect x="15" y="30" width="60" height="56" rx="8" style="fill: hsl(0 100% 50%)"/>
+              <rect x="85" y="30" width="60" height="56" rx="8" style="fill: hsl(60 100% 50%)"/>
+              <rect x="155" y="30" width="60" height="56" rx="8" style="fill: hsl(120 100% 50%)"/>
+              <rect x="225" y="30" width="60" height="56" rx="8" style="fill: hsl(180 100% 50%)"/>
+              <rect x="295" y="30" width="60" height="56" rx="8" style="fill: hsl(240 100% 50%)"/>
+              <rect x="365" y="30" width="60" height="56" rx="8" style="fill: hsl(300 100% 50%)"/>
+              <text x="45" y="104" text-anchor="middle" class="dg-code">L 0.63</text>
+              <text x="115" y="104" text-anchor="middle" class="dg-code">L 0.97</text>
+              <text x="185" y="104" text-anchor="middle" class="dg-code">L 0.87</text>
+              <text x="255" y="104" text-anchor="middle" class="dg-code">L 0.91</text>
+              <text x="325" y="104" text-anchor="middle" class="dg-code">L 0.45</text>
+              <text x="395" y="104" text-anchor="middle" class="dg-code">L 0.70</text>
+              <text x="15" y="132" class="dg-title">oklch(0.7 0.14 h)</text>
+              <text x="425" y="132" text-anchor="end" class="dg-label">perceived L constant</text>
+              <rect x="15" y="142" width="60" height="56" rx="8" style="fill: oklch(0.7 0.14 29)"/>
+              <rect x="85" y="142" width="60" height="56" rx="8" style="fill: oklch(0.7 0.14 100)"/>
+              <rect x="155" y="142" width="60" height="56" rx="8" style="fill: oklch(0.7 0.14 145)"/>
+              <rect x="225" y="142" width="60" height="56" rx="8" style="fill: oklch(0.7 0.14 195)"/>
+              <rect x="295" y="142" width="60" height="56" rx="8" style="fill: oklch(0.7 0.14 264)"/>
+              <rect x="365" y="142" width="60" height="56" rx="8" style="fill: oklch(0.7 0.14 328)"/>
+              <text x="45" y="216" text-anchor="middle" class="dg-code">h 29</text>
+              <text x="115" y="216" text-anchor="middle" class="dg-code">h 100</text>
+              <text x="185" y="216" text-anchor="middle" class="dg-code">h 145</text>
+              <text x="255" y="216" text-anchor="middle" class="dg-code">h 195</text>
+              <text x="325" y="216" text-anchor="middle" class="dg-code">h 264</text>
+              <text x="395" y="216" text-anchor="middle" class="dg-code">h 328</text>
+            </svg>
+            <figcaption><strong>Same lightness, different results.</strong> The numbers under the HSL row are each color's OKLCH lightness. Squint at the page: the bottom row reads as one even gray.</figcaption>
+          </figure>
+          <ul class="doc-cards">
+            <li><h3>Predictable shades</h3><p>Lower L by 0.1 and every hue darkens by the same visible amount. Design tokens stay consistent across hues.</p></li>
+            <li><h3>Safer contrast</h3><p>Because L tracks perceived lightness, text and background pairs with a large L gap are far more likely to pass contrast checks.</p></li>
+            <li><h3>Stable hue</h3><p>OKLCH keeps hue steady as you lighten or darken. In LCH and HSL, blues drift toward purple when lightened.</p></li>
+            <li><h3>Reaches P3</h3><p>Raise chroma above what sRGB can show and P3 screens display the extra vividness automatically.</p></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="oklch" aria-labelledby="oklch-title">
+          <h2 id="oklch-title"><span class="doc-section-number">03</span>oklch() anatomy</h2>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <p><code>oklch(L C H / alpha)</code> takes three channels and an optional alpha:</p>
+              <ul>
+                <li><strong>L, lightness:</strong> <code>0</code> is black and <code>1</code> is white. Percentages work too: <code>70%</code> equals <code>0.7</code>.</li>
+                <li><strong>C, chroma:</strong> how colorful. <code>0</code> is gray; sRGB colors top out near <code>0.32</code>, P3 near <code>0.37</code>. The maximum depends on hue and lightness.</li>
+                <li><strong>H, hue:</strong> an angle from <code>0</code> to <code>360</code>. Roughly 30 red, 90 yellow, 145 green, 195 cyan, 265 blue, 330 magenta.</li>
+                <li><strong>Alpha:</strong> after a slash, <code>0</code> to <code>1</code> or a percentage.</li>
+              </ul>
+              <p><code>oklab(L a b)</code> is the same space in rectangular form: <code>a</code> runs green to red and <code>b</code> runs blue to yellow. Use it for mixing; use OKLCH for authoring. <code>lab()</code> and <code>lch()</code> are the older CIE versions, which drift in hue for blues.</p>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 246" role="img" aria-labelledby="oklch-svg-title">
+                <title id="oklch-svg-title">oklch(0.70 0.15 185) split into its parts: a lightness bar from black to white, a chroma bar from gray to vivid teal, and a ring of hues from 0 to 360 degrees.</title>
+                <defs>
+                  <linearGradient id="color-lightness-gradient" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" style="stop-color: oklch(0 0 0)"/>
+                    <stop offset="0.5" style="stop-color: oklch(0.5 0.1 185)"/>
+                    <stop offset="1" style="stop-color: oklch(1 0 0)"/>
+                  </linearGradient>
+                  <linearGradient id="color-chroma-gradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" style="stop-color: oklch(0.7 0 185)"/>
+                    <stop offset="1" style="stop-color: oklch(0.7 0.15 185)"/>
+                  </linearGradient>
+                </defs>
+                <text x="230" y="28" text-anchor="middle" class="dg-code" style="font-size: 17px">oklch(<tspan class="dg-text-indigo" style="font-weight: 700">0.70</tspan> <tspan class="dg-text-pink" style="font-weight: 700">0.15</tspan> <tspan class="dg-text-orange" style="font-weight: 700">185</tspan>)</text>
+                <rect x="50" y="56" width="40" height="150" rx="8" fill="url(#color-lightness-gradient)" style="stroke: var(--line-strong)"/>
+                <path class="dg-line" d="M94 101h12"/>
+                <text x="110" y="105" class="dg-code">0.70</text>
+                <text x="100" y="64" class="dg-label">1 white</text>
+                <text x="100" y="206" class="dg-label">0 black</text>
+                <text x="70" y="232" text-anchor="middle" class="dg-title dg-text-indigo">L · lightness</text>
+                <rect x="170" y="112" width="120" height="38" rx="8" fill="url(#color-chroma-gradient)" style="stroke: var(--line-strong)"/>
+                <path class="dg-line" d="M290 106v-10"/>
+                <text x="290" y="90" text-anchor="middle" class="dg-code">0.15</text>
+                <text x="170" y="170" class="dg-label">0 gray</text>
+                <text x="290" y="170" text-anchor="end" class="dg-label">more vivid →</text>
+                <text x="230" y="232" text-anchor="middle" class="dg-title dg-text-pink">C · chroma</text>
+                <circle class="dg-dashed" cx="385" cy="135" r="60"/>
+                <circle cx="445" cy="135" r="9" style="fill: oklch(0.7 0.15 0)"/>
+                <circle cx="437" cy="105" r="9" style="fill: oklch(0.7 0.15 30)"/>
+                <circle cx="415" cy="83" r="9" style="fill: oklch(0.7 0.15 60)"/>
+                <circle cx="385" cy="75" r="9" style="fill: oklch(0.7 0.15 90)"/>
+                <circle cx="355" cy="83" r="9" style="fill: oklch(0.7 0.15 120)"/>
+                <circle cx="333" cy="105" r="9" style="fill: oklch(0.7 0.15 150)"/>
+                <circle cx="325" cy="135" r="9" style="fill: oklch(0.7 0.15 180)"/>
+                <circle cx="333" cy="165" r="9" style="fill: oklch(0.7 0.15 210)"/>
+                <circle cx="355" cy="187" r="9" style="fill: oklch(0.7 0.15 240)"/>
+                <circle cx="385" cy="195" r="9" style="fill: oklch(0.7 0.15 270)"/>
+                <circle cx="415" cy="187" r="9" style="fill: oklch(0.7 0.15 300)"/>
+                <circle cx="437" cy="165" r="9" style="fill: oklch(0.7 0.15 330)"/>
+                <circle cx="325" cy="141" r="13" class="dg-stroke-orange"/>
+                <text x="385" y="131" text-anchor="middle" class="dg-code">0°–360°</text>
+                <text x="385" y="148" text-anchor="middle" class="dg-label">185 = teal</text>
+                <text x="385" y="232" text-anchor="middle" class="dg-title dg-text-orange">H · hue</text>
+              </svg>
+              <figcaption><strong>Three independent dials.</strong> Change one channel and the other two stay visually the same.</figcaption>
+            </figure>
+          </div>
+          <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>:root {
+  --brand: oklch(0.62 0.15 185);
+  --brand-dim: oklch(0.62 0.15 185 / 0.4);
+  --gray-text: oklch(0.45 0.02 260);
+  --vivid-green: oklch(0.8 0.3 145);
+}
+
+.same-teal-three-ways {
+  color: rgb(13 148 136);
+  color: hsl(175 84% 32%);
+  color: oklab(0.6 -0.1 -0.01);
+}</code></pre></div>
+        </section>
+
+        <section class="doc-section" id="wide-gamut" aria-labelledby="wide-gamut-title">
+          <h2 id="wide-gamut-title"><span class="doc-section-number">04</span>color() and Display P3</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>The <code>color()</code> function names a space explicitly, then takes channels from <code>0</code> to <code>1</code>. <code>color(display-p3 1 0 0)</code> is the most saturated red a P3 screen can show, noticeably richer than <code>#ff0000</code>.</p>
+              <p>Predefined spaces: <code>srgb</code>, <code>srgb-linear</code>, <code>display-p3</code>, <code>a98-rgb</code>, <code>prophoto-rgb</code>, <code>rec2020</code>, <code>xyz</code>, <code>xyz-d50</code> and <code>xyz-d65</code>.</p>
+              <p>Browsers that understand <code>color()</code> also gamut-map it, so the plain cascade fallback below works everywhere. Use <code>@media (color-gamut: p3)</code> when you want a different design decision on wide-gamut screens, not just a brighter color.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.badge {
+  background: #ff3b30;
+  background: color(display-p3 1 0.2 0.15);
+}
+
+@media (color-gamut: p3) {
+  :root {
+    --accent: oklch(0.72 0.27 145);
+  }
+}
+
+@supports not (color: oklch(0 0 0)) {
+  :root {
+    --accent: #22c55e;
+  }
+}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="color-mix" aria-labelledby="color-mix-title">
+          <h2 id="color-mix-title"><span class="doc-section-number">05</span>color-mix()</h2>
+          <p class="doc-intro"><code>color-mix(in &lt;space&gt;, color1 p1, color2 p2)</code> blends two colors. If you give one percentage the other gets the rest; with none, it is 50/50. The space you mix in changes the result, so pick it deliberately.</p>
+          <div class="doc-split is-wide-end">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 190" role="img" aria-labelledby="mix-svg-title">
+                <title id="mix-svg-title">color-mix in oklch: 70% teal plus 30% white produces a lighter teal tint.</title>
+                <rect x="16" y="24" width="96" height="96" rx="14" style="fill: oklch(0.6 0.15 185)"/>
+                <text x="64" y="140" text-anchor="middle" class="dg-code">--brand</text>
+                <text x="64" y="158" text-anchor="middle" class="dg-label">70%</text>
+                <text x="132" y="80" text-anchor="middle" class="dg-title" style="font-size: 26px">+</text>
+                <rect class="dg-box" x="152" y="24" width="96" height="96" rx="14"/>
+                <text x="200" y="140" text-anchor="middle" class="dg-code">white</text>
+                <text x="200" y="158" text-anchor="middle" class="dg-label">30%</text>
+                <path class="dg-arrow" d="M262 72h38"/>
+                <text x="281" y="62" text-anchor="middle" class="dg-label">oklch</text>
+                <rect x="312" y="24" width="112" height="96" rx="14" style="fill: color-mix(in oklch, oklch(0.6 0.15 185) 70%, white)"/>
+                <text x="368" y="140" text-anchor="middle" class="dg-code">tint</text>
+                <rect x="16" y="172" width="284" height="10" rx="5" style="fill: oklch(0.6 0.15 185)"/>
+                <rect class="dg-box" x="216" y="172" width="84" height="10" rx="5"/>
+                <text x="312" y="181" class="dg-label">70 / 30 split</text>
+              </svg>
+              <figcaption><strong>Mixing a tint.</strong> Percentages are the share of each color in the result.</figcaption>
+            </figure>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.button {
+  --tint: color-mix(in oklch, var(--brand), white 30%);
+  --shade: color-mix(in oklch, var(--brand), black 25%);
+  --wash: color-mix(in srgb, var(--brand) 12%, transparent);
+  background: var(--wash);
+  border-color: var(--shade);
+}
+
+.button:hover {
+  background: color-mix(in oklab, var(--brand), var(--accent));
+}</code></pre></div>
+          </div>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Mix in</th><th scope="col">Best for</th><th scope="col">Watch out for</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>oklab</code></th><td>General blending, tints and shades, mixing two hues</td><td>Very little; a good default</td></tr>
+                <tr><th scope="row"><code>oklch</code></th><td>Keeping chroma high when mixing different hues</td><td>The path goes around the hue wheel, so mid colors can be unexpected</td></tr>
+                <tr><th scope="row"><code>srgb</code></th><td>Matching how older tools and alpha blending behave</td><td>Muddy, grayish midpoints between complementary colors</td></tr>
+                <tr><th scope="row"><code>srgb-linear</code></th><td>Physically accurate light mixing</td><td>Mixes look lighter than expected</td></tr>
+                <tr><th scope="row"><code>lch</code> / <code>lab</code></th><td>Matching design tools that use CIE Lab</td><td>Blues shift toward purple</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><strong>Translucent colors without alpha math</strong><p>Mixing with <code>transparent</code> sets opacity: <code>color-mix(in srgb, var(--brand) 12%, transparent)</code> is the brand color at 12% alpha, even when <code>--brand</code> is a hex value.</p></div>
+        </section>
+
+        <section class="doc-section" id="relative-color" aria-labelledby="relative-color-title">
+          <h2 id="relative-color-title"><span class="doc-section-number">06</span>Relative color syntax</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>Put <code>from &lt;color&gt;</code> at the start of any color function and the browser converts the source into that function's space, then exposes each channel as a keyword: <code>l c h</code> in <code>oklch()</code>, <code>r g b</code> in <code>rgb()</code>, <code>h s l</code> in <code>hsl()</code>, and <code>alpha</code> everywhere.</p>
+              <p>Use the keywords as they are, replace them with fixed values, or do math with <code>calc()</code>. Channel keywords are plain numbers, so write <code>calc(l - 0.1)</code>, not <code>calc(l - 10%)</code>.</p>
+              <p>Unlike <code>color-mix()</code>, which blends toward another color, relative color edits one channel precisely: rotate only the hue, cap only the lightness, or set only the alpha.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.card {
+  --surface: oklch(from var(--brand) 0.97 0.02 h);
+  --border: oklch(from var(--brand) calc(l - 0.1) c h);
+  --complement: oklch(from var(--brand) l c calc(h + 180));
+  --ghost: rgb(from var(--brand) r g b / 0.15);
+  --muted: oklch(from var(--brand) l calc(c * 0.3) h);
+}</code></pre></div>
+          </div>
+          <ul class="doc-columns">
+            <li><strong>Hue rotation</strong><code>calc(h + 30)</code> gives an analogous color; <code>+ 180</code> gives the complement.</li>
+            <li><strong>Fixed lightness</strong>Replace <code>l</code> with a number to set a surface or text level for every brand color.</li>
+            <li><strong>Desaturate</strong><code>calc(c * 0.3)</code> keeps the hue but tones it down for borders and muted text.</li>
+            <li><strong>Alpha only</strong><code>rgb(from x r g b / 0.5)</code> works on hex, named and <code>currentColor</code> sources.</li>
+            <li><strong>Any source</strong>The source can be another variable, a keyword, or even a relative color itself.</li>
+            <li><strong>Hover states</strong><code>oklch(from currentColor calc(l + 0.1) c h)</code> lightens whatever color is inherited.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="palettes" aria-labelledby="palettes-title">
+          <h2 id="palettes-title"><span class="doc-section-number">07</span>A full palette from one variable</h2>
+          <p class="doc-intro">Combine a fixed lightness scale with relative color and a whole 50–900 ramp follows a single brand value. Change <code>--brand</code> and every step updates, keeping the same perceived lightness at each step.</p>
+          <div class="doc-demo">
+            <ul aria-label="Nine-step palette generated from one brand color" style="--brand: oklch(0.6 0.15 185); display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; font: 600 11px/1.2 var(--mono-font)">
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.97 calc(c * 0.2) h)">50</li>
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.93 calc(c * 0.4) h)">100</li>
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.86 calc(c * 0.6) h)">200</li>
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.77 calc(c * 0.85) h)">300</li>
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.68 c h)">400</li>
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.6 c h); color: #ffffff">500</li>
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.5 calc(c * 0.9) h); color: #ffffff">600</li>
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.41 calc(c * 0.75) h); color: #ffffff">700</li>
+              <li style="display: grid; align-items: end; min-height: 64px; padding: 6px; border-radius: 10px; background: oklch(from var(--brand) 0.32 calc(c * 0.6) h); color: #ffffff">900</li>
+            </ul>
+            <p class="doc-demo-caption">Live: every swatch is <code>oklch(from var(--brand) L c h)</code> with a fixed L and scaled chroma. Chroma drops at the ends because very light and very dark colors cannot be vivid.</p>
+          </div>
+          <div class="doc-split">
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>:root {
+  --brand: oklch(0.6 0.15 185);
+  --brand-50: oklch(from var(--brand) 0.97 calc(c * 0.2) h);
+  --brand-100: oklch(from var(--brand) 0.93 calc(c * 0.4) h);
+  --brand-300: oklch(from var(--brand) 0.77 calc(c * 0.85) h);
+  --brand-500: var(--brand);
+  --brand-700: oklch(from var(--brand) 0.41 calc(c * 0.75) h);
+  --brand-900: oklch(from var(--brand) 0.32 calc(c * 0.6) h);
+}
+
+.theme-rose {
+  --brand: oklch(0.62 0.2 15);
+}</code></pre></div>
+            <div class="doc-prose">
+              <h3>Why this works</h3>
+              <p>Every step has the same L whatever the hue, so a rose theme's 700 has the same contrast against white as the teal theme's 700. With HSL ramps you would hand-tune each hue.</p>
+              <h3>Keep it in gamut</h3>
+              <p>Scaling chroma toward the light and dark ends avoids colors the screen cannot show, which would otherwise be clipped and look uneven.</p>
+              <div class="callout is-note"><strong>Custom properties resolve where used</strong><p>Variables that use <code>from var(--brand)</code> are computed on each element, so a <code>.theme-rose</code> class on any container re-themes everything inside it.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="gradients" aria-labelledby="gradients-title">
+          <h2 id="gradients-title"><span class="doc-section-number">08</span>Gradient interpolation</h2>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <p>Gradients between legacy colors interpolate in sRGB by default, which produces a gray "dead zone" between complementary colors. Add <code>in &lt;space&gt;</code> after the direction to choose the space.</p>
+              <p>Polar spaces (<code>oklch</code>, <code>hsl</code>, <code>lch</code>) also take a hue method: <code>shorter hue</code> (the default), <code>longer hue</code>, <code>increasing hue</code> or <code>decreasing hue</code>. <code>longer hue</code> goes the long way round the wheel, turning two stops into a rainbow.</p>
+              <p>For mesh-like gradients with many color points, try the <a href="/site/studio/oklch-gradient-generator/app/">OKLCH Gradient Lab</a>.</p>
+            </div>
+            <div class="doc-demo">
+              <div style="display: grid; gap: 4px"><small style="font: 600 12px/1 var(--mono-font); color: var(--muted)">in srgb (default)</small><div style="height: 40px; border-radius: 10px; background: linear-gradient(to right, blue, yellow)"></div></div>
+              <div style="display: grid; gap: 4px"><small style="font: 600 12px/1 var(--mono-font); color: var(--muted)">in oklab</small><div style="height: 40px; border-radius: 10px; background: linear-gradient(to right in oklab, blue, yellow)"></div></div>
+              <div style="display: grid; gap: 4px"><small style="font: 600 12px/1 var(--mono-font); color: var(--muted)">in oklch</small><div style="height: 40px; border-radius: 10px; background: linear-gradient(to right in oklch, blue, yellow)"></div></div>
+              <div style="display: grid; gap: 4px"><small style="font: 600 12px/1 var(--mono-font); color: var(--muted)">in oklch longer hue</small><div style="height: 40px; border-radius: 10px; background: linear-gradient(to right in oklch longer hue, blue, yellow)"></div></div>
+              <p class="doc-demo-caption">Live: the same two stops, blue to yellow, in four interpolation modes.</p>
+            </div>
+          </div>
+          <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.hero {
+  background: linear-gradient(in oklch 135deg, oklch(0.7 0.2 300), oklch(0.85 0.15 90));
+}
+
+.rainbow {
+  background: linear-gradient(to right in oklch longer hue, oklch(0.75 0.15 0), oklch(0.75 0.15 0));
+}
+
+.ring {
+  background: conic-gradient(in oklch longer hue, red, red);
+}</code></pre></div>
+        </section>
+
+        <section class="doc-section" id="theming" aria-labelledby="theming-title">
+          <h2 id="theming-title"><span class="doc-section-number">09</span>Theming and system colors</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <h3>light-dark() and color-scheme</h3>
+              <p><code>color-scheme: light dark</code> tells the browser your page supports both, so form controls, scrollbars and system colors follow the reader's setting. <code>light-dark(a, b)</code> then picks <code>a</code> or <code>b</code> from the element's used scheme. Setting <code>color-scheme: dark</code> on any element forces its subtree dark, which makes a theme toggle one line.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>:root {
+  color-scheme: light dark;
+  --surface: light-dark(oklch(0.99 0 0), oklch(0.18 0.02 260));
+  --text: light-dark(oklch(0.2 0.02 260), oklch(0.93 0.01 260));
+}
+
+:root:has(#theme-dark:checked) {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text);
+}</code></pre></div>
+          </div>
+          <ul class="doc-cards is-wide">
+            <li><h3>currentColor</h3><p>Resolves to the element's <code>color</code>. Icons, borders and underlines that use it follow the text color automatically, including on hover.</p><pre><code>.icon { fill: currentColor; }
+.tag { border: 1px solid currentColor; }</code></pre></li>
+            <li><h3>accent-color</h3><p>Tints checkboxes, radios, range sliders and progress bars with your brand while keeping native, accessible controls.</p><pre><code>:root { accent-color: var(--brand); }</code></pre></li>
+            <li><h3>System colors</h3><p>Keywords that follow the OS and scheme: <code>Canvas</code>, <code>CanvasText</code>, <code>LinkText</code>, <code>ButtonFace</code>, <code>ButtonText</code>, <code>Highlight</code>, <code>GrayText</code>.</p><pre><code>dialog {
+  background: Canvas;
+  color: CanvasText;
+}</code></pre></li>
+            <li><h3>forced-colors</h3><p>Windows High Contrast mode replaces your colors with a small user palette. Backgrounds and shadows vanish, so restore meaning with borders and system colors.</p><pre><code>@media (forced-colors: active) {
+  .button { border: 1px solid ButtonText; }
+  .icon { forced-color-adjust: auto; }
+}</code></pre></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="contrast" aria-labelledby="contrast-title">
+          <h2 id="contrast-title"><span class="doc-section-number">10</span>Contrast and reference</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p><strong>WCAG 2</strong> is the current legal and practical standard: a contrast ratio of at least <strong>4.5:1</strong> for body text, <strong>3:1</strong> for large text (24px, or about 18.7px bold) and for UI components and focus indicators.</p>
+              <p><strong>APCA</strong> is a newer, perception-based method that rates contrast as an Lc value and accounts for font size and weight. It was developed for a future WCAG 3, which is still a draft, so use it as a second opinion, not for compliance.</p>
+              <p>OKLCH helps: a lightness gap of roughly 0.5 between text and background usually clears 4.5:1, but always confirm with a checker such as the one built into browser DevTools.</p>
+            </div>
+            <div class="doc-stack">
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.badge {
+  background: var(--brand);
+  color: white;
+}
+
+@supports (color: contrast-color(red)) {
+  .badge {
+    color: contrast-color(var(--brand));
+  }
+}</code></pre></div>
+              <div class="callout is-warning"><strong>contrast-color() is not everywhere yet</strong><p>It returns black or white, whichever contrasts more with the given color. Support is limited, so keep a hand-picked fallback and wrap it in <code>@supports</code>.</p></div>
+            </div>
+          </div>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <caption>Baseline year is when the feature first worked in Chrome, Edge, Firefox and Safari.</caption>
+              <thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">Support</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>rgb()</code>, <code>hsl()</code>, <code>hwb()</code></th><td>sRGB colors; space-separated syntax with <code>/ alpha</code></td><td>Widely available</td></tr>
+                <tr><th scope="row"><code>oklch()</code>, <code>oklab()</code></th><td>Perceptual color, any gamut</td><td>Widely available (Baseline 2023)</td></tr>
+                <tr><th scope="row"><code>lch()</code>, <code>lab()</code></th><td>CIE perceptual color</td><td>Widely available (Baseline 2023)</td></tr>
+                <tr><th scope="row"><code>color()</code></th><td>Named spaces such as <code>display-p3</code></td><td>Widely available (Baseline 2023)</td></tr>
+                <tr><th scope="row"><code>color-mix()</code></th><td>Blend two colors in a chosen space</td><td>Widely available (Baseline 2023)</td></tr>
+                <tr><th scope="row">Relative color (<code>from</code>)</th><td>Derive a color by editing channels</td><td>Newly available (Baseline 2024)</td></tr>
+                <tr><th scope="row">Gradient <code>in &lt;space&gt;</code></th><td>Choose gradient interpolation and hue method</td><td>Newly available (Baseline 2024)</td></tr>
+                <tr><th scope="row"><code>light-dark()</code></th><td>Pick a value by color scheme</td><td>Baseline 2024</td></tr>
+                <tr><th scope="row"><code>accent-color</code></th><td>Tint native form controls</td><td>Widely available</td></tr>
+                <tr><th scope="row"><code>@media (color-gamut)</code></th><td>Detect sRGB, P3 or Rec. 2020 screens</td><td>Widely available</td></tr>
+                <tr><th scope="row"><code>@media (forced-colors)</code></th><td>Detect forced high-contrast palettes</td><td>Widely available</td></tr>
+                <tr><th scope="row"><code>contrast-color()</code></th><td>Black or white for best contrast</td><td>Limited availability</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-do-dont">
+            <div><h4>Do</h4><ul>
+              <li>Author tokens in <code>oklch()</code> and derive tints, shades and states from them.</li>
+              <li>Mix in <code>oklab</code> by default and add <code>in oklch</code> to vivid gradients.</li>
+              <li>Declare <code>color-scheme</code> before writing any dark-mode colors.</li>
+              <li>Test in forced colors mode and with a contrast checker.</li>
+            </ul></div>
+            <div class="is-dont"><h4>Avoid</h4><ul>
+              <li>Building ramps by changing HSL lightness; steps will look uneven across hues.</li>
+              <li>Relying on color alone to convey state; pair it with text, icons or borders.</li>
+              <li>Pushing chroma to the maximum on every step; it clips on sRGB screens.</li>
+              <li>Treating APCA scores as WCAG compliance.</li>
+            </ul></div>
+          </div>
+          <ul class="doc-links" aria-label="Further reading">
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch" rel="noopener">MDN: oklch()</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix" rel="noopener">MDN: color-mix()</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors" rel="noopener">MDN: Using relative colors</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark" rel="noopener">MDN: light-dark()</a></li>
+            <li><a href="https://drafts.csswg.org/css-color-4/" rel="noopener">Spec: CSS Color 4</a></li>
+            <li><a href="https://drafts.csswg.org/css-color-5/" rel="noopener">Spec: CSS Color 5</a></li>
+            <li><a href="https://www.w3.org/TR/WCAG22/#contrast-minimum" rel="noopener">WCAG 2.2: Contrast (minimum)</a></li>
+          </ul>
+        </section>
+
+        <nav class="doc-pager" aria-label="Previous and next guide">
+          <a href="/site/docs/responsive/"><small>← Previous</small><strong>Responsive design</strong></a>
+          <a class="is-next" href="/site/docs/motion/"><small>Next →</small><strong>Motion &amp; transitions</strong></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/" aria-label="csslib home">
+        <span class="brand-tile"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 5.5c-2.6 0-3.8 1.3-3.8 3.9v3.4c0 1.6-.8 2.5-2.7 2.7v1c1.9.2 2.7 1.1 2.7 2.7v3.4c0 2.6 1.2 3.9 3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 5.5c2.6 0 3.8 1.3 3.8 3.9v3.4c0 1.6.8 2.5 2.7 2.7v1c-1.9.2-2.7 1.1-2.7 2.7v3.4c0 2.6-1.2 3.9-3.8 3.9" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="2.4" fill="#6366f1"/><circle cx="12.9" cy="18.4" r="2.4" fill="rgb(var(--keyframe-500-rgb))"/><circle cx="19.1" cy="18.4" r="2.4" fill="rgb(var(--property-playground-500-rgb))"/></svg></span>
+        <span class="brand-text"><span class="brand-name">csslib</span><span class="brand-tagline">Open-source CSS projects</span></span>
+      </a>
+          <p>A growing collection of free, open-source CSS projects: visual studios, libraries and experiments that run in your browser.</p>
+        </div>
+        <div class="footer-column">
+          <h2>CSS Studio</h2>
+          <ul>
+            <li><a href="/site/studio/">All studios</a></li>
+            <li><a href="/site/studio/css-keyframes/">Keyframe Studio</a></li>
+            <li><a href="/site/studio/oklch-gradient-generator/">OKLCH Gradient Lab</a></li>
+            <li><a href="/site/studio/css-property-playground/">CSS Property Playground</a></li>
+            <li><a href="/site/studio/css-layout-builder/">FlexGrid Builder</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>PureCharts.css</h2>
+          <ul>
+            <li><a href="/site/pure-charts/">Documentation</a></li>
+            <li><a href="/site/pure-charts/#gallery">Chart gallery</a></li>
+            <li><a href="/pure-charts-1.0.0.css" download>Download v1.0.0</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>CSS Docs</h2>
+          <ul>
+            <li><a href="/site/docs/">All docs &amp; cheat sheet</a></li>
+            <li><a href="/site/docs/cascade/">Cascade &amp; layers</a></li>
+            <li><a href="/site/docs/selectors/">Modern selectors</a></li>
+            <li><a href="/site/docs/layout/">Flexbox &amp; alignment</a></li>
+            <li><a href="/site/docs/grid/">Grid &amp; subgrid</a></li>
+            <li><a href="/site/docs/responsive/">Responsive design</a></li>
+            <li><a href="/site/docs/color/">Color</a></li>
+            <li><a href="/site/docs/motion/">Motion &amp; transitions</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="/site/modern-css/">Modern CSS</a></li>
+            <li><a href="/site/resources/">CSS resources</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="noopener">MDN CSS docs</a></li>
+            <li><a href="https://drafts.csswg.org/" rel="noopener">CSS specifications</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>csslib</h2>
+          <ul>
+            <li><a href="/">All projects</a></li>
+            <li><a href="/site/about/">About</a></li>
+            <li><a href="https://github.com/monad-one" rel="noopener me">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/abhishek-sengar" rel="noopener me">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Abhishek Sengar. All csslib projects are released under the <a href="/LICENSE">MIT License</a>.</span>
+        <span>Plain HTML and CSS, with a little JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site/scripts/docs.js" defer></script>
+</body>
+</html>

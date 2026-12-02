@@ -1,114 +1,171 @@
-    <section class="hero is-collection">
-      <div class="wrap collection-hero">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Free &amp; open source · MIT licensed</span>
-        <h1>Modern CSS, <span class="hero-highlight">made visible.</span></h1>
-        <p class="hero-lead">csslib is a growing collection of open-source CSS projects: visual studios for designing with CSS and libraries that do more with less. Everything runs in the browser and hands you plain, framework-free code.</p>
-        <div class="button-row">
-          <a class="button" href="#projects">Explore projects <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="button is-light" href="/site/about/">About csslib</a>
+    <section class="hero is-home" id="projects" aria-labelledby="home-title">
+      <div class="wrap home-hero">
+        <div class="home-hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Free &amp; open source · MIT licensed</span>
+          <h1 id="home-title">Modern CSS, <span class="hero-highlight">made visible.</span></h1>
+          <p class="hero-lead">csslib is a growing collection of open-source CSS projects: visual studios for designing with CSS, a charting library in pure CSS, and illustrated docs that explain how it all works. Everything runs in the browser and hands you plain, framework-free code.</p>
+          <div class="button-row">
+            <a class="button" href="#start">Find the right tool <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a class="button is-light" href="/site/docs/">Read the docs</a>
+          </div>
+          <ul class="hero-points">
+            <li>No sign-up</li>
+            <li>No build step</li>
+            <li>MIT licensed</li>
+          </ul>
+          <dl class="home-stats">
+            <div><dt>Visual studios</dt><dd>4</dd></div>
+            <div><dt>Chart types in pure CSS</dt><dd>7</dd></div>
+            <div><dt>Illustrated guides</dt><dd>7</dd></div>
+            <div><dt>New features tracked</dt><dd>31</dd></div>
+          </dl>
         </div>
-        <ul class="hero-points">
-          <li>No sign-up</li>
-          <li>No build step</li>
-          <li>MIT licensed</li>
+
+        <article class="home-tile is-studio-tile" aria-labelledby="tile-studio-title">
+          <div class="home-tile-head">
+            <span class="project-label"><span class="brand-tile is-small"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="rgb(var(--keyframe-500-rgb))"/><path d="M22.4 3.6c3.3-.2 6 2 6.1 5 .1 3.6-2.6 6.9-6.3 7.1-3.1.2-6-2-6.1-5-.1-3.4 3-6.9 6.3-7.1Z" fill="rgb(var(--oklch-gradient-500-rgb))"/><rect x="4" y="18" width="12" height="11" fill="rgb(var(--property-playground-500-rgb))"/><path d="M22.5 17.5 29 29H16Z" fill="rgb(var(--flexgrid-500-rgb))"/></svg></span>Visual CSS studios</span>
+            <h2 id="tile-studio-title"><a href="/site/studio/">CSS Studio</a></h2>
+            <p>Four studios for the most visual parts of CSS. Design by hand and eye, then copy clean code.</p>
+          </div>
+          <ul class="home-studio-grid">
+              <li><a class="is-keyframe" href="/site/studio/css-keyframes/"><img src="/site/studio/css-keyframes/feature.jpg" alt="Keyframe Studio: a node graph routing a page-load trigger into width-range branches, beside a live preview and a timeline" width="1600" height="1000" decoding="async" fetchpriority="high" /><span class="home-studio-caption"><span class="shape-tile" aria-hidden="true"></span><span><strong>Keyframe Studio</strong><small>Choreograph animations on a node graph</small></span></span></a></li>
+              <li><a class="is-oklch-gradient" href="/site/studio/oklch-gradient-generator/"><img src="/site/studio/oklch-gradient-generator/feature.jpg" alt="OKLCH Gradient Lab: colour emitters placed on a gradient canvas, with presets and a falloff track" width="1600" height="1000" decoding="async" loading="lazy" /><span class="home-studio-caption"><span class="shape-tile" aria-hidden="true"></span><span><strong>OKLCH Gradient Lab</strong><small>Paint mesh-like OKLCH gradients</small></span></span></a></li>
+              <li><a class="is-property-playground" href="/site/studio/css-property-playground/"><img src="/site/studio/css-property-playground/feature.jpg" alt="CSS Property Playground: a draggable clip-path polygon with presets and vertex controls" width="1600" height="1000" decoding="async" loading="lazy" /><span class="home-studio-caption"><span class="shape-tile" aria-hidden="true"></span><span><strong>Property Playground</strong><small>Shape clip-paths, shadows and filters</small></span></span></a></li>
+              <li><a class="is-flexgrid" href="/site/studio/css-layout-builder/"><img src="/site/studio/css-layout-builder/feature.jpg" alt="FlexGrid Builder: a sidebar and card layout preview with responsive behaviour controls" width="1600" height="1000" decoding="async" loading="lazy" /><span class="home-studio-caption"><span class="shape-tile" aria-hidden="true"></span><span><strong>FlexGrid Builder</strong><small>Build Grid and Flexbox layouts</small></span></span></a></li>
+          </ul>
+        </article>
+
+        <article class="home-tile is-charts-tile" aria-labelledby="tile-charts-title">
+          <div class="home-tile-head">
+            <span class="project-label"><span class="brand-tile is-small is-pure-charts-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span>CSS charting library</span>
+            <h2 id="tile-charts-title"><a href="/site/pure-charts/">PureCharts.css</a></h2>
+            <p>Charts from plain HTML lists. One stylesheet, zero JavaScript.</p>
+          </div>
+          <div class="home-tile-chart pch-scope" data-theme="light">
+            <ul class="pch-chart pch-bar pch-grid-y" aria-label="Example bar chart of weekly values">
+              <li style="--val: 42; --c: var(--pch-c-1);" data-label="M" data-value="42"></li>
+              <li style="--val: 64; --c: var(--pch-c-2);" data-label="T" data-value="64"></li>
+              <li style="--val: 55; --c: var(--pch-c-1);" data-label="W" data-value="55"></li>
+              <li style="--val: 88; --c: var(--pch-c-3);" data-label="T" data-value="88"></li>
+              <li style="--val: 71; --c: var(--pch-c-2);" data-label="F" data-value="71"></li>
+            </ul>
+          </div>
+          <code class="home-tile-install">&lt;link rel="stylesheet" href="…/pure-charts-1.0.0.css"&gt;</code>
+          <p class="home-tile-links"><a href="/site/pure-charts/#gallery">Chart gallery</a><a href="/pure-charts-1.0.0.css" download>Download v1.0.0</a></p>
+        </article>
+
+        <article class="home-tile is-docs-tile" aria-labelledby="tile-docs-title">
+          <div class="home-tile-head">
+            <span class="project-label"><span class="brand-tile is-small is-docs-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>Illustrated guides</span>
+            <h2 id="tile-docs-title"><a href="/site/docs/">CSS Docs</a></h2>
+            <p>How CSS really works, with diagrams and copy-ready code.</p>
+          </div>
+          <ol class="home-docs-list">
+            <li><a href="/site/docs/cascade/" style="--dot: #6366f1">Cascade &amp; layers</a></li>
+            <li><a href="/site/docs/selectors/" style="--dot: #d97706">Selectors</a></li>
+            <li><a href="/site/docs/layout/" style="--dot: rgb(var(--flexgrid-500-rgb))">Flexbox</a></li>
+            <li><a href="/site/docs/grid/" style="--dot: rgb(var(--property-playground-500-rgb))">Grid &amp; subgrid</a></li>
+            <li><a href="/site/docs/responsive/" style="--dot: #0d9488">Responsive</a></li>
+            <li><a href="/site/docs/color/" style="--dot: rgb(var(--oklch-gradient-500-rgb))">Color</a></li>
+            <li><a href="/site/docs/motion/" style="--dot: rgb(var(--keyframe-500-rgb))">Motion</a></li>
+            <li><a href="/site/docs/#cheat-sheet" style="--dot: var(--ink)">Cheat sheet</a></li>
+          </ol>
+          <p class="home-tile-links"><a href="/site/resources/">Curated CSS resources</a><a href="/site/docs/">All docs</a></p>
+        </article>
+
+        <article class="home-tile is-features-tile" aria-labelledby="tile-features-title">
+          <div class="home-tile-head">
+            <span class="project-label"><span class="brand-tile is-small is-docs-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4Z"/></svg></span>Browser support, checked</span>
+            <h2 id="tile-features-title"><a href="/site/modern-css/">Modern CSS features</a></h2>
+            <p>31 new features with live demos and Baseline status.</p>
+          </div>
+          <div class="home-baseline">
+            <div class="home-baseline-bar" role="img" aria-label="Of 31 features: 7 widely available, 13 newly available, 11 limited availability">
+              <span class="is-widely" style="flex: 7"></span><span class="is-newly" style="flex: 13"></span><span class="is-limited" style="flex: 11"></span>
+            </div>
+            <ul class="home-baseline-legend">
+              <li class="is-widely"><strong>7</strong> widely available</li>
+              <li class="is-newly"><strong>13</strong> newly available</li>
+              <li class="is-limited"><strong>11</strong> limited</li>
+            </ul>
+          </div>
+          <ul class="home-feature-chips">
+            <li><a href="/site/modern-css/#has">:has()</a></li>
+            <li><a href="/site/modern-css/#container-queries">Container queries</a></li>
+            <li><a href="/site/modern-css/#scope">@scope</a></li>
+            <li><a href="/site/modern-css/#view-transitions">View transitions</a></li>
+            <li><a href="/site/modern-css/#anchor-positioning">Anchor positioning</a></li>
+            <li><a href="/site/modern-css/#if">if()</a></li>
+            <li><a href="/site/modern-css/">All 31 features →</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section home-section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">Start here</span>
+          <h2 id="start-title">What are you trying to do?</h2>
+          <p>Pick a goal and go straight to the tool or guide that solves it.</p>
+        </div>
+        <ul class="home-tasks">
+          <li><a class="is-keyframe" href="/site/studio/css-keyframes/"><strong>Animate an element</strong><small>Sequence keyframes on a visual timeline, then export CSS.</small><span>Keyframe Studio →</span></a></li>
+          <li><a class="is-oklch-gradient" href="/site/studio/oklch-gradient-generator/"><strong>Make a mesh gradient</strong><small>Place colour emitters and export smooth OKLCH gradients.</small><span>OKLCH Gradient Lab →</span></a></li>
+          <li><a class="is-property-playground" href="/site/studio/css-property-playground/"><strong>Tune a shadow or clip-path</strong><small>Live controls and guides for any visual property.</small><span>Property Playground →</span></a></li>
+          <li><a class="is-flexgrid" href="/site/studio/css-layout-builder/"><strong>Build a page layout</strong><small>Nest Grid and Flexbox containers and see the code.</small><span>FlexGrid Builder →</span></a></li>
+          <li><a class="is-pure-charts" href="/site/pure-charts/#gallery"><strong>Add a chart without JavaScript</strong><small>Bar, radar, donut, heatmap, gauge, funnel and box plot.</small><span>PureCharts.css →</span></a></li>
+          <li><a class="is-learn" href="/site/docs/cascade/"><strong>Fix a style that won't apply</strong><small>Specificity, cascade layers and the order rules win in.</small><span>Cascade guide →</span></a></li>
+          <li><a class="is-learn" href="/site/docs/responsive/"><strong>Make components responsive</strong><small>Container queries, clamp() and dynamic viewport units.</small><span>Responsive guide →</span></a></li>
+          <li><a class="is-learn" href="/site/resources/"><strong>Find the official source</strong><small>Specs, MDN, Baseline, Can I use and browser release notes.</small><span>CSS resources →</span></a></li>
         </ul>
       </div>
     </section>
 
-    <section class="section is-tight" id="projects" aria-labelledby="projects-title">
+    <section class="section is-tight home-section" id="output" aria-labelledby="output-title">
       <div class="wrap">
         <div class="section-head">
-          <span class="section-kicker">Projects</span>
-          <h2 id="projects-title">Two projects today, more on the way.</h2>
-          <p>Each project stands on its own, with its own look, docs and purpose, and they share the same promise: modern native CSS, free to use.</p>
+          <span class="section-kicker">What you take home</span>
+          <h2 id="output-title">Plain code you can read and own.</h2>
+          <p>Every project ends in ordinary HTML and CSS. No runtime, no framework, nothing to install.</p>
         </div>
+        <div class="home-output">
+          <div class="home-output-code">
+            <figure class="home-output-sample">
+              <figcaption><strong>Animation CSS, Keyframe Studio style</strong><span>A staggered entrance with a reduced-motion fallback.</span></figcaption>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@keyframes rise {
+  from { opacity: 0; translate: 0 24px; }
+}
 
-        <article class="project-feature card is-atelier">
-          <div class="project-feature-copy">
-            <span class="project-label"><span class="brand-tile is-small"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6" fill="rgb(var(--kinetix-500-rgb))"/><path d="M22.4 3.6c3.3-.2 6 2 6.1 5 .1 3.6-2.6 6.9-6.3 7.1-3.1.2-6-2-6.1-5-.1-3.4 3-6.9 6.3-7.1Z" fill="rgb(var(--chromaflow-500-rgb))"/><rect x="4" y="18" width="12" height="11" fill="rgb(var(--specimen-500-rgb))"/><path d="M22.5 17.5 29 29H16Z" fill="rgb(var(--intrinsicflow-500-rgb))"/></svg></span>Visual CSS studios</span>
-            <h3>Atelier</h3>
-            <p>Four hands-on studios for the most visual parts of CSS: choreograph motion in Kinetix, paint gradients in ChromaFlow, explore properties in Specimen Lab and build layouts in IntrinsicFlow.</p>
-            <div class="hero-chips is-start"><a class="hero-chip is-kinetix" href="/site/atelier/studios/css-animation-generator/"><span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/></svg></span><span>Kinetix</span></a><a class="hero-chip is-chroma" href="/site/atelier/studios/css-gradient-generator/"><span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.6 3.2c3.9-.3 7.9 2.3 8.2 6.3.4 4.6-3.1 9.9-8.3 10.9-4.5.8-9-2-9.3-6.4-.3-4.1 2.9-5.4 4.2-7.6 1.2-2 2.3-3 5.2-3.2Z"/></svg></span><span>ChromaFlow</span></a><a class="hero-chip is-specimen" href="/site/atelier/studios/css-property-playground/"><span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16"/></svg></span><span>Specimen</span></a><a class="hero-chip is-intrinsic" href="/site/atelier/studios/css-layout-builder/"><span class="shape-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 21 19.5H3Z"/></svg></span><span>IntrinsicFlow</span></a></div>
-            <div class="button-row">
-              <a class="button" href="/site/atelier/">Explore Atelier <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-              <a class="button is-light" href="/site/atelier/#studios">See the studios</a>
-            </div>
-          </div>
-          <a class="project-feature-visual hero-visual" href="/site/atelier/" aria-label="Explore Atelier"><div class="hero-stack"><img class="hero-shot hero-shot-1" src="/site/atelier/studios/css-animation-generator/preview.jpg" alt="Kinetix Studio — CSS animation generator" width="1440" height="900" fetchpriority="high" /><img class="hero-shot hero-shot-2" src="/site/atelier/studios/css-gradient-generator/preview.jpg" alt="ChromaFlow — CSS gradient generator" width="1440" height="900" loading="lazy" /><img class="hero-shot hero-shot-3" src="/site/atelier/studios/css-property-playground/preview.jpg" alt="Specimen Lab — CSS property playground" width="1440" height="900" loading="lazy" /><img class="hero-shot hero-shot-4" src="/site/atelier/studios/css-layout-builder/preview.jpg" alt="IntrinsicFlow — CSS Grid &amp; Flexbox layout builder" width="1440" height="900" loading="lazy" /></div></a>
-        </article>
+.card {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(sibling-index() * 80ms);
+}
 
-        <article class="project-feature card is-vektor-project">
-          <div class="project-feature-copy">
-            <span class="project-label"><span class="brand-tile is-small is-vektor-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span>CSS charting library</span>
-            <h3>Vektor.css</h3>
-            <p>Bar, radar, heatmap, donut, gauge, funnel and box-plot charts written as plain HTML lists and tables. One stylesheet, zero JavaScript, accessible by default.</p>
-            <div class="install-line"><code>&lt;link rel="stylesheet" href="https://csslib.github.io/vektor-1.0.0.css"&gt;</code></div>
-            <div class="button-row">
-              <a class="button is-vektor-button" href="/site/vektor/">Read the docs <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-              <a class="button is-light" href="/vektor-1.0.0.css" download>Download v1.0.0</a>
-            </div>
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+}</code></pre></div>
+            </figure>
+            <figure class="home-output-sample">
+              <figcaption><strong>A PureCharts.css bar chart</strong><span>A list with two custom properties per bar.</span></figcaption>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>HTML</small></div><pre><code>&lt;ul class="pch-chart pch-bar"&gt;
+  &lt;li style="--val: 42" data-label="Mon"&gt;&lt;/li&gt;
+  &lt;li style="--val: 88" data-label="Tue"&gt;&lt;/li&gt;
+  &lt;li style="--val: 71" data-label="Wed"&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+            </figure>
           </div>
-          <div class="project-feature-visual vektor-preview vk-scope" data-theme="dark">
-            <ul class="vk-chart vk-bar vk-grid-y" style="--target: 72;" data-target-label="Goal 72%">
-              <li style="--val: 48; --c: var(--vk-c-1);" data-label="Mon" data-value="48%"></li>
-              <li style="--val: 66; --c: var(--vk-c-2);" data-label="Tue" data-value="66%"></li>
-              <li style="--val: 58; --c: var(--vk-c-1);" data-label="Wed" data-value="58%"></li>
-              <li style="--val: 84; --c: var(--vk-c-3);" data-label="Thu" data-value="84%"></li>
-              <li style="--val: 73; --c: var(--vk-c-2);" data-label="Fri" data-value="73%"></li>
-              <li style="--val: 92; --c: var(--vk-c-5);" data-label="Sat" data-value="92%"></li>
-            </ul>
-          </div>
-        </article>
-
-        <div class="project-upcoming card">
-          <span class="project-upcoming-icon" aria-hidden="true">+</span>
-          <div>
-            <h3>More projects are on the way</h3>
-            <p>New studios, libraries and experiments built on modern CSS will join csslib over time.</p>
-          </div>
-          <a class="text-link" href="https://github.com/monad-one" rel="noopener">Follow on GitHub <span aria-hidden="true">→</span></a>
+          <ul class="home-principles">
+            <li><span class="principle-mark">01</span><h3>Native CSS first</h3><p>Built on custom properties, container queries, color-mix(), trigonometry and cascade layers.</p></li>
+            <li><span class="principle-mark">02</span><h3>No build, no lock-in</h3><p>No frameworks, bundlers or accounts. Open a page or link a stylesheet.</p></li>
+            <li><span class="principle-mark">03</span><h3>Readable output</h3><p>Short, well-named code you can edit by hand.</p></li>
+            <li><span class="principle-mark">04</span><h3>Open source</h3><p>MIT licensed. Use it in personal and commercial work.</p></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section" id="learn" aria-labelledby="learn-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-kicker">Learn</span>
-          <h2 id="learn-title">Keep up with modern CSS.</h2>
-          <p>Plain-language guides to the newest CSS features, and a curated list of the official specs, docs, support tables and tools.</p>
-        </div>
-        <div class="learn-cards">
-          <a class="learn-card card is-learn" href="/site/modern-css/">
-            <span class="shape-tile is-large"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4Z"/></svg></span>
-            <span><strong>Modern CSS</strong><small>More than 30 new features, from container queries and :has() to view transitions and anchor positioning, with live demos, code and browser support.</small></span>
-            <span class="learn-card-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="learn-card card is-learn" href="/site/resources/">
-            <span class="shape-tile is-large"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3.5h10.5L19 7v13.5H5Z"/></svg></span>
-            <span><strong>CSS resources</strong><small>W3C and CSS Working Group specs, MDN, Baseline and Can I use, browser release notes, validators and DevTools.</small></span>
-            <span class="learn-card-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="principles-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-kicker">Principles</span>
-          <h2 id="principles-title">What every csslib project shares.</h2>
-        </div>
-        <div class="principles">
-          <article class="card principle"><span class="principle-mark">01</span><h3>Native CSS first</h3><p>Built on what browsers already do well: custom properties, container queries, color-mix(), trigonometry and cascade layers.</p></article>
-          <article class="card principle"><span class="principle-mark">02</span><h3>No build, no lock-in</h3><p>No frameworks, bundlers or accounts. Open a page or link a stylesheet and you are done.</p></article>
-          <article class="card principle"><span class="principle-mark">03</span><h3>Plain, readable output</h3><p>Everything you take away is ordinary HTML and CSS you can read, edit and own.</p></article>
-          <article class="card principle"><span class="principle-mark">04</span><h3>Open source</h3><p>MIT licensed from top to bottom. Use it in personal and commercial work.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section is-tight" aria-labelledby="faq-title">
+    <section class="section is-tight home-section" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head">
           <span class="section-kicker">FAQ</span>
@@ -117,7 +174,7 @@
         <div class="faq">
           <details class="card">
             <summary>What is csslib?</summary>
-            <p>csslib is a home for free, open-source CSS projects. Each project is independent: use the visual studios in Atelier, drop Vektor.css into a page, or take just the parts you need.</p>
+            <p>A home for free, open-source CSS projects. Each one is independent: use the visual tools in CSS Studio, drop PureCharts.css into a page, read the docs, or take just the parts you need.</p>
           </details>
           <details class="card">
             <summary>Is everything free?</summary>
@@ -128,8 +185,16 @@
             <p>No. The studios run in your browser and export plain CSS, and the libraries are single stylesheets you link from any page.</p>
           </details>
           <details class="card">
+            <summary>Which browsers are supported?</summary>
+            <p>The current versions of Chrome, Edge, Firefox and Safari. Features that are not yet in every browser are marked as limited availability in the docs and degrade gracefully.</p>
+          </details>
+          <details class="card">
+            <summary>Is my work uploaded anywhere?</summary>
+            <p>No. The studios run entirely in your browser; nothing you design leaves your device.</p>
+          </details>
+          <details class="card">
             <summary>What is coming next?</summary>
-            <p>More studios, libraries and experiments built on modern native CSS. Follow along on GitHub.</p>
+            <p>More studios, libraries and experiments built on modern native CSS, and more guides in the docs. Follow along on GitHub.</p>
           </details>
         </div>
       </div>
@@ -138,11 +203,11 @@
     <section class="section is-tight">
       <div class="wrap">
         <div class="cta-band">
-          <h2>Find the right project and start building.</h2>
-          <p>Design visually in Atelier or ship charts with Vektor.css. No account, no install.</p>
+          <h2>Catch the next studio first. Follow along.</h2>
+          <p>New studios, libraries and guides land on GitHub first. Star the repository, report an issue or suggest the next project.</p>
           <div class="button-row">
-            <a class="button is-light" href="/site/atelier/">Open Atelier <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-            <a class="button is-ghost-dark" href="/site/vektor/">Explore Vektor.css</a>
+            <a class="button is-light" href="https://github.com/monad-one" rel="noopener">csslib on GitHub <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a class="button is-ghost-dark" href="/site/about/">About csslib</a>
           </div>
         </div>
       </div>

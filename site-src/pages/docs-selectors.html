@@ -1,0 +1,571 @@
+    <div class="docs-shell">
+{{> docs-sidebar}}
+      <nav class="docs-toc" aria-labelledby="toc-title">
+        <div class="docs-toc-inner">
+          <p class="docs-nav-title" id="toc-title">On this page</p>
+          <ol class="docs-toc-list">
+            <li><a href="#combinators">Combinators</a></li>
+            <li><a href="#has">:has(), the relational selector</a></li>
+            <li><a href="#is-where">:is() and :where()</a></li>
+            <li><a href="#nesting">Native nesting</a></li>
+            <li><a href="#not-nth">:not() and :nth-child(of S)</a></li>
+            <li><a href="#interaction">Focus and form states</a></li>
+            <li><a href="#attributes">Attribute and structural selectors</a></li>
+            <li><a href="#pseudo-elements">Pseudo-elements</a></li>
+            <li><a href="#component-states">Popover, details and custom states</a></li>
+            <li><a href="#reference">Reference and performance</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="docs-article">
+        <header class="doc-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">csslib</a><span aria-hidden="true">/</span><a href="/site/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Modern selectors</span>
+          </nav>
+          <h1>Modern CSS selectors</h1>
+          <p class="doc-lead">Selectors used to only look down and forward through the document. With <code>:has()</code>, <code>:is()</code>, <code>:where()</code>, native nesting and <code>:nth-child(of S)</code>, CSS can now style a parent by its children, an element by what comes after it, and a list by how many items it has. This guide covers each one, with diagrams, specificity notes and patterns you can copy.</p>
+          <ul class="doc-meta">
+            <li>14 min read</li>
+            <li>Beginner to advanced</li>
+            <li>Updated December 2026</li>
+          </ul>
+          <dl class="doc-summary">
+            <div><dt>You will learn</dt><dd>How to select by relationship, state and content, without extra classes or JavaScript.</dd></div>
+            <div><dt>Key tools</dt><dd><code>:has()</code>, <code>:is()</code>, <code>:where()</code>, <code>&amp;</code>, <code>:user-invalid</code>, <code>:state()</code></dd></div>
+            <div><dt>Browser support</dt><dd><code>:has()</code>, nesting, <code>:is()</code> and <code>:where()</code> are Baseline widely available. <code>:open</code> and <code>:state()</code> are newer.</dd></div>
+          </dl>
+        </header>
+
+        <section class="doc-section" id="combinators" aria-labelledby="combinators-title">
+          <h2 id="combinators-title"><span class="doc-section-number">01</span>Combinators</h2>
+          <p class="doc-intro">A combinator describes how two compound selectors relate in the document tree. There are four, and every one of them only looks <em>down</em> (to descendants) or <em>forward</em> (to later siblings). Read a selector from right to left: the rightmost part is the element being styled, called the subject.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-table-scroll">
+              <table class="doc-table" style="min-width: 0">
+                <thead><tr><th scope="col">Syntax</th><th scope="col">Matches</th></tr></thead>
+                <tbody>
+                  <tr><td><code>A B</code></td><td>B anywhere inside A</td></tr>
+                  <tr><td><code>A &gt; B</code></td><td>B that is a direct child of A</td></tr>
+                  <tr><td><code>A + B</code></td><td>B immediately after A, same parent</td></tr>
+                  <tr><td><code>A ~ B</code></td><td>Any B after A, same parent</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 260" role="img" aria-labelledby="combinators-svg-title">
+                <title id="combinators-svg-title">A DOM tree with a section containing an h2, a p, a ul and another p, showing which elements each combinator reaches from the h2 and the section.</title>
+                <rect class="dg-indigo" x="180" y="10" width="100" height="36" rx="10"/>
+                <text x="230" y="33" text-anchor="middle" class="dg-code">section</text>
+                <path class="dg-line" d="M230 46V66M55 66H405M55 66V86M170 66V86M290 66V86M405 66V86"/>
+                <rect class="dg-amber" x="15" y="86" width="80" height="36" rx="10"/>
+                <text x="55" y="109" text-anchor="middle" class="dg-code">h2</text>
+                <rect class="dg-teal" x="130" y="86" width="80" height="36" rx="10"/>
+                <text x="170" y="109" text-anchor="middle" class="dg-code">p</text>
+                <rect class="dg-blue" x="250" y="86" width="80" height="36" rx="10"/>
+                <text x="290" y="109" text-anchor="middle" class="dg-code">ul</text>
+                <rect class="dg-blue" x="365" y="86" width="80" height="36" rx="10"/>
+                <text x="405" y="109" text-anchor="middle" class="dg-code">p</text>
+                <path class="dg-line" d="M290 122V140"/>
+                <rect class="dg-pink" x="250" y="140" width="80" height="34" rx="10"/>
+                <text x="290" y="162" text-anchor="middle" class="dg-code">li &gt; p</text>
+                <text x="170" y="140" text-anchor="middle" class="dg-label dg-text-teal">h2 + p</text>
+                <text x="347" y="140" text-anchor="middle" class="dg-label dg-text-blue">h2 ~ *</text>
+                <text x="290" y="192" text-anchor="middle" class="dg-label dg-text-pink">section p ✓</text>
+                <text x="290" y="207" text-anchor="middle" class="dg-label dg-text-pink">section &gt; p ✗</text>
+                <rect class="dg-sunken" x="15" y="224" width="430" height="28" rx="8"/>
+                <text x="230" y="243" text-anchor="middle" class="dg-label">Classic combinators never reach up (to section) or back (from p to h2).</text>
+              </svg>
+              <figcaption><strong>What each combinator reaches.</strong> From the <code>h2</code>, <code>+</code> reaches only the next sibling and <code>~</code> reaches every later sibling. The nested <code>p</code> inside the list matches <code>section p</code> but not <code>section &gt; p</code>.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="doc-section" id="has" aria-labelledby="has-title">
+          <h2 id="has-title"><span class="doc-section-number">02</span>:has(), the relational selector</h2>
+          <p class="doc-intro"><code>:has()</code> matches an element if the relative selector inside it matches something, measured from that element. It is the long-awaited parent selector, but it is more than that: because the argument can start with <code>+</code> or <code>~</code>, it can also select an element by what comes <em>after</em> it.</p>
+          <div class="doc-split">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 420 250" role="img" aria-labelledby="has-svg-title">
+                <title id="has-svg-title">Two uses of :has(). On the left, a figure is selected because it contains a figcaption. On the right, an h2 is selected because the next sibling is a p.</title>
+                <text x="105" y="22" text-anchor="middle" class="dg-title">figure:has(figcaption)</text>
+                <rect class="dg-teal" x="25" y="36" width="160" height="150" rx="14" style="stroke-width: 3"/>
+                <text x="40" y="60" class="dg-code dg-text-teal">figure ← styled</text>
+                <rect class="dg-box" x="45" y="74" width="120" height="44" rx="8"/>
+                <text x="105" y="101" text-anchor="middle" class="dg-code">img</text>
+                <rect class="dg-amber" x="45" y="128" width="120" height="40" rx="8"/>
+                <text x="105" y="153" text-anchor="middle" class="dg-code">figcaption</text>
+                <path class="dg-arrow" d="M170 148 C 200 148 200 60 180 52"/>
+                <text x="315" y="22" text-anchor="middle" class="dg-title">h2:has(+ p)</text>
+                <rect class="dg-teal" x="245" y="48" width="140" height="40" rx="10" style="stroke-width: 3"/>
+                <text x="315" y="73" text-anchor="middle" class="dg-code dg-text-teal">h2 ← styled</text>
+                <rect class="dg-amber" x="245" y="104" width="140" height="40" rx="10"/>
+                <text x="315" y="129" text-anchor="middle" class="dg-code">p</text>
+                <rect class="dg-box" x="245" y="160" width="140" height="40" rx="10"/>
+                <text x="315" y="185" text-anchor="middle" class="dg-code">h2 (no p after)</text>
+                <path class="dg-arrow" d="M392 124 C 412 116 412 76 392 68"/>
+                <text x="210" y="234" text-anchor="middle" class="dg-label">The condition (amber) is found; the subject (teal) gets the style.</text>
+              </svg>
+              <figcaption><strong>Looking up and back.</strong> The argument is evaluated relative to the subject, so <code>:has(&gt; img)</code> checks children and <code>:has(+ p)</code> checks the next sibling.</figcaption>
+            </figure>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.card:has(img) {
+  grid-template-rows: 180px auto;
+}
+
+.field:has(input:user-invalid) {
+  --border: crimson;
+}
+
+h2:has(+ .subtitle) {
+  margin-block-end: 4px;
+}
+
+li:has(+ li:hover) {
+  scale: 1.05;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.grid:has(&gt; :nth-child(5)) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+form:not(:has(:user-invalid)) .submit {
+  opacity: 1;
+}</code></pre></div>
+          </div>
+          <ul class="doc-cards">
+            <li><h3>Parent by content</h3><p>Change a card's layout when it holds an image, a video or a badge. No modifier class needed.</p><pre><code>.card:has(&gt; video) { }</code></pre></li>
+            <li><h3>Previous sibling</h3><p>Style the item before the hovered one, for a dock-style magnify effect.</p><pre><code>li:has(+ li:hover) { }</code></pre></li>
+            <li><h3>Quantity queries</h3><p>A list with at least five children has a fifth child, so switch its layout.</p><pre><code>ul:has(&gt; :nth-child(5)) { }</code></pre></li>
+            <li><h3>Page-level state</h3><p>Lock scroll while a dialog is open, or switch the theme from a checkbox anywhere on the page.</p><pre><code>:root:has(#dark:checked) {
+  color-scheme: dark;
+}</code></pre></li>
+          </ul>
+          <div class="callout is-warning"><strong>Rules for the argument</strong><p><code>:has()</code> cannot be nested inside another <code>:has()</code>, and pseudo-elements such as <code>::before</code> are not allowed in its argument. Its specificity is that of the most specific selector in the list.</p></div>
+        </section>
+
+        <section class="doc-section" id="is-where" aria-labelledby="is-where-title">
+          <h2 id="is-where-title"><span class="doc-section-number">03</span>:is() and :where()</h2>
+          <div class="doc-split is-wide-start">
+            <div class="doc-prose">
+              <p>Both take a selector list and match any element that matches one of its entries. They shorten repetitive selectors: <code>:is(h1, h2, h3) a</code> replaces three comma-separated rules.</p>
+              <p>They differ only in specificity. <code>:is()</code> takes the weight of its most specific argument. <code>:where()</code> always weighs zero, which makes it the tool for defaults that should be easy to override.</p>
+              <p>Both are <strong>forgiving</strong>: an invalid or unsupported selector in the list is dropped instead of breaking the whole rule. A plain comma list is not forgiving; one unknown pseudo-class throws the entire rule away.</p>
+            </div>
+            <div class="doc-stack">
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>:is(article, aside) :is(h2, h3) {
+  text-wrap: balance;
+}
+
+:where(.prose) :where(ul, ol) {
+  padding-inline-start: 1.25em;
+}
+
+:is(:popover-open, .js-open) {
+  display: block;
+}</code></pre></div>
+              <p>In the last rule, a browser that did not know <code>:popover-open</code> would still apply the rule to <code>.js-open</code>.</p>
+            </div>
+          </div>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Pseudo-class</th><th scope="col">Specificity</th><th scope="col">Forgiving</th><th scope="col">Best for</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>:is()</code></th><td>Most specific argument</td><td>Yes</td><td>Grouping selectors in normal component rules</td></tr>
+                <tr><th scope="row"><code>:where()</code></th><td>Always 0, 0, 0</td><td>Yes</td><td>Resets, library defaults, theme base styles</td></tr>
+                <tr><th scope="row"><code>:not()</code></th><td>Most specific argument</td><td>No</td><td>Excluding a state or a class</td></tr>
+                <tr><th scope="row"><code>:has()</code></th><td>Most specific argument</td><td>No</td><td>Selecting by descendants or following siblings</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-section" id="nesting" aria-labelledby="nesting-title">
+          <h2 id="nesting-title"><span class="doc-section-number">04</span>Native nesting</h2>
+          <p class="doc-intro">CSS nesting puts child rules inside their parent rule. The nesting selector <code>&amp;</code> stands for the parent's selector; when you leave it out, the browser adds <code>&amp;</code> followed by a space for you. Since late 2023, nested selectors may start with a letter, so <code>p { }</code> works inside a rule without a leading <code>&amp;</code>.</p>
+          <div class="doc-split">
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.card {
+  padding: 16px;
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  &amp;:hover {
+    border-color: teal;
+  }
+
+  &amp;.is-active {
+    outline: 2px solid teal;
+  }
+
+  .theme-dark &amp; {
+    background: #12141f;
+  }
+
+  @media (width &gt;= 700px) {
+    padding: 24px;
+  }
+
+  @container (inline-size &gt; 400px) {
+    display: grid;
+  }
+}</code></pre></div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 420 270" role="img" aria-labelledby="nesting-svg-title">
+                <title id="nesting-svg-title">How nested rules expand: h2 becomes .card h2, ampersand hover becomes .card:hover, .theme-dark ampersand becomes .theme-dark .card, and a nested media query wraps .card.</title>
+                <text x="100" y="22" text-anchor="middle" class="dg-label">YOU WRITE (inside .card)</text>
+                <text x="320" y="22" text-anchor="middle" class="dg-label">BROWSER READS</text>
+                <rect class="dg-sunken" x="10" y="36" width="180" height="40" rx="8"/>
+                <text x="24" y="61" class="dg-code">h2</text>
+                <rect class="dg-teal" x="230" y="36" width="180" height="40" rx="8"/>
+                <text x="244" y="61" class="dg-code">.card h2</text>
+                <path class="dg-arrow" d="M194 56H226"/>
+                <rect class="dg-sunken" x="10" y="90" width="180" height="40" rx="8"/>
+                <text x="24" y="115" class="dg-code">&amp;:hover</text>
+                <rect class="dg-teal" x="230" y="90" width="180" height="40" rx="8"/>
+                <text x="244" y="115" class="dg-code">.card:hover</text>
+                <path class="dg-arrow" d="M194 110H226"/>
+                <rect class="dg-sunken" x="10" y="144" width="180" height="40" rx="8"/>
+                <text x="24" y="169" class="dg-code">.theme-dark &amp;</text>
+                <rect class="dg-teal" x="230" y="144" width="180" height="40" rx="8"/>
+                <text x="244" y="169" class="dg-code">.theme-dark .card</text>
+                <path class="dg-arrow" d="M194 164H226"/>
+                <rect class="dg-sunken" x="10" y="198" width="180" height="56" rx="8"/>
+                <text x="24" y="222" class="dg-code">@media (…) {</text>
+                <text x="24" y="242" class="dg-code">  padding: 24px }</text>
+                <rect class="dg-indigo" x="230" y="198" width="180" height="56" rx="8"/>
+                <text x="244" y="222" class="dg-code">@media (…) {</text>
+                <text x="244" y="242" class="dg-code">  .card { … } }</text>
+                <path class="dg-arrow" d="M194 226H226"/>
+              </svg>
+              <figcaption><strong>Desugaring.</strong> The parent selector is substituted wherever <code>&amp;</code> appears. Nested at-rules wrap a copy of the parent rule. Under the hood, <code>&amp;</code> behaves like <code>:is(parent)</code>.</figcaption>
+            </figure>
+          </div>
+          <ul class="doc-columns">
+            <li><strong>No string concatenation</strong>Unlike Sass, <code>&amp;__title</code> does not build <code>.card__title</code>. It means <code>__title.card</code>, which matches nothing useful. BEM suffixes still need full class names.</li>
+            <li><strong>Specificity follows :is()</strong>Nesting under <code>#app, .page</code> gives every child rule ID weight, because <code>&amp;</code> becomes <code>:is(#app, .page)</code>.</li>
+            <li><strong>Declarations after rules</strong>Declarations that follow a nested rule are applied as if they were written before it, inside a nested declarations block. Keep properties first for readability.</li>
+            <li><strong>Pseudo-elements</strong><code>&amp;::before</code> works, but <code>&amp;</code> cannot represent a pseudo-element, so you cannot nest inside <code>::before</code> to target its children.</li>
+            <li><strong>Depth</strong>Two or three levels is plenty. Deep nesting produces long, heavy selectors you never meant to write.</li>
+            <li><strong>Support</strong>Baseline widely available. Relaxed nesting without a leading <code>&amp;</code> works in Chrome 120, Firefox 117 and Safari 17.2 and later.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="not-nth" aria-labelledby="not-nth-title">
+          <h2 id="not-nth-title"><span class="doc-section-number">05</span>:not() and :nth-child(of S)</h2>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <p><code>:not()</code> accepts a full selector list, and complex selectors too. <code>a:not(.button, [aria-current])</code> matches links that are neither buttons nor the current page.</p>
+              <p><code>:nth-child(An+B of S)</code> first filters the siblings to those matching <code>S</code>, then counts among them. That is how you stripe only the visible rows of a filtered table: hidden rows no longer shift the pattern.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>a:not(.button, [aria-current="page"]) {
+  text-decoration: underline;
+}
+
+tr:nth-child(even of :not([hidden])) {
+  background: #f5f6fa;
+}
+
+li:nth-child(-n + 3) {
+  font-weight: 700;
+}
+
+li:nth-last-child(1 of .is-done) {
+  border-block-end: 2px solid teal;
+}</code></pre></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 250" role="img" aria-labelledby="nth-svg-title">
+                <title id="nth-svg-title">Comparison of tr:nth-child(even) and tr:nth-child(even of :not([hidden])) on six rows where row 3 is hidden.</title>
+                <text x="105" y="22" text-anchor="middle" class="dg-code">:nth-child(even)</text>
+                <text x="335" y="22" text-anchor="middle" class="dg-code">:nth-child(even of :not([hidden]))</text>
+                <rect class="dg-box" x="20" y="36" width="170" height="30" rx="6"/><text x="34" y="56" class="dg-code">row 1</text>
+                <rect class="dg-amber" x="20" y="72" width="170" height="30" rx="6"/><text x="34" y="92" class="dg-code">row 2</text>
+                <rect class="dg-dashed" x="20" y="108" width="170" height="30" rx="6"/><text x="34" y="128" class="dg-label">row 3 · hidden</text>
+                <rect class="dg-amber" x="20" y="144" width="170" height="30" rx="6"/><text x="34" y="164" class="dg-code">row 4</text>
+                <rect class="dg-box" x="20" y="180" width="170" height="30" rx="6"/><text x="34" y="200" class="dg-code">row 5</text>
+                <rect class="dg-amber" x="20" y="216" width="170" height="30" rx="6"/><text x="34" y="236" class="dg-code">row 6</text>
+                <rect class="dg-box" x="250" y="36" width="170" height="30" rx="6"/><text x="264" y="56" class="dg-code">row 1</text>
+                <rect class="dg-teal" x="250" y="72" width="170" height="30" rx="6"/><text x="264" y="92" class="dg-code">row 2</text>
+                <rect class="dg-dashed" x="250" y="108" width="170" height="30" rx="6"/><text x="264" y="128" class="dg-label">row 3 · skipped</text>
+                <rect class="dg-box" x="250" y="144" width="170" height="30" rx="6"/><text x="264" y="164" class="dg-code">row 4</text>
+                <rect class="dg-teal" x="250" y="180" width="170" height="30" rx="6"/><text x="264" y="200" class="dg-code">row 5</text>
+                <rect class="dg-box" x="250" y="216" width="170" height="30" rx="6"/><text x="264" y="236" class="dg-code">row 6</text>
+                <text x="180" y="92" text-anchor="end" class="dg-label">2</text>
+                <text x="180" y="164" text-anchor="end" class="dg-label">4</text>
+                <text x="180" y="236" text-anchor="end" class="dg-label">6</text>
+                <text x="410" y="92" text-anchor="end" class="dg-label">2nd</text>
+                <text x="410" y="200" text-anchor="end" class="dg-label">4th</text>
+              </svg>
+              <figcaption><strong>Counting with a filter.</strong> Plain <code>even</code> still counts hidden row 3, so on screen rows 2 and 4 sit next to each other and both get a stripe. The <code>of</code> form counts visible rows only, so stripes keep alternating.</figcaption>
+            </figure>
+          </div>
+          <ul class="doc-cards">
+            <li><h3>An+B cheats</h3><p><code>odd</code>, <code>even</code>, <code>3n</code> (every third), <code>n + 4</code> (from the fourth on), <code>-n + 3</code> (first three).</p></li>
+            <li><h3>Type-aware variants</h3><p><code>:nth-of-type()</code> counts siblings with the same tag name. It cannot filter by class; use <code>of S</code> for that.</p></li>
+            <li><h3>Exactly N items</h3><p>A list whose third child is also its last has exactly three items.</p><pre><code>ul:has(&gt; :nth-child(3):last-child)</code></pre></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="interaction" aria-labelledby="interaction-title">
+          <h2 id="interaction-title"><span class="doc-section-number">06</span>Focus and form states</h2>
+          <p class="doc-intro">Modern user-action and form pseudo-classes respond to how someone actually interacts, so you can show focus rings for keyboard users and error styles only after a field has been touched.</p>
+          <div class="doc-split">
+            <div class="doc-table-scroll">
+              <table class="doc-table" style="min-width: 0">
+                <thead><tr><th scope="col">Selector</th><th scope="col">Matches when</th></tr></thead>
+                <tbody>
+                  <tr><td><code>:focus</code></td><td>The element has focus, however it got it</td></tr>
+                  <tr><td><code>:focus-visible</code></td><td>Focus should be shown, as after keyboard navigation</td></tr>
+                  <tr><td><code>:focus-within</code></td><td>The element or any descendant has focus</td></tr>
+                  <tr><td><code>:invalid</code></td><td>The value fails validation, even before any input</td></tr>
+                  <tr><td><code>:user-invalid</code></td><td>Invalid, and the user has changed it or tried to submit</td></tr>
+                  <tr><td><code>:user-valid</code></td><td>Valid, after user interaction</td></tr>
+                  <tr><td><code>:placeholder-shown</code></td><td>The placeholder is visible, so the field is empty</td></tr>
+                  <tr><td><code>:autofill</code></td><td>The browser filled the field automatically</td></tr>
+                  <tr><td><code>:in-range</code> / <code>:out-of-range</code></td><td>A number or date is inside or outside min and max</td></tr>
+                  <tr><td><code>:read-only</code> / <code>:read-write</code></td><td>Whether the user can edit the element</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="doc-stack">
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>:focus-visible {
+  outline: 3px solid teal;
+  outline-offset: 2px;
+}
+
+.search:focus-within {
+  box-shadow: 0 0 0 4px #ccfbf1;
+}
+
+input:user-invalid {
+  border-color: crimson;
+}
+
+.field:has(:user-invalid) .hint {
+  display: block;
+}
+
+input:user-valid {
+  border-color: seagreen;
+}</code></pre></div>
+              <div class="callout"><strong>Prefer :user-invalid</strong><p><code>:invalid</code> paints a required field red before anyone has typed. <code>:user-invalid</code>, Baseline since 2023, waits for interaction.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="attributes" aria-labelledby="attributes-title">
+          <h2 id="attributes-title"><span class="doc-section-number">07</span>Attribute and structural selectors</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>Attribute selectors match on the presence or value of any HTML attribute. They are a natural fit for ARIA and data attributes, because the state your JavaScript already sets becomes the styling hook.</p>
+              <p>Add <code>i</code> before the closing bracket to compare case-insensitively, or <code>s</code> to force case-sensitive matching.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>[aria-expanded="true"] .chevron {
+  rotate: 180deg;
+}
+
+a[href^="http"]:not([href*="csslib.github.io"]) {
+  padding-inline-end: 1em;
+}
+
+a[href$=".pdf" i] {
+  font-weight: 600;
+}
+
+[data-size~="large"] {
+  padding: 16px 28px;
+}
+
+[lang|="en"] q {
+  quotes: "“" "”";
+}</code></pre></div>
+            </div>
+            <div class="doc-table-scroll">
+              <table class="doc-table" style="min-width: 0">
+                <thead><tr><th scope="col">Pattern</th><th scope="col">Value must</th></tr></thead>
+                <tbody>
+                  <tr><td><code>[attr]</code></td><td>Exist, any value</td></tr>
+                  <tr><td><code>[attr="v"]</code></td><td>Equal v exactly</td></tr>
+                  <tr><td><code>[attr~="v"]</code></td><td>Contain the word v in a space-separated list</td></tr>
+                  <tr><td><code>[attr|="v"]</code></td><td>Be v or start with v-</td></tr>
+                  <tr><td><code>[attr^="v"]</code></td><td>Start with v</td></tr>
+                  <tr><td><code>[attr$="v"]</code></td><td>End with v</td></tr>
+                  <tr><td><code>[attr*="v"]</code></td><td>Contain v anywhere</td></tr>
+                  <tr><td><code>[attr="v" i]</code></td><td>Match ignoring case</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <ul class="doc-columns">
+            <li><strong>:empty</strong>No children and no text, not even whitespace. <code>.badge:empty { display: none; }</code> hides an unused counter.</li>
+            <li><strong>:only-child</strong>The sole child of its parent. Useful to center a lone item or drop a separator.</li>
+            <li><strong>:first-child / :last-child</strong>Edges of a list. Pair with <code>:not()</code> for separators: <code>li:not(:last-child)</code>.</li>
+            <li><strong>:only-of-type</strong>The only sibling with its tag name, such as a single image in a figure.</li>
+            <li><strong>:root</strong>The <code>html</code> element, with class-level specificity. The usual home for design tokens.</li>
+            <li><strong>:target</strong>The element whose id matches the URL fragment. Highlight a heading after an in-page jump.</li>
+            <li><strong>:lang()</strong>Matches by language, including inherited <code>lang</code>, and accepts wildcards like <code>:lang("*-CH")</code>.</li>
+            <li><strong>:dir()</strong>Matches text direction, <code>:dir(rtl)</code>, based on the <code>dir</code> attribute or inherited direction.</li>
+            <li><strong>:defined</strong>Built-in elements and registered custom elements. Hide components until their script loads.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="pseudo-elements" aria-labelledby="pseudo-elements-title">
+          <h2 id="pseudo-elements-title"><span class="doc-section-number">08</span>Pseudo-elements</h2>
+          <p class="doc-intro">Pseudo-elements style parts of an element that are not in the DOM: generated boxes, list markers, the top-layer backdrop and pieces of form controls. Write them with two colons, and keep them at the end of the compound selector.</p>
+          <div class="doc-split is-wide-end">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 360 290" role="img" aria-labelledby="pseudo-svg-title">
+                <title id="pseudo-svg-title">An open dialog in the top layer with its backdrop behind it, a list item with its marker, a file input with its button, and a text field with its placeholder.</title>
+                <rect class="dg-sunken" x="10" y="10" width="340" height="270" rx="16"/>
+                <text x="26" y="34" class="dg-label">::backdrop (fills the viewport behind the dialog)</text>
+                <rect class="dg-box" x="40" y="50" width="280" height="210" rx="14" style="stroke-width: 2"/>
+                <text x="58" y="76" class="dg-title">dialog[open]</text>
+                <circle class="dg-solid-teal" cx="66" cy="102" r="5"/>
+                <text x="80" y="107" class="dg-code">li</text>
+                <text x="170" y="107" class="dg-label dg-text-teal">← ::marker</text>
+                <rect class="dg-indigo" x="58" y="126" width="96" height="30" rx="7"/>
+                <text x="106" y="146" text-anchor="middle" class="dg-code">Browse…</text>
+                <text x="164" y="146" class="dg-label dg-text-indigo">::file-selector-button</text>
+                <rect class="dg-box" x="58" y="170" width="244" height="32" rx="7"/>
+                <text x="70" y="191" class="dg-label">Search docs…</text>
+                <text x="172" y="191" class="dg-label dg-text-amber">← ::placeholder</text>
+                <rect class="dg-pink" x="58" y="214" width="110" height="24" rx="4" style="stroke-width: 0"/>
+                <text x="64" y="231" class="dg-code">selected text</text>
+                <text x="176" y="231" class="dg-label dg-text-pink">::selection</text>
+              </svg>
+              <figcaption><strong>Parts you can style.</strong> None of these boxes exist in your HTML; the browser creates them and exposes them through pseudo-elements.</figcaption>
+            </figure>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>li::marker {
+  color: teal;
+  content: "→ ";
+}
+
+::selection {
+  background: #fbcfe8;
+  color: #0d0f1a;
+}
+
+dialog::backdrop {
+  background: rgb(13 15 26 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+input::file-selector-button {
+  border: 0;
+  border-radius: 8px;
+  background: indigo;
+  color: white;
+}
+
+input::placeholder {
+  color: #5b6176;
+}
+
+.quote::before {
+  content: "“";
+  font-size: 3em;
+}</code></pre></div>
+          </div>
+          <ul class="doc-columns is-two">
+            <li><strong>::before and ::after</strong>Need a <code>content</code> value, even an empty string. Not available on replaced elements such as <code>img</code> and <code>input</code>.</li>
+            <li><strong>::marker</strong>Accepts only a short list of properties: <code>color</code>, <code>content</code>, font properties, <code>white-space</code>, animations and a few more.</li>
+            <li><strong>::first-line and ::first-letter</strong>Typographic drop caps and lead-ins. <code>initial-letter</code> is the modern drop-cap property where supported.</li>
+            <li><strong>::backdrop</strong>Applies to <code>dialog</code> opened with <code>showModal()</code>, popovers and fullscreen elements: anything in the top layer.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="component-states" aria-labelledby="component-states-title">
+          <h2 id="component-states-title"><span class="doc-section-number">09</span>Popover, details and custom states</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>Interactive HTML elements expose their state as pseudo-classes, so CSS can follow open and closed states without a mirror class set by JavaScript.</p>
+              <ul>
+                <li><code>:popover-open</code> matches an element with the <code>popover</code> attribute while it is shown. Baseline since 2024.</li>
+                <li><code>:open</code> matches open <code>details</code>, <code>dialog</code>, <code>select</code> and <code>input</code> pickers. It is newer: check support and keep an <code>[open]</code> fallback.</li>
+                <li><code>:modal</code> matches a dialog opened with <code>showModal()</code>.</li>
+                <li><code>:state(name)</code> matches a custom element that has added <code>name</code> to its <code>CustomStateSet</code>. Baseline since 2024.</li>
+              </ul>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS + JS</small></div><pre><code>[popover]:popover-open {
+  opacity: 1;
+}
+
+details[open] summary,
+details:open summary {
+  font-weight: 700;
+}
+
+dialog:modal {
+  max-inline-size: 40rem;
+}
+
+toggle-switch:state(checked) {
+  background: teal;
+}
+
+class ToggleSwitch extends HTMLElement {
+  #internals = this.attachInternals();
+  set checked(on) {
+    if (on) this.#internals.states.add('checked');
+    else this.#internals.states.delete('checked');
+  }
+}</code></pre></div>
+          </div>
+          <div class="callout is-note"><strong>Combine with :has()</strong><p>State pseudo-classes become page-wide hooks inside <code>:has()</code>: <code>body:has([popover]:popover-open)</code> can dim the header while any menu is open.</p></div>
+        </section>
+
+        <section class="doc-section" id="reference" aria-labelledby="reference-title">
+          <h2 id="reference-title"><span class="doc-section-number">10</span>Reference and performance</h2>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <caption>Specificity shown as (IDs, classes, types). Support as of December 2026.</caption>
+              <thead><tr><th scope="col">Selector</th><th scope="col">Category</th><th scope="col">Specificity</th><th scope="col">Baseline</th></tr></thead>
+              <tbody>
+                <tr><td><code>:has()</code></td><td>Relational</td><td>Most specific argument</td><td>Widely available</td></tr>
+                <tr><td><code>:is()</code></td><td>Logical</td><td>Most specific argument</td><td>Widely available</td></tr>
+                <tr><td><code>:where()</code></td><td>Logical</td><td>0, 0, 0</td><td>Widely available</td></tr>
+                <tr><td><code>:not(a, b)</code></td><td>Logical</td><td>Most specific argument</td><td>Widely available</td></tr>
+                <tr><td><code>&amp;</code></td><td>Nesting</td><td>Like <code>:is(parent)</code></td><td>Widely available</td></tr>
+                <tr><td><code>:nth-child(n of S)</code></td><td>Structural</td><td>0, 1, 0 plus S</td><td>Widely available</td></tr>
+                <tr><td><code>:focus-visible</code></td><td>User action</td><td>0, 1, 0</td><td>Widely available</td></tr>
+                <tr><td><code>:user-invalid</code></td><td>Form</td><td>0, 1, 0</td><td>Widely available</td></tr>
+                <tr><td><code>:popover-open</code></td><td>Element state</td><td>0, 1, 0</td><td>Newly available</td></tr>
+                <tr><td><code>:state()</code></td><td>Custom element</td><td>0, 1, 0</td><td>Newly available</td></tr>
+                <tr><td><code>:open</code></td><td>Element state</td><td>0, 1, 0</td><td>Limited, check support</td></tr>
+                <tr><td><code>::backdrop</code></td><td>Pseudo-element</td><td>0, 0, 1</td><td>Widely available</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-do-dont">
+            <div><h4>Fast selectors</h4><ul>
+              <li>Anchor <code>:has()</code> to a specific element: <code>.card:has(img)</code>, not <code>:has(img)</code>.</li>
+              <li>Use the child combinator inside <code>:has()</code> when you can: <code>:has(&gt; img)</code> stops after one level.</li>
+              <li>Keep the rightmost part specific. Browsers match from right to left, so <code>.menu a</code> checks only links.</li>
+              <li>Prefer class and attribute hooks for state that changes often.</li>
+            </ul></div>
+            <div class="is-dont"><h4>Slow or fragile</h4><ul>
+              <li><code>*:has(.x)</code> or <code>:root:has(.x .y)</code> on huge pages, which can recheck large subtrees on every DOM change.</li>
+              <li>Long descendant chains copied from markup, which break when the HTML changes.</li>
+              <li>Deep nesting that compiles to five-part selectors.</li>
+              <li>Using <code>:invalid</code> for error styles before the user has typed.</li>
+            </ul></div>
+          </div>
+          <ul class="doc-links" aria-label="Further reading">
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has" rel="noopener">MDN: :has()</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:is" rel="noopener">MDN: :is()</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where" rel="noopener">MDN: :where()</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Nesting_selector" rel="noopener">MDN: Nesting selector</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid" rel="noopener">MDN: :user-invalid</a></li>
+            <li><a href="https://drafts.csswg.org/selectors-4/" rel="noopener">Spec: Selectors Level 4</a></li>
+            <li><a href="https://drafts.csswg.org/css-nesting-1/" rel="noopener">Spec: CSS Nesting</a></li>
+          </ul>
+        </section>
+
+        <nav class="doc-pager" aria-label="Previous and next guide">
+          <a href="/site/docs/cascade/"><small>← Previous</small><strong>Cascade &amp; layers</strong></a>
+          <a class="is-next" href="/site/docs/layout/"><small>Next →</small><strong>Flexbox &amp; alignment</strong></a>
+        </nav>
+      </article>
+    </div>

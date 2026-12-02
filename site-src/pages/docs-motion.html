@@ -1,0 +1,543 @@
+    <div class="docs-shell">
+{{> docs-sidebar}}
+      <nav class="docs-toc" aria-labelledby="toc-title">
+        <div class="docs-toc-inner">
+          <p class="docs-nav-title" id="toc-title">On this page</p>
+          <ol class="docs-toc-list">
+            <li><a href="#transitions-vs-animations">Transitions vs. animations</a></li>
+            <li><a href="#performance">The rendering pipeline</a></li>
+            <li><a href="#transforms">Individual transforms</a></li>
+            <li><a href="#easing">Easing functions</a></li>
+            <li><a href="#keyframes">@keyframes in depth</a></li>
+            <li><a href="#entry-exit">Entry and exit animations</a></li>
+            <li><a href="#custom-properties">Animating custom properties</a></li>
+            <li><a href="#view-transitions">View transitions</a></li>
+            <li><a href="#scroll-driven">Scroll-driven animations</a></li>
+            <li><a href="#accessibility">Reduced motion and timing</a></li>
+          </ol>
+        </div>
+      </nav>
+      <article class="docs-article">
+        <header class="doc-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">csslib</a><span aria-hidden="true">/</span><a href="/site/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Motion &amp; transitions</span>
+          </nav>
+          <h1>CSS motion: transitions, animations and view transitions</h1>
+          <p class="doc-lead">CSS can now animate almost everything that used to need a JavaScript library: elements appearing from <code>display: none</code>, page-to-page morphs, scroll-linked effects and spring-like easing. This guide covers how each tool works, which properties stay smooth at 60 fps, and how to respect people who prefer less motion.</p>
+          <ul class="doc-meta">
+            <li>15 min read</li>
+            <li>Intermediate</li>
+            <li>Updated December 2026</li>
+          </ul>
+          <dl class="doc-summary">
+            <div><dt>You will learn</dt><dd>When to use a transition or an animation, and how to keep both on the compositor.</dd></div>
+            <div><dt>Key tools</dt><dd><code>linear()</code>, <code>@starting-style</code>, <code>@property</code>, <code>view-transition-name</code>, <code>animation-timeline</code></dd></div>
+            <div><dt>Browser support</dt><dd>Core features are Baseline. Cross-document view transitions and <code>interpolate-size</code> are still limited.</dd></div>
+          </dl>
+        </header>
+
+        <section class="doc-section" id="transitions-vs-animations" aria-labelledby="transitions-vs-animations-title">
+          <h2 id="transitions-vs-animations-title"><span class="doc-section-number">01</span>Transitions vs. animations</h2>
+          <p class="doc-intro">A <strong>transition</strong> animates between two values when a property changes, for example on hover or when a class is added. An <strong>animation</strong> runs a named <code>@keyframes</code> sequence that can have many steps, repeat, and start on its own. Use transitions for reactions to state, and animations for choreography.</p>
+          <div class="doc-table-scroll">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Aspect</th><th scope="col">transition</th><th scope="col">animation</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Trigger</th><td>A property value changes</td><td>The <code>animation-name</code> is applied</td></tr>
+                <tr><th scope="row">Steps</th><td>Start and end only</td><td>Any number of keyframes</td></tr>
+                <tr><th scope="row">Repeat</th><td>No</td><td><code>animation-iteration-count: infinite</code></td></tr>
+                <tr><th scope="row">Reverses on undo</th><td>Yes, from its current point</td><td>No; it restarts or stops</td></tr>
+                <tr><th scope="row">Runs on page load</th><td>No (unless <code>@starting-style</code>)</td><td>Yes</td></tr>
+                <tr><th scope="row">Pause and scrub</th><td>No</td><td><code>animation-play-state</code>, scroll timelines</td></tr>
+                <tr><th scope="row">Best for</th><td>Hover, focus, open/close, theme changes</td><td>Loaders, attention cues, entrances, scroll effects</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-split">
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.button {
+  background: teal;
+  transition: background-color 0.2s ease-out,
+    scale 0.15s ease-out;
+}
+
+.button:hover {
+  background: darkslategray;
+  scale: 1.04;
+}</code></pre></div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.skeleton {
+  animation: pulse 1.6s ease-in-out infinite;
+}</code></pre></div>
+          </div>
+          <p>List each transitioned property instead of using <code>transition: all</code>. It avoids animating properties you did not mean to, such as layout changes from a media query. To design multi-step sequences visually, try <a href="/site/studio/css-keyframes/app/">Keyframe Studio</a>, which exports plain <code>@keyframes</code>.</p>
+        </section>
+
+        <section class="doc-section" id="performance" aria-labelledby="performance-title">
+          <h2 id="performance-title"><span class="doc-section-number">02</span>The rendering pipeline: what is cheap to animate</h2>
+          <div class="doc-split is-wide-end">
+            <div class="doc-prose">
+              <p>Every frame, the browser can run four stages: recalculate <strong>style</strong>, compute <strong>layout</strong> (sizes and positions), <strong>paint</strong> pixels into layers, and <strong>composite</strong> those layers on the GPU.</p>
+              <p>Animating a property re-runs its stage and every stage after it. Changing <code>width</code> forces layout for the element and often its neighbours, every frame. Changing <code>transform</code> or <code>opacity</code> only moves or fades an already painted layer, which the compositor thread can do even while JavaScript is busy.</p>
+              <div class="callout"><strong>Rule of thumb</strong><p>Animate <code>transform</code>, <code>opacity</code> and, with care, <code>filter</code>. Fake size changes with <code>scale</code>, and slide with <code>translate</code> instead of <code>top</code> or <code>left</code>.</p></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 460 220" role="img" aria-labelledby="pipeline-svg-title">
+                <title id="pipeline-svg-title">The rendering pipeline. Layout properties re-run layout, paint and composite. Paint properties re-run paint and composite. Transform and opacity only re-run composite.</title>
+                <rect class="dg-sunken" x="10" y="20" width="85" height="44" rx="10"/>
+                <text x="52" y="47" text-anchor="middle" class="dg-title">Style</text>
+                <rect class="dg-sunken" x="105" y="20" width="85" height="44" rx="10"/>
+                <text x="147" y="47" text-anchor="middle" class="dg-title">Layout</text>
+                <rect class="dg-sunken" x="200" y="20" width="85" height="44" rx="10"/>
+                <text x="242" y="47" text-anchor="middle" class="dg-title">Paint</text>
+                <rect class="dg-sunken" x="295" y="20" width="155" height="44" rx="10"/>
+                <text x="372" y="47" text-anchor="middle" class="dg-title">Composite</text>
+                <text x="10" y="112" class="dg-label">slowest</text>
+                <rect class="dg-orange" x="105" y="92" width="345" height="30" rx="8"/>
+                <text x="117" y="112">width · height · top · margin · font-size</text>
+                <text x="10" y="152" class="dg-label">slower</text>
+                <rect class="dg-amber" x="200" y="132" width="250" height="30" rx="8"/>
+                <text x="212" y="152">color · background · box-shadow</text>
+                <text x="10" y="192" class="dg-label">fast</text>
+                <rect class="dg-teal" x="295" y="172" width="155" height="30" rx="8"/>
+                <text x="307" y="192">transform · opacity</text>
+                <path class="dg-line" d="M147 64v28M242 64v68M372 64v108" style="stroke-dasharray: 3 3"/>
+              </svg>
+              <figcaption><strong>Which stages re-run.</strong> Each bar starts at the first stage the property invalidates and runs to the end of the frame.</figcaption>
+            </figure>
+          </div>
+          <ul class="doc-columns">
+            <li><strong>will-change</strong>Promotes an element to its own layer before it animates. Add it only to elements that are about to move, and remove it after; every layer costs memory.</li>
+            <li><strong>contain: paint</strong>Tells the browser nothing inside paints outside the box, so repaints stay local.</li>
+            <li><strong>filter and backdrop-filter</strong>Usually composited, but large blur radii are expensive on low-end GPUs.</li>
+            <li><strong>clip-path</strong>Animating a <code>clip-path</code> shape is now composited in Chromium; elsewhere it repaints.</li>
+            <li><strong>Measure it</strong>Record a trace in the DevTools Performance panel. Purple bars are layout, green are paint.</li>
+            <li><strong>Long tasks</strong>A transform animation keeps running during a long task; a JavaScript animation freezes.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="transforms" aria-labelledby="transforms-title">
+          <h2 id="transforms-title"><span class="doc-section-number">03</span>Individual transform properties</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p><code>translate</code>, <code>rotate</code> and <code>scale</code> are standalone properties, Baseline widely available. Each one can be set, overridden and transitioned on its own, so a hover scale no longer wipes out a rotation set elsewhere.</p>
+              <p>The browser always applies them in a fixed order: <strong>translate, then rotate, then scale</strong>, then whatever is in <code>transform</code>. Inside <code>transform</code> itself, functions apply in the order written, and order changes the result: rotating then translating moves along the rotated axis.</p>
+              <p>Use <code>transform-origin</code> to choose the point things rotate and scale around. It defaults to the center.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.card {
+  rotate: -2deg;
+  transition: scale 0.2s, translate 0.2s;
+}
+
+.card:hover {
+  scale: 1.05;
+  translate: 0 -4px;
+}
+
+.a { transform: translateX(100px) rotate(45deg); }
+.b { transform: rotate(45deg) translateX(100px); }</code></pre></div>
+          </div>
+          <p>In the last two rules, <code>.a</code> moves right then spins in place, while <code>.b</code> spins first and then moves diagonally down and right, along its rotated x-axis. The hover rule keeps the card's <code>-2deg</code> tilt, because <code>scale</code> and <code>translate</code> never touch <code>rotate</code>.</p>
+        </section>
+
+        <section class="doc-section" id="easing" aria-labelledby="easing-title">
+          <h2 id="easing-title"><span class="doc-section-number">04</span>Easing functions</h2>
+          <p class="doc-intro">An easing function maps time (x-axis) to progress (y-axis). Steep sections move fast; flat sections move slowly. The keywords are preset <code>cubic-bezier()</code> curves, <code>steps()</code> jumps in discrete frames, and <code>linear()</code> draws any curve from a list of points, including bounces and springs.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-table-scroll">
+              <table class="doc-table">
+                <thead><tr><th scope="col">Keyword</th><th scope="col">Equivalent</th><th scope="col">Use for</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>ease</code></th><td><code>cubic-bezier(.25, .1, .25, 1)</code></td><td>The default; general purpose</td></tr>
+                  <tr><th scope="row"><code>ease-in</code></th><td><code>cubic-bezier(.42, 0, 1, 1)</code></td><td>Elements leaving the screen</td></tr>
+                  <tr><th scope="row"><code>ease-out</code></th><td><code>cubic-bezier(0, 0, .58, 1)</code></td><td>Elements entering; hover feedback</td></tr>
+                  <tr><th scope="row"><code>ease-in-out</code></th><td><code>cubic-bezier(.42, 0, .58, 1)</code></td><td>Moving between two on-screen spots</td></tr>
+                  <tr><th scope="row"><code>linear</code></th><td><code>linear(0, 1)</code></td><td>Spinners, scroll-linked progress</td></tr>
+                  <tr><th scope="row"><code>steps(4)</code></th><td><code>steps(4, end)</code></td><td>Sprite sheets, typewriter text, ticking clocks</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 270" role="img" aria-labelledby="easing-svg-title">
+                <title id="easing-svg-title">Six easing curves plotted as progress over time: ease, ease-in, ease-out, ease-in-out, steps(4) and a linear() bounce that overshoots then settles.</title>
+                <rect class="dg-sunken" x="20" y="20" width="110" height="80" rx="4"/>
+                <rect class="dg-sunken" x="165" y="20" width="110" height="80" rx="4"/>
+                <rect class="dg-sunken" x="310" y="20" width="110" height="80" rx="4"/>
+                <rect class="dg-sunken" x="20" y="150" width="110" height="80" rx="4"/>
+                <rect class="dg-sunken" x="165" y="150" width="110" height="80" rx="4"/>
+                <rect class="dg-sunken" x="310" y="150" width="110" height="80" rx="4"/>
+                <path class="dg-line" d="M20 100 130 20M165 100 275 20M310 100 420 20M20 230 130 150M165 230 275 150M310 230 420 150" style="stroke-dasharray: 3 4; opacity: 0.4"/>
+                <path class="dg-stroke-teal" d="M20 100C47.5 92 47.5 20 130 20" style="stroke-width: 2.5"/>
+                <path class="dg-stroke-indigo" d="M165 100C211.2 100 275 20 275 20" style="stroke-width: 2.5"/>
+                <path class="dg-stroke-orange" d="M310 100C310 100 373.8 20 420 20" style="stroke-width: 2.5"/>
+                <path class="dg-stroke-pink" d="M20 230C66.2 230 83.8 150 130 150" style="stroke-width: 2.5"/>
+                <path class="dg-stroke-indigo" d="M165 230H192.5V210H220V190H247.5V170H275V150" style="stroke-width: 2.5"/>
+                <path class="dg-stroke-teal" d="M310 230 365 138 387 154 403.5 147.6 420 150" style="stroke-width: 2.5; stroke-linejoin: round"/>
+                <text x="75" y="122" text-anchor="middle" class="dg-code">ease</text>
+                <text x="220" y="122" text-anchor="middle" class="dg-code">ease-in</text>
+                <text x="365" y="122" text-anchor="middle" class="dg-code">ease-out</text>
+                <text x="75" y="252" text-anchor="middle" class="dg-code">ease-in-out</text>
+                <text x="220" y="252" text-anchor="middle" class="dg-code">steps(4)</text>
+                <text x="365" y="252" text-anchor="middle" class="dg-code">linear() bounce</text>
+              </svg>
+              <figcaption><strong>Progress over time.</strong> The dashed diagonal is <code>linear</code>. The bounce rises above the box: values over 1 overshoot the end state.</figcaption>
+            </figure>
+          </div>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <h3>Springs and bounces with linear()</h3>
+              <p><code>linear()</code> takes a list of output values, each with an optional input percentage, and joins them with straight lines. With enough points it approximates any curve, including physics springs. It is Baseline widely available. Generate long point lists with a tool, then paste them into a custom property so the whole site shares one spring.</p>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>:root {
+  --ease-bounce: linear(0, 1.15 50%, 0.95 70%,
+    1.03 85%, 1);
+  --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast {
+  transition: translate 0.6s var(--ease-bounce);
+}
+
+.sprite {
+  animation: walk 0.8s steps(8) infinite;
+}</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="keyframes" aria-labelledby="keyframes-title">
+          <h2 id="keyframes-title"><span class="doc-section-number">05</span>@keyframes in depth</h2>
+          <p class="doc-intro">An animation has three phases: the <strong>delay</strong> before it starts, the <strong>active</strong> period, and <strong>after</strong> it ends. By default its keyframe styles apply only while active. <code>animation-fill-mode</code> extends them into the other phases.</p>
+          <div class="doc-split is-wide-start">
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 210" role="img" aria-labelledby="fill-mode-svg-title">
+                <title id="fill-mode-svg-title">Fill mode timeline. none applies keyframes only while active. backwards also applies the first keyframe during the delay. forwards keeps the last keyframe after the end. both does both.</title>
+                <text x="150" y="24" text-anchor="middle" class="dg-label">delay</text>
+                <text x="260" y="24" text-anchor="middle" class="dg-label">active</text>
+                <text x="375" y="24" text-anchor="middle" class="dg-label">after</text>
+                <path class="dg-line" d="M110 32v170M190 32v170M330 32v170" style="stroke-dasharray: 3 3; opacity: 0.5"/>
+                <text x="20" y="62" class="dg-code">none</text>
+                <rect class="dg-solid-teal" x="190" y="46" width="140" height="24" rx="5"/>
+                <text x="20" y="104" class="dg-code">backwards</text>
+                <rect class="dg-indigo" x="110" y="88" width="80" height="24" rx="5"/>
+                <rect class="dg-solid-teal" x="190" y="88" width="140" height="24" rx="5"/>
+                <text x="20" y="146" class="dg-code">forwards</text>
+                <rect class="dg-solid-teal" x="190" y="130" width="140" height="24" rx="5"/>
+                <rect class="dg-orange" x="330" y="130" width="90" height="24" rx="5"/>
+                <text x="20" y="188" class="dg-code">both</text>
+                <rect class="dg-indigo" x="110" y="172" width="80" height="24" rx="5"/>
+                <rect class="dg-solid-teal" x="190" y="172" width="140" height="24" rx="5"/>
+                <rect class="dg-orange" x="330" y="172" width="90" height="24" rx="5"/>
+                <text x="150" y="104" text-anchor="middle" class="dg-label dg-text-indigo">from</text>
+                <text x="375" y="146" text-anchor="middle" class="dg-label dg-text-orange">to</text>
+              </svg>
+              <figcaption><strong>animation-fill-mode.</strong> Indigo holds the first keyframe during the delay; orange holds the last keyframe after the end. Entrance animations with a delay almost always want <code>both</code>.</figcaption>
+            </figure>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@keyframes rise {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.item {
+  animation: rise 0.5s ease-out both;
+  animation-delay: calc(sibling-index() * 60ms);
+}</code></pre></div>
+          </div>
+          <ul class="doc-cards">
+            <li><h3>Shorthand order</h3><p>The first time value is the duration, the second is the delay. Everything else can go in any order.</p><pre><code>animation: spin 2s 0.5s linear
+  infinite alternate both;</code></pre></li>
+            <li><h3>direction</h3><p><code>reverse</code> plays backwards; <code>alternate</code> ping-pongs each iteration, and the easing flips too.</p><pre><code>animation-direction: alternate;</code></pre></li>
+            <li><h3>iteration-count</h3><p>Accepts fractions: <code>1.5</code> stops halfway through the second run.</p><pre><code>animation-iteration-count: 1.5;</code></pre></li>
+            <li><h3>composition</h3><p>Adds keyframe values to the base value instead of replacing it, so a hover rotate and a wobble can combine.</p><pre><code>animation-composition: add;</code></pre></li>
+            <li><h3>Per-keyframe easing</h3><p><code>animation-timing-function</code> inside a keyframe sets the easing up to the next keyframe.</p><pre><code>50% {
+  scale: 1.2;
+  animation-timing-function: ease-in;
+}</code></pre></li>
+            <li><h3>play-state</h3><p>Pause an animation without losing its place, for example while it is off-screen or on hover.</p><pre><code>.marquee:hover {
+  animation-play-state: paused;
+}</code></pre></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="entry-exit" aria-labelledby="entry-exit-title">
+          <h2 id="entry-exit-title"><span class="doc-section-number">06</span>Entry and exit animations</h2>
+          <p class="doc-intro">Transitions used to fail on elements that appear, because there was no "before" value to transition from, and on <code>display: none</code>, which switched instantly. <code>@starting-style</code> supplies the before value, and <code>transition-behavior: allow-discrete</code> keeps <code>display</code> and <code>overlay</code> in place until the exit transition finishes. Both are Baseline newly available.</p>
+          <figure class="doc-figure">
+            <svg class="diagram" viewBox="0 0 460 210" role="img" aria-labelledby="lifecycle-svg-title">
+              <title id="lifecycle-svg-title">Lifecycle of a popover: hidden with display none, opening from the starting style to the open style, then closing while display stays block until the transition ends.</title>
+              <rect class="dg-sunken" x="10" y="40" width="130" height="76" rx="12"/>
+              <text x="75" y="70" text-anchor="middle" class="dg-title">Hidden</text>
+              <text x="75" y="92" text-anchor="middle" class="dg-code">display: none</text>
+              <rect class="dg-teal" x="165" y="40" width="130" height="76" rx="12"/>
+              <text x="230" y="70" text-anchor="middle" class="dg-title">Open</text>
+              <text x="230" y="92" text-anchor="middle" class="dg-code">opacity: 1</text>
+              <rect class="dg-orange" x="320" y="40" width="130" height="76" rx="12"/>
+              <text x="385" y="70" text-anchor="middle" class="dg-title">Closing</text>
+              <text x="385" y="92" text-anchor="middle" class="dg-code">opacity → 0</text>
+              <path class="dg-arrow" d="M140 60h23"/>
+              <path class="dg-arrow" d="M295 60h23"/>
+              <text x="152" y="28" text-anchor="middle" class="dg-label">@starting-style</text>
+              <text x="307" y="28" text-anchor="middle" class="dg-label">hidePopover()</text>
+              <path class="dg-arrow" d="M385 116v40H75v-38"/>
+              <text x="230" y="176" text-anchor="middle" class="dg-label">display flips to none only after the transition ends</text>
+              <text x="230" y="194" text-anchor="middle" class="dg-label">(transition-behavior: allow-discrete)</text>
+            </svg>
+            <figcaption><strong>Open and close, both animated.</strong> On open, the element renders once with its <code>@starting-style</code> values, then transitions to the open values. On close, <code>allow-discrete</code> delays the <code>display</code> switch to the end of the transition.</figcaption>
+          </figure>
+          <div class="doc-split">
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>[popover] {
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 0.25s, translate 0.25s,
+    display 0.25s allow-discrete,
+    overlay 0.25s allow-discrete;
+}
+
+[popover]:popover-open {
+  opacity: 1;
+  translate: 0 0;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}</code></pre></div>
+            <div class="doc-prose">
+              <p>The closed state is the base rule, the open state is <code>:popover-open</code>, and the nested <code>@starting-style</code> gives the first frame of the open state. The same pattern works for <code>dialog[open]</code>, and for <code>::backdrop</code> with its own rule.</p>
+              <p><code>overlay</code> keeps the element in the top layer while it fades out; without it, the popover would drop behind other content mid-transition.</p>
+              <h3>Animating to height: auto</h3>
+              <p><code>interpolate-size: allow-keywords</code> on <code>:root</code> lets <code>height</code> transition to and from <code>auto</code>, <code>min-content</code> and <code>fit-content</code>. It is limited to Chromium browsers so far, but harmless elsewhere: the accordion simply opens instantly.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>:root { interpolate-size: allow-keywords; }
+
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.3s, content-visibility 0.3s allow-discrete;
+}
+
+details[open]::details-content { height: auto; }</code></pre></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="custom-properties" aria-labelledby="custom-properties-title">
+          <h2 id="custom-properties-title"><span class="doc-section-number">07</span>Animating custom properties with @property</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>An unregistered custom property is just a string, so the browser cannot tween it: it flips from one value to the other halfway through. Register it with <code>@property</code> and a <code>syntax</code> such as <code>&lt;angle&gt;</code>, <code>&lt;color&gt;</code>, <code>&lt;length&gt;</code> or <code>&lt;percentage&gt;</code>, and it interpolates smoothly.</p>
+              <p>That unlocks things CSS could never animate directly, such as gradient stops and angles, because the gradient is rebuilt from the animated variable each frame. Note that this repaints every frame, so keep the area small.</p>
+              <ul class="chip-list"><li>&lt;length&gt;</li><li>&lt;number&gt;</li><li>&lt;percentage&gt;</li><li>&lt;angle&gt;</li><li>&lt;color&gt;</li><li>&lt;time&gt;</li><li>&lt;integer&gt;</li><li>&lt;transform-function&gt;</li></ul>
+            </div>
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@property --angle {
+  syntax: "&lt;angle&gt;";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --stop {
+  syntax: "&lt;percentage&gt;";
+  inherits: false;
+  initial-value: 40%;
+}
+
+.border-glow {
+  background: conic-gradient(from var(--angle),
+    teal, indigo var(--stop), teal);
+  animation: orbit 4s linear infinite;
+  transition: --stop 0.4s;
+}
+
+.border-glow:hover { --stop: 70%; }
+
+@keyframes orbit { to { --angle: 360deg; } }</code></pre></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="view-transitions" aria-labelledby="view-transitions-title">
+          <h2 id="view-transitions-title"><span class="doc-section-number">08</span>View transitions</h2>
+          <p class="doc-intro">A view transition animates between two DOM states. The browser snapshots the old state, you update the DOM, it snapshots the new state, and it cross-fades them using a tree of pseudo-elements you can style with ordinary CSS animations. Same-document view transitions are Baseline newly available since late 2025.</p>
+          <div class="doc-split is-wide-end">
+            <div class="doc-stack">
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>JavaScript</small></div><pre><code>function showProduct(id) {
+  if (!document.startViewTransition) {
+    renderProduct(id);
+    return;
+  }
+  document.startViewTransition(() =&gt; renderProduct(id));
+}</code></pre></div>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>.product-photo {
+  view-transition-name: hero;
+}
+
+.gallery-card {
+  view-transition-class: card;
+}
+
+::view-transition-group(hero) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out-strong);
+}
+
+::view-transition-group(*.card) {
+  animation-duration: 0.3s;
+}</code></pre></div>
+            </div>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 400 300" role="img" aria-labelledby="vt-tree-svg-title">
+                <title id="vt-tree-svg-title">The view transition pseudo-element tree: ::view-transition contains one group per named element, each holding an image pair with an old and a new snapshot.</title>
+                <rect class="dg-indigo" x="10" y="10" width="200" height="34" rx="8"/>
+                <text x="22" y="32" class="dg-code">::view-transition</text>
+                <path class="dg-line" d="M30 44v186M30 72h20M30 230h20"/>
+                <rect class="dg-teal" x="50" y="56" width="250" height="32" rx="8"/>
+                <text x="62" y="77" class="dg-code">::view-transition-group(root)</text>
+                <path class="dg-line" d="M70 88v26h20"/>
+                <rect class="dg-box" x="90" y="100" width="290" height="30" rx="8"/>
+                <text x="102" y="120" class="dg-code">::view-transition-image-pair(root)</text>
+                <path class="dg-line" d="M110 130v50M110 152h20M110 180h20"/>
+                <rect class="dg-orange" x="130" y="140" width="210" height="24" rx="6"/>
+                <text x="140" y="157" class="dg-code">::view-transition-old(root)</text>
+                <rect class="dg-pink" x="130" y="168" width="210" height="24" rx="6"/>
+                <text x="140" y="185" class="dg-code">::view-transition-new(root)</text>
+                <rect class="dg-teal" x="50" y="214" width="250" height="32" rx="8"/>
+                <text x="62" y="235" class="dg-code">::view-transition-group(hero)</text>
+                <text x="62" y="272" class="dg-label">… with its own image-pair, old and new</text>
+              </svg>
+              <figcaption><strong>The pseudo-element tree.</strong> The <em>group</em> animates size and position from old to new; <em>old</em> fades out and <em>new</em> fades in. Every element with a <code>view-transition-name</code> gets its own group; the rest of the page is <code>root</code>.</figcaption>
+            </figure>
+          </div>
+          <ul class="doc-cards is-wide">
+            <li><h3>Names must be unique</h3><p>Two visible elements with the same <code>view-transition-name</code> abort the transition. Use <code>view-transition-name: match-element</code>, or set names inline per item, for lists.</p></li>
+            <li><h3>Group styling with classes</h3><p><code>view-transition-class</code> lets many uniquely named elements share one set of animation rules through <code>::view-transition-group(*.card)</code>.</p></li>
+            <li><h3>Across pages</h3><p>On multi-page sites, opt both pages in with <code>@view-transition { navigation: auto; }</code>. This is limited availability (Chrome, Edge and Safari, not yet Firefox), so treat it as an enhancement; links still work without it.</p><pre><code>@view-transition {
+  navigation: auto;
+}</code></pre></li>
+            <li><h3>Interaction during the transition</h3><p>The page is not interactive while the snapshots animate. Keep durations short, ideally under 400ms, and avoid them on frequent actions such as typing.</p></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="scroll-driven" aria-labelledby="scroll-driven-title">
+          <h2 id="scroll-driven-title"><span class="doc-section-number">09</span>Scroll-driven animations</h2>
+          <p class="doc-intro">Replace time with scroll position. <code>animation-timeline: scroll()</code> ties progress to how far a scroll container has scrolled; <code>view()</code> ties it to an element's journey through the scrollport. Both run off the main thread. They are Baseline newly available in 2026.</p>
+          <div class="doc-split">
+            <ul class="doc-cards">
+              <li><h3>scroll()</h3><p>0% at the top of the scroller, 100% at the bottom. One timeline for the whole page: progress bars, header shrink, parallax backgrounds.</p><pre><code>animation-timeline: scroll(root block);</code></pre></li>
+              <li><h3>view()</h3><p>Progress tracks one element as it crosses the scrollport. Each element gets its own timeline: reveals, fades and image zooms.</p><pre><code>animation-timeline: view();</code></pre></li>
+            </ul>
+            <figure class="doc-figure">
+              <svg class="diagram" viewBox="0 0 440 210" role="img" aria-labelledby="range-svg-title">
+                <title id="range-svg-title">animation-range for a view timeline: entry while the element crosses the bottom edge, contain while fully inside, exit while crossing the top edge. cover spans all three.</title>
+                <rect class="dg-dashed" x="40" y="30" width="60" height="80" rx="6"/>
+                <rect class="dg-teal" x="50" y="96" width="40" height="26" rx="5"/>
+                <rect class="dg-dashed" x="190" y="30" width="60" height="80" rx="6"/>
+                <rect class="dg-indigo" x="200" y="57" width="40" height="26" rx="5"/>
+                <rect class="dg-dashed" x="340" y="30" width="60" height="80" rx="6"/>
+                <rect class="dg-orange" x="350" y="18" width="40" height="26" rx="5"/>
+                <rect class="dg-solid-teal" x="20" y="146" width="100" height="22" rx="4"/>
+                <rect class="dg-solid-indigo" x="120" y="146" width="200" height="22" rx="4"/>
+                <rect class="dg-solid-orange" x="320" y="146" width="100" height="22" rx="4"/>
+                <text x="70" y="161" text-anchor="middle" class="dg-code dg-on-dark">entry</text>
+                <text x="220" y="161" text-anchor="middle" class="dg-code dg-on-dark">contain</text>
+                <text x="370" y="161" text-anchor="middle" class="dg-code dg-on-dark">exit</text>
+                <path class="dg-line" d="M20 186v10H420v-10"/>
+                <text x="220" y="191" text-anchor="middle" class="dg-code" style="paint-order: stroke; stroke: #ffffff; stroke-width: 6px">cover 0% → 100%</text>
+                <text x="70" y="136" text-anchor="middle" class="dg-label">enters</text>
+                <text x="220" y="136" text-anchor="middle" class="dg-label">fully visible</text>
+                <text x="370" y="136" text-anchor="middle" class="dg-label">leaves</text>
+              </svg>
+              <figcaption><strong>Named ranges.</strong> Dashed boxes are the scrollport; the element moves up through it. <code>animation-range: entry</code> plays only while it crosses the bottom edge.</figcaption>
+            </figure>
+          </div>
+          <div class="doc-split">
+            <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@keyframes reveal {
+  from { opacity: 0; scale: 0.92; }
+}
+
+.reveal {
+  animation: reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 40%;
+}
+
+.progress {
+  transform-origin: left;
+  animation: grow linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes grow { from { scale: 0 1; } }</code></pre></div>
+            <div class="doc-prose">
+              <p>Always set a <code>linear</code> easing and a fill mode of <code>both</code> on scroll-driven animations; time-based easing rarely feels right when the reader controls the speed. Declare <code>animation-timeline</code> <em>after</em> the <code>animation</code> shorthand, because the shorthand resets it.</p>
+              <p>To link an element to a scroller that is not its ancestor, name the timeline with <code>scroll-timeline-name</code> or <code>view-timeline-name</code>, and widen its reach with <code>timeline-scope</code> on a shared ancestor.</p>
+              <div class="callout is-note"><strong>Fallback</strong><p>Wrap scroll effects in <code>@supports (animation-timeline: view())</code> so older browsers show the final state instead of an element frozen at <code>opacity: 0</code>.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="accessibility" aria-labelledby="accessibility-title">
+          <h2 id="accessibility-title"><span class="doc-section-number">10</span>Reduced motion and timing</h2>
+          <div class="doc-split">
+            <div class="doc-prose">
+              <p>Large movement, parallax and zooms can cause nausea and dizziness for people with vestibular disorders. Operating systems expose a "reduce motion" setting, which CSS reads as <code>prefers-reduced-motion</code>.</p>
+              <p>The safest pattern is opt-in: write the static design first, and add movement inside <code>(prefers-reduced-motion: no-preference)</code>. Reduced motion does not mean no motion; swap slides and zooms for short fades, which still communicate change.</p>
+              <div class="code-window"><div class="code-window-bar"><span></span><span></span><span></span><small>CSS</small></div><pre><code>@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 0.01s;
+  }
+}</code></pre></div>
+            </div>
+            <div class="doc-table-scroll">
+              <table class="doc-table" style="min-width: 0">
+                <caption>Starting points; tune by eye.</caption>
+                <thead><tr><th scope="col">Interaction</th><th scope="col">Duration</th><th scope="col">Easing</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Hover, press</th><td>100–150ms</td><td>ease-out</td></tr>
+                  <tr><th scope="row">Toggle, checkbox</th><td>150–200ms</td><td>ease-out</td></tr>
+                  <tr><th scope="row">Tooltip, popover in</th><td>150–250ms</td><td>ease-out</td></tr>
+                  <tr><th scope="row">Exit, dismiss</th><td>~70% of entry</td><td>ease-in</td></tr>
+                  <tr><th scope="row">Modal, drawer</th><td>250–350ms</td><td>ease-out / spring</td></tr>
+                  <tr><th scope="row">Page transition</th><td>300–450ms</td><td>ease-in-out</td></tr>
+                  <tr><th scope="row">Attention loop</th><td>1–2s per cycle</td><td>ease-in-out</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="doc-do-dont">
+            <div><h4>Do</h4><ul>
+              <li>Animate <code>transform</code> and <code>opacity</code>, and list transitioned properties explicitly.</li>
+              <li>Make exits faster than entrances.</li>
+              <li>Provide a pause control for anything that loops longer than five seconds (WCAG 2.2.2).</li>
+              <li>Feature-detect new timelines and view transitions.</li>
+            </ul></div>
+            <div class="is-dont"><h4>Avoid</h4><ul>
+              <li><code>transition: all</code>, which animates surprise layout changes.</li>
+              <li>Animating <code>width</code>, <code>top</code> or <code>margin</code> on large elements.</li>
+              <li>Parallax and big zooms without a reduced-motion alternative.</li>
+              <li>Blocking input behind long view transitions.</li>
+            </ul></div>
+          </div>
+          <ul class="doc-links" aria-label="Further reading">
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using" rel="noopener">MDN: Using CSS animations</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style" rel="noopener">MDN: @starting-style</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API" rel="noopener">MDN: View Transition API</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations" rel="noopener">MDN: Scroll-driven animations</a></li>
+            <li><a href="https://drafts.csswg.org/css-easing-2/" rel="noopener">Spec: CSS Easing 2</a></li>
+            <li><a href="https://drafts.csswg.org/css-view-transitions-2/" rel="noopener">Spec: View Transitions 2</a></li>
+            <li><a href="https://drafts.csswg.org/scroll-animations-1/" rel="noopener">Spec: Scroll-driven Animations</a></li>
+          </ul>
+        </section>
+
+        <nav class="doc-pager" aria-label="Previous and next guide">
+          <a href="/site/docs/color/"><small>← Previous</small><strong>Color</strong></a>
+          <a class="is-next" href="/site/docs/"><small>Back to</small><strong>Docs overview</strong></a>
+        </nav>
+      </article>
+    </div>

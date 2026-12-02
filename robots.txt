@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://csslib.github.io/site/sitemap.xml
+Sitemap: https://csslib.github.io/sitemap.xml
